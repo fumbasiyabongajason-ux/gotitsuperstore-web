@@ -1,0 +1,44 @@
+name: Shopping Intelligence CI
+
+on:
+  push:
+    branches:
+      - feat/global-shopping-intelligence
+    paths:
+      - "shopping-intelligence/**"
+      - ".github/workflows/shopping-intelligence-ci.yml"
+  pull_request:
+    paths:
+      - "shopping-intelligence/**"
+      - ".github/workflows/shopping-intelligence-ci.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: shopping-intelligence-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Type-check and production build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: shopping-intelligence
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: shopping-intelligence/package-lock.json
+      - name: Install dependencies
+        run: npm install
+      - name: Astro type check
+        run: npm run check
+      - name: Production build
+        run: npm run build
