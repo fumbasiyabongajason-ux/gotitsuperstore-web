@@ -3,7 +3,7 @@ import { getDatabase } from "../../lib/db";
 
 export const GET: APIRoute = async () => {
   try {
-    const sql = getDatabase();
+    const sql = getDatabase(Astro.locals);
     const rows = await sql`
       SELECT c.id, c.slug, c.name, c.description,
              COUNT(DISTINCT p.id)::int AS product_count
