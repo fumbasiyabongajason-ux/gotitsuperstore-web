@@ -65,6 +65,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
       WHERE id = ${jobId}::uuid
         AND status = 'running'
         AND locked_by = ${workerId}
+        AND lease_expires_at > now()
       RETURNING id, status, attempt_count, max_attempts, available_at, completed_at
     `;
 
