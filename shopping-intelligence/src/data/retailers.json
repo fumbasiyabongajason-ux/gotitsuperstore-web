@@ -1,0 +1,402 @@
+[
+  {
+    "position": 1,
+    "name": "ASOS",
+    "domain": "asos.com",
+    "category": "fashion",
+    "featured": null,
+    "source": "STORES.md"
+  },
+  {
+    "position": 2,
+    "name": "Rakuten",
+    "domain": "rakuten.com",
+    "category": "marketplace",
+    "featured": null,
+    "source": "STORES.md"
+  },
+  {
+    "position": 3,
+    "name": "Zalando",
+    "domain": "zalando.com",
+    "category": "fashion",
+    "featured": null,
+    "source": "STORES.md"
+  },
+  {
+    "position": 4,
+    "name": "Sephora",
+    "domain": "sephora.com",
+    "category": "beauty",
+    "featured": null,
+    "source": "STORES.md"
+  },
+  {
+    "position": 5,
+    "name": "Wayfair",
+    "domain": "wayfair.com",
+    "category": "home",
+    "featured": null,
+    "source": "STORES.md"
+  },
+  {
+    "position": 6,
+    "name": "Apple",
+    "domain": "apple.com",
+    "category": "electronics",
+    "featured": null,
+    "source": "STORES.md"
+  },
+  {
+    "position": 7,
+    "name": "Booking.com",
+    "domain": "booking.com",
+    "category": "travel",
+    "featured": null,
+    "source": "STORES.md"
+  },
+  {
+    "position": 8,
+    "name": "Newegg",
+    "domain": "newegg.com",
+    "category": "electronics",
+    "featured": null,
+    "source": "STORES.md"
+  },
+  {
+    "position": 9,
+    "name": "Decathlon",
+    "domain": "decathlon.com",
+    "category": "sports",
+    "featured": null,
+    "source": "STORES.md"
+  },
+  {
+    "position": 10,
+    "name": "Etsy",
+    "domain": "etsy.com",
+    "category": "marketplace",
+    "featured": null,
+    "source": "STORES.md"
+  },
+  {
+    "position": 11,
+    "name": "eBay",
+    "domain": "ebay.com",
+    "category": "marketplace",
+    "featured": null,
+    "source": "STORES.md"
+  },
+  {
+    "position": 12,
+    "name": "Shein",
+    "domain": "shein.com",
+    "category": "fashion",
+    "featured": null,
+    "source": "STORES.md"
+  },
+  {
+    "position": 13,
+    "name": "AliExpress",
+    "domain": "aliexpress.com",
+    "category": "marketplace",
+    "featured": null,
+    "source": "STORES.md"
+  },
+  {
+    "position": 14,
+    "name": "JD.com",
+    "domain": "jd.com",
+    "category": "marketplace",
+    "featured": null,
+    "source": "STORES.md"
+  },
+  {
+    "position": 15,
+    "name": "Trendyol",
+    "domain": "trendyol.com",
+    "category": "marketplace",
+    "featured": null,
+    "source": "STORES.md"
+  },
+  {
+    "position": 16,
+    "name": "Farfetch",
+    "domain": "farfetch.com",
+    "category": "fashion",
+    "featured": null,
+    "source": "STORES.md"
+  },
+  {
+    "position": 17,
+    "name": "SSENSE",
+    "domain": "ssense.com",
+    "category": "fashion",
+    "featured": null,
+    "source": "STORES.md"
+  },
+  {
+    "position": 18,
+    "name": "END.",
+    "domain": "endclothing.com",
+    "category": "fashion",
+    "featured": null,
+    "source": "STORES.md"
+  },
+  {
+    "position": 19,
+    "name": "Revolve",
+    "domain": "revolve.com",
+    "category": "fashion",
+    "featured": null,
+    "source": "STORES.md"
+  },
+  {
+    "position": 20,
+    "name": "Uniqlo",
+    "domain": "uniqlo.com",
+    "category": "fashion",
+    "featured": null,
+    "source": "STORES.md"
+  },
+  {
+    "position": 21,
+    "name": "Mr Porter",
+    "domain": "mrporter.com",
+    "category": "fashion",
+    "featured": null,
+    "source": "STORES.md"
+  },
+  {
+    "position": 22,
+    "name": "Mytheresa",
+    "domain": "mytheresa.com",
+    "category": "fashion",
+    "featured": null,
+    "source": "STORES.md"
+  },
+  {
+    "position": 23,
+    "name": "H&M",
+    "domain": "hm.com",
+    "category": "fashion",
+    "featured": null,
+    "source": "STORES.md"
+  },
+  {
+    "position": 24,
+    "name": "Zara",
+    "domain": "zara.com",
+    "category": "fashion",
+    "featured": null,
+    "source": "STORES.md"
+  },
+  {
+    "position": 25,
+    "name": "COS",
+    "domain": "cos.com",
+    "category": "fashion",
+    "featured": null,
+    "source": "STORES.md"
+  },
+  {
+    "position": 26,
+    "name": "Mango",
+    "domain": "mango.com",
+    "category": "fashion",
+    "featured": null,
+    "source": "STORES.md"
+  },
+  {
+    "position": 27,
+    "name": "Nike",
+    "domain": "nike.com",
+    "category": "sports",
+    "featured": null,
+    "source": "STORES.md"
+  },
+  {
+    "position": 28,
+    "name": "& Other Stories",
+    "domain": "stories.com",
+    "category": "fashion",
+    "featured": null,
+    "source": "STORES.md"
+  },
+  {
+    "position": 29,
+    "name": "Selfridges",
+    "domain": "selfridges.com",
+    "category": "department-store",
+    "featured": null,
+    "source": "STORES.md"
+  },
+  {
+    "position": 30,
+    "name": "Cult Beauty",
+    "domain": "cultbeauty.com",
+    "category": "beauty",
+    "featured": null,
+    "source": "STORES.md"
+  },
+  {
+    "position": 31,
+    "name": "Lookfantastic",
+    "domain": "lookfantastic.com",
+    "category": "beauty",
+    "featured": null,
+    "source": "STORES.md"
+  },
+  {
+    "position": 32,
+    "name": "Space NK",
+    "domain": "spacenk.com",
+    "category": "beauty",
+    "featured": null,
+    "source": "STORES.md"
+  },
+  {
+    "position": 33,
+    "name": "The Body Shop",
+    "domain": "thebodyshop.com",
+    "category": "beauty",
+    "featured": null,
+    "source": "STORES.md"
+  },
+  {
+    "position": 34,
+    "name": "iHerb",
+    "domain": "iherb.com",
+    "category": "health",
+    "featured": null,
+    "source": "STORES.md"
+  },
+  {
+    "position": 35,
+    "name": "MyProtein",
+    "domain": "myprotein.com",
+    "category": "health",
+    "featured": null,
+    "source": "STORES.md"
+  },
+  {
+    "position": 36,
+    "name": "Gymshark",
+    "domain": "gymshark.com",
+    "category": "sports",
+    "featured": null,
+    "source": "STORES.md"
+  },
+  {
+    "position": 37,
+    "name": "On Running",
+    "domain": "on.com",
+    "category": "sports",
+    "featured": null,
+    "source": "STORES.md"
+  },
+  {
+    "position": 38,
+    "name": "Columbia",
+    "domain": "columbia.com",
+    "category": "outdoor",
+    "featured": null,
+    "source": "STORES.md"
+  },
+  {
+    "position": 39,
+    "name": "B&H Photo",
+    "domain": "bhphotovideo.com",
+    "category": "electronics",
+    "featured": null,
+    "source": "STORES.md"
+  },
+  {
+    "position": 40,
+    "name": "LEGO",
+    "domain": "lego.com",
+    "category": "toys",
+    "featured": null,
+    "source": "STORES.md"
+  },
+  {
+    "position": 41,
+    "name": "Muji",
+    "domain": "muji.com",
+    "category": "home",
+    "featured": null,
+    "source": "STORES.md"
+  },
+  {
+    "position": 42,
+    "name": "IKEA",
+    "domain": "ikea.com",
+    "category": "home",
+    "featured": null,
+    "source": "STORES.md"
+  },
+  {
+    "position": 43,
+    "name": "Lululemon",
+    "domain": "lululemon.com",
+    "category": "sports",
+    "featured": null,
+    "source": "STORES.md"
+  },
+  {
+    "position": 44,
+    "name": "Net-a-Porter",
+    "domain": "net-a-porter.com",
+    "category": "fashion",
+    "featured": null,
+    "source": "STORES.md"
+  },
+  {
+    "position": 45,
+    "name": "Lush",
+    "domain": "lush.com",
+    "category": "beauty",
+    "featured": null,
+    "source": "STORES.md"
+  },
+  {
+    "position": 46,
+    "name": "Boots",
+    "domain": "boots.com",
+    "category": "health",
+    "featured": null,
+    "source": "STORES.md"
+  },
+  {
+    "position": 47,
+    "name": "The Outnet",
+    "domain": "theoutnet.com",
+    "category": "fashion",
+    "featured": null,
+    "source": "STORES.md"
+  },
+  {
+    "position": 48,
+    "name": "Costco",
+    "domain": "costco.com",
+    "category": "warehouse",
+    "featured": null,
+    "source": "STORES.md"
+  },
+  {
+    "position": 49,
+    "name": "Takealot",
+    "domain": "takealot.com",
+    "category": "marketplace",
+    "featured": "local-pick",
+    "source": "STORES.md"
+  },
+  {
+    "position": 50,
+    "name": "Amazon",
+    "domain": "amazon.com",
+    "category": "marketplace",
+    "featured": "global-pick",
+    "source": "STORES.md"
+  }
+]
