@@ -3,7 +3,7 @@ import { getDatabase } from "../../lib/db";
 
 export const GET: APIRoute = async () => {
   try {
-    const sql = getDatabase();
+    const sql = getDatabase(Astro.locals);
     const rows = await sql`
       SELECT id, slug, name, website_url, home_country_code, retailer_type
       FROM retailers
