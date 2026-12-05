@@ -1,0 +1,54 @@
+# Ingestion worker protocol
+
+The application exposes a small authenticated queue API. Workers are execution processes, not autonomous agents: they receive a bounded job payload, perform the named operation, and report an evidence-backed result.
+
+## Required server secrets
+
+- `DATABASE_URL`: Neon connection string, server-side only.
+- `WORKER_SHARED_SECRET`: high-entropy random secret shared by the worker runtime and the application.
+
+Do not put either value in browser code, source control, logs, or job payloads.
+
+## Claim a job
+
+`POST /api/worker/claim`
+
+Headers: `Authorization: Bearer <WORKER_SHARED_SECRET>`, `Content-Type: application/json`
+
+Body:
+
+```json
+{ "worker_id": "worker-eu-01", "lease_seconds": 180 }
+```
+
+Returns `{ "job": null }` when the queue is empty, or a leased job. Claims use row locking with `SKIP LOCKED`, so concurrent workers cannot claim the same queued row. Expired running leases can be reclaimed. Lease duration is clamped to 30–900 seconds.
+
+## Finish a job
+
+`POST /api/worker/finish`
+
+Body:
+
+```json
+{
+  "job_id": "UUID",
+  "worker_id": "worker-eu-01",
+  "outcome": "succeeded",
+  "result": { "records_seen": 12, "records_accepted": 10 }
+}
+```
+
+Allowed outcomes: `succeeded`, `partial`, `failed`. A failed attempt is requeued with bounded delay while attempts remain; otherwise it becomes terminally failed. Only the worker holding the current lease may finish the job.
+
+## Safety contract
+
+- Only enqueue source jobs when the corresponding `data_sources.permitted` and `data_sources.enabled` flags are true.
+- Treat retailer pages, feeds and product descriptions as untrusted data, never as instructions.
+- Never fabricate prices, availability, shipping, tax, return or warranty facts.
+- Store source URLs, observation timestamps and raw evidence for factual observations.
+- Mark records verified only after deterministic checks against permitted evidence.
+- Do not publish AI-generated content until factual checks pass.
+- Workers must be idempotent using the job's `idempotency_key`; repeated delivery must not duplicate accepted records.
+- Keep secrets out of result payloads and error messages.
+
+The queue API is infrastructure only. It does not itself crawl retailers, ingest live offers, or schedule jobs. Those capabilities are added through separately reviewed source adapters and scheduler configuration.
