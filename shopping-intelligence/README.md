@@ -4,11 +4,11 @@ An isolated global shopping discovery and comparison application, operated indep
 
 ## Safety boundary
 - All application code remains under `shopping-intelligence/`.
-- Do not modify the existing mall pages, root Netlify configuration, checkout, production data, or current deployment workflows.
+- Do not modify existing mall pages, root Netlify configuration, checkout, production data, or current deployment workflows.
 - This app uses its own Neon project and database. It must never connect to HLM, HIMCP, or the mall's production database.
 
 ## Architecture
-- Astro static-first frontend; deployment will be configured separately from the existing mall.
+- Astro server-rendered application on Cloudflare Pages.
 - Dedicated Neon PostgreSQL database: `gotit_shopping`.
 - Server-side API layer only for database access. Never expose a Postgres connection string or privileged credential in browser code.
 - Separate scheduled ingestion and AI editorial pipeline.
@@ -22,7 +22,22 @@ An isolated global shopping discovery and comparison application, operated indep
 ## Database
 The initial Neon schema is tracked in `db/migrations/0001_initial.sql`. It covers markets, retailers, retailer-market availability, categories, canonical products, retailer listings, price observations, data-source permissions, ingestion runs, schedules, AI content, and audit events.
 
+The initial reference seed contains the 50 retailer positions from the existing store specification and 12 matching categories. Retailers are reference records only; this does not imply stock or shipping coverage in every country.
+
 All price and availability claims must retain provenance and timestamps. Sources must be official APIs, affiliate/merchant feeds, or otherwise explicitly permitted sources. Unverified or stale data must not be presented as verified.
+
+## API routes
+- `GET /api/health.json` — server-side database connectivity check.
+- `GET /api/retailers.json` — active retailer directory.
+- `GET /api/categories.json` — categories and current product counts.
+- `GET /api/products/search.json?q=...` — parameterized product search.
+
+These are read-only public endpoints. No write or ingestion endpoint is exposed publicly.
+
+## Environment and deployment
+Set `DATABASE_URL` as a **server-side Cloudflare Pages secret** for both preview and production environments. Do not prefix it with `PUBLIC_`, commit it, or place it in client-side code. The deployment remains disabled until the secret is configured and CI passes.
+
+For local development, copy `.env.example` to a private `.env` file and supply a Neon connection string for the dedicated project.
 
 ## Local development
 ```bash
@@ -33,5 +48,5 @@ npm run build
 npm run preview
 ```
 
-## Environment
-Copy `.env.example` to a private local environment file. Never commit real credentials. The database URL is server-only and must not use a `PUBLIC_` prefix.
+## Quality gate
+GitHub Actions workflow `.github/workflows/shopping-intelligence-ci.yml` runs Astro type-checking and a production build when this application changes. It does not deploy the existing mall.
