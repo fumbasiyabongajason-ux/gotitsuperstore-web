@@ -1,6 +1,6 @@
 import type { APIRoute } from "astro";
 import { neon } from "@neondatabase/serverless";
-import { getWorkerEnvironment, isAuthorizedWorker } from "../../../../lib/worker-auth";
+import { getWorkerEnvironment, isAuthorizedWorker } from "../../../lib/worker-auth";
 
 export const prerender = false;
 
