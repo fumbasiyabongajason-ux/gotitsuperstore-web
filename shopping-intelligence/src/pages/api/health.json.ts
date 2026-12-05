@@ -3,7 +3,7 @@ import { getDatabase } from "../../lib/db";
 
 export const GET: APIRoute = async () => {
   try {
-    const sql = getDatabase();
+    const sql = getDatabase(Astro.locals);
     const result = await sql`SELECT 1::int AS ok, now() AS database_time`;
     return Response.json(
       { status: "ok", database: "connected", checkedAt: result[0]?.database_time },
