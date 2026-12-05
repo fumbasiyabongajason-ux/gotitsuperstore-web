@@ -30,7 +30,9 @@ All price and availability claims must retain provenance and timestamps. Sources
 - `GET /api/health.json` — server-side database connectivity check.
 - `GET /api/retailers.json` — active retailer directory.
 - `GET /api/categories.json` — categories and current product counts.
+- `GET /api/markets.json` — active supported market directory and currencies.
 - `GET /api/products/search.json?q=...` — parameterized product search.
+- `GET /api/products/:id/offers.json?market=ZA` — retailer offers with verified prices only when the latest observation is verified and no older than seven days; stale/unverified offers are explicitly labelled.
 
 These are read-only public endpoints. No write or ingestion endpoint is exposed publicly.
 
