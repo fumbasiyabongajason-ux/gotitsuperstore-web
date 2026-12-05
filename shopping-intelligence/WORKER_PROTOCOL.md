@@ -9,6 +9,10 @@ The application exposes a small authenticated queue API. Workers are execution p
 
 Do not put either value in browser code, source control, logs, or job payloads.
 
+## Enqueue a job
+
+`POST /api/worker/enqueue` uses the same bearer secret. The body must include `source_id`, an allowed `job_type`, and a stable `idempotency_key`; `payload` and `priority` are optional. The server inserts a job only when the referenced `data_sources` row is both `permitted = true` and `enabled = true`. Repeated idempotency keys return the existing job instead of creating duplicates. Unapproved or disabled sources are rejected.
+
 ## Claim a job
 
 `POST /api/worker/claim`
