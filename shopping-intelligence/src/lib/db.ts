@@ -1,11 +1,15 @@
 import { neon } from "@neondatabase/serverless";
-import { env } from "cloudflare:workers";
 
-type RuntimeBindings = { DATABASE_URL?: string };
-const bindings = env as unknown as RuntimeBindings;
+type CloudflareLocals = {
+  runtime?: {
+    env?: {
+      DATABASE_URL?: string;
+    };
+  };
+};
 
-export function getDatabase() {
-  const connectionString = bindings.DATABASE_URL;
+export function getDatabase(locals: unknown) {
+  const connectionString = (locals as CloudflareLocals).runtime?.env?.DATABASE_URL;
   if (!connectionString) {
     throw new Error("DATABASE_URL is not configured for this deployment.");
   }
