@@ -14,7 +14,7 @@ export const GET: APIRoute = async ({ url }) => {
   }
 
   try {
-    const sql = getDatabase();
+    const sql = getDatabase(Astro.locals);
     const rows = await sql`
       SELECT p.id, p.canonical_name, p.brand, p.model_number, p.gtin,
              p.description, p.image_url, c.slug AS category_slug, c.name AS category_name
