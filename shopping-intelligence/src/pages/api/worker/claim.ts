@@ -32,7 +32,21 @@ export const POST: APIRoute = async ({ request, locals }) => {
 
   try {
     const jobs = await sql`
-      WITH candidate AS (
+      WITH exhausted AS (
+        UPDATE ingestion_jobs
+        SET status = 'failed',
+            error_summary = COALESCE(error_summary, 'Worker lease expired after maximum attempts.'),
+            locked_at = NULL,
+            locked_by = NULL,
+            lease_expires_at = NULL,
+            completed_at = now(),
+            updated_at = now()
+        WHERE status = 'running'
+          AND lease_expires_at < now()
+          AND attempt_count >= max_attempts
+        RETURNING id
+      ),
+      candidate AS (
         SELECT id
         FROM ingestion_jobs
         WHERE available_at <= now()
