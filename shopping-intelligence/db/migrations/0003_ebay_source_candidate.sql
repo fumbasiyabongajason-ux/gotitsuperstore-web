@@ -10,7 +10,7 @@ SELECT
   'official_api',
   'eBay Browse API (US) — pending approval',
   'https://api.ebay.com/buy/browse/v1/item_summary/search',
-  'https://developer.ebay.com/develop/api/buy/browse_api',
+  'https://developer.ebay.com/api-docs/buy/buy-requirements.html',
   false,
   false,
   '{
