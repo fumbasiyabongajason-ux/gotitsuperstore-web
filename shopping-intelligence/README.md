@@ -20,7 +20,7 @@ An isolated global shopping discovery and comparison application, operated indep
 3. **Intelligence and updates:** scheduled source ingestion, validation, price freshness checks, AI summaries, and publication gates.
 
 ## Database
-The initial Neon schema is tracked in `db/migrations/0001_initial.sql`. It covers markets, retailers, retailer-market availability, categories, canonical products, retailer listings, price observations, data-source permissions, ingestion runs, schedules, AI content, and audit events.
+The Neon schema is tracked in ordered migrations `0001` through `0005`. In addition to markets, retailers, products, offers, sources, schedules, ingestion and audit records, it now includes global shipping quotes, exchange rates, return/warranty evidence, product identifiers, human-reviewable product match candidates, and recommendation evidence snapshots. Migration `0005_product_intelligence.sql` adds the product identity and recommendation layer.
 
 The initial reference seed contains the 50 retailer positions from the existing store specification and 12 matching categories. Retailers are reference records only; this does not imply stock or shipping coverage in every country.
 
@@ -33,6 +33,7 @@ All price and availability claims must retain provenance and timestamps. Sources
 - `GET /api/markets.json` — active supported market directory and currencies.
 - `GET /api/products/search.json?q=...` — parameterized product search.
 - `GET /api/products/:id/offers.json?market=ZA` — retailer offers with verified prices only when the latest observation is verified and no older than seven days; stale/unverified offers are explicitly labelled.
+- `GET /api/products/:id/comparison.json?market=ZA` — cross-retailer offer comparison with source timestamps, evidence URLs, price freshness and explicit currency-conversion status; it never ranks stale or unverified prices as verified.
 
 These are read-only public endpoints. No write or ingestion endpoint is exposed publicly.
 
