@@ -3,6 +3,7 @@ const secret = required("WORKER_SHARED_SECRET");
 const workerId = process.env.WORKER_ID || `github-worker-${process.env.GITHUB_RUN_ID || process.pid}`;
 const pollIntervalMs = boundedNumber(process.env.POLL_INTERVAL_MS,2000,500,60000);
 const leaseSeconds = boundedNumber(process.env.LEASE_SECONDS,180,30,900);
+const heartbeatIntervalMs = boundedNumber(process.env.HEARTBEAT_INTERVAL_MS,30000,10000,120000);
 const schedulerIntervalMs = boundedNumber(process.env.SCHEDULER_INTERVAL_MS,60000,15000,3600000);
 const maxJobs = boundedNumber(process.env.MAX_JOBS_PER_RUN,20,1,100);
 const maxRuntimeMs = boundedNumber(process.env.MAX_RUNTIME_MS,240000,30000,300000);
@@ -35,11 +36,24 @@ async function execute(job){
  if(!handler)throw new Error(`No approved adapter is registered for job type: ${job.job_type}`);
  return handler(job);
 }
+async function executeWithHeartbeat(job){
+ let heartbeatInFlight=false;
+ let heartbeatTask=null;
+ const timer=setInterval(()=>{
+  if(heartbeatInFlight)return;
+  heartbeatInFlight=true;
+  heartbeatTask=request("/api/worker/heartbeat",{job_id:job.id,worker_id:workerId,lease_seconds:leaseSeconds})
+   .catch(error=>console.error("Worker heartbeat failed:",error instanceof Error?error.message:"unknown error"))
+   .finally(()=>{heartbeatInFlight=false;});
+ },heartbeatIntervalMs);
+ try{return await execute(job);}
+ finally{clearInterval(timer);if(heartbeatTask)await heartbeatTask;}
+}
 async function processOne(){
  const claimed=await request("/api/worker/claim",{worker_id:workerId,lease_seconds:leaseSeconds});
  const job=claimed.job;if(!job)return false;
  try{
-  const result=await execute(job);
+  const result=await executeWithHeartbeat(job);
   await request("/api/worker/finish",{job_id:job.id,worker_id:workerId,outcome:result?.partial?"partial":"succeeded",result:result??{}});
  }catch(error){
   await request("/api/worker/finish",{job_id:job.id,worker_id:workerId,outcome:"failed",
