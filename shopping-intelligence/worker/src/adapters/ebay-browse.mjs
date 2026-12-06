@@ -74,7 +74,7 @@ export async function runEbayBrowseJob(job, { apiRequest }) {
   };
   const campaignId = process.env.EBAY_AFFILIATE_CAMPAIGN_ID;
   if (campaignId) {
-    if (!/^\\d{10}$/.test(campaignId)) throw new Error("EBAY_AFFILIATE_CAMPAIGN_ID must be a 10-digit eBay Partner Network campaign ID.");
+    if (!/^\d{10}$/.test(campaignId)) throw new Error("EBAY_AFFILIATE_CAMPAIGN_ID must be a 10-digit eBay Partner Network campaign ID.");
     const context = [`affiliateCampaignId=${campaignId}`];
     const referenceId = process.env.EBAY_AFFILIATE_REFERENCE_ID;
     if (referenceId) context.push(`affiliateReferenceId=${referenceId.slice(0, 256)}`);
