@@ -35,10 +35,12 @@ The Node 22 worker runs a scheduler tick, claims authenticated leased jobs and r
 - Frankfurter reference FX (`frankfurter-v1`)
 - OpenAI Responses API or Gemini generateContent for unpublished editorial drafts
 
-Only registered adapters are scheduled. Unsupported job types are not put onto the production queue. The worker re-checks that a source remains both permitted and enabled at claim time, not only at enqueue time. Editorial output is saved as `draft` with `needs_review`; no automatic publishing.
+Only registered adapters are scheduled and accepted by the queue. The worker re-checks that a source remains both permitted and enabled at claim time, not only at enqueue time. Editorial output is saved as `draft` with `needs_review`; no automatic publishing.
 
 ## Environment and deployment
-Cloudflare Pages requires server-side `DATABASE_URL` and `WORKER_SHARED_SECRET`. The separate worker requires `WORKER_API_BASE_URL` and the same shared secret. eBay, merchant feed, FX and AI credentials are configured only after the respective source/access requirements are met. Credentials remain server-side; never commit them or expose them to browser code.
+Cloudflare Pages requires server-side `DATABASE_URL` and `WORKER_SHARED_SECRET`. The manual Pages workflow additionally requires GitHub secret `CLOUDFLARE_API_TOKEN` and repository variable `CLOUDFLARE_ACCOUNT_ID`; it can deploy only from `feat/global-shopping-intelligence` after the explicit `DEPLOY` confirmation. Keep database and worker secrets in their respective hosting environments, not in the GitHub workflow.
+
+The separate Render worker is described by `render.yaml`. Its runtime requires `WORKER_API_BASE_URL` and the same `WORKER_SHARED_SECRET`. eBay, merchant feed, FX and AI credentials are configured only after the respective source/access requirements are met. Credentials remain server-side; never commit them or expose them to browser code.
 
 ## Quality and release gate
 ```bash
@@ -51,4 +53,4 @@ npm audit --audit-level=high
 ```
 GitHub Actions runs the integrated release checks. The existing mall is not deployed by this workflow.
 
-Production is not considered ready until the dedicated database migration is applied, secrets are configured, at least one retailer source is permitted and enabled, live ingestion and end-to-end smoke tests pass, and both the Pages app and worker are deployed and observed healthy. Keep this PR in draft until those gates pass.
+Production is not considered ready until the dedicated database migration is applied, hosting secrets are configured, at least one retailer source is permitted and enabled, live ingestion and end-to-end smoke tests pass, and both the Pages app and worker are deployed and observed healthy. Keep this PR in draft until those gates pass.
