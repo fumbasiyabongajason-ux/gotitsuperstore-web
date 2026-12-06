@@ -23,8 +23,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
-          cache-dependency-path: shopping-intelligence/package-lock.json
       - name: Install dependencies
         run: npm install
       - name: Release preflight (isolation, source gates and migrations)
