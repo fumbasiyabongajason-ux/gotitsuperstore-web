@@ -53,4 +53,5 @@ jobs:
           IDLE_EXIT_MS: "15000"
           POLL_INTERVAL_MS: "2000"
           LEASE_SECONDS: "180"
+          HEARTBEAT_INTERVAL_MS: "30000"
         run: node worker/src/index.mjs
