@@ -34,8 +34,6 @@ export const POST: APIRoute = async ({ request, locals }) => {
           CASE
             WHEN a.configuration->>'adapter' = 'frankfurter-v1' THEN 'refresh_exchange_rates'
             WHEN a.task_type = 'retailer_ingestion' THEN 'ingest_feed'
-            WHEN a.task_type = 'price_verification' THEN 'verify_price'
-            WHEN a.task_type = 'stale_data_scan' THEN 'verify_stock'
             WHEN a.task_type = 'ai_content_refresh' THEN 'generate_editorial'
           END,
           'schedule:' || a.id::text || ':' || to_char(now() AT TIME ZONE 'UTC', 'YYYYMMDDHH24MI'),
@@ -44,7 +42,10 @@ export const POST: APIRoute = async ({ request, locals }) => {
             THEN LEAST(1000, GREATEST(1, (a.configuration->>'priority')::integer))::smallint
             ELSE 100 END
         FROM advanced a
-        WHERE a.task_type IN ('retailer_ingestion','price_verification','stale_data_scan','ai_content_refresh')
+        WHERE a.configuration->>'adapter' = 'frankfurter-v1'
+          OR (a.task_type = 'retailer_ingestion'
+              AND a.configuration->>'adapter' IN ('ebay-browse-v1','merchant-csv-v1'))
+          OR a.task_type = 'ai_content_refresh'
         ON CONFLICT (idempotency_key) DO NOTHING
         RETURNING id, source_id, job_type, status, created_at
       )
