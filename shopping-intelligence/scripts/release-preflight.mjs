@@ -8,7 +8,7 @@ const workerEnv = await read("worker/.env.example");
 const wrangler = JSON.parse(await read("wrangler.jsonc"));
 const workflow = await read("../.github/workflows/shopping-intelligence-ci.yml");
 const deployWorkflow = await read("../.github/workflows/shopping-intelligence-pages-deploy.yml");
-const render = await read("render.yaml");
+const workerWorkflow = await read("../.github/workflows/shopping-intelligence-worker.yml");
 const claim = await read("src/pages/api/worker/claim.ts");
 const enqueue = await read("src/pages/api/worker/enqueue.ts");
 const scheduler = await read("src/pages/api/worker/schedule.ts");
@@ -37,11 +37,13 @@ if (!enqueue.includes('new Set(["ingest_feed", "refresh_exchange_rates", "genera
 if (!scheduler.includes("'ebay-browse-v1','merchant-csv-v1'")) {
   failures.push("Scheduler must restrict retailer ingestion to implemented adapters.");
 }
-if (!worker.includes("merchant-csv-v1") || !worker.includes("ebay-browse-v1")) {
-  failures.push("Worker must register the supported retailer adapters.");
+if (!worker.includes("merchant-csv-v1") || !worker.includes("ebay-browse-v1") ||
+    !worker.includes("MAX_JOBS_PER_RUN") || !worker.includes("idleExitMs")) {
+  failures.push("Worker must register supported adapters and exit after a bounded batch.");
 }
-if (!render.includes("type: worker") || !render.includes("rootDir: shopping-intelligence")) {
-  failures.push("Render worker blueprint must remain isolated under shopping-intelligence/.");
+if (!workerWorkflow.includes("schedule:") || !workerWorkflow.includes("MAX_JOBS_PER_RUN") ||
+    !workerWorkflow.includes("WORKER_SHARED_SECRET")) {
+  failures.push("GitHub Actions worker must run scheduled bounded batches with secret-based auth.");
 }
 if (!deployWorkflow.includes("workflow_dispatch:") || !deployWorkflow.includes("confirm_production == 'DEPLOY'") ||
     !deployWorkflow.includes("gotit-shopping-intelligence")) {
@@ -62,5 +64,5 @@ if (failures.length) {
   for (const failure of failures) console.error(`- ${failure}`);
   process.exitCode = 1;
 } else {
-  console.log("Shopping Intelligence release preflight passed: isolated Pages and worker deployment config, secret placeholders, source gates, registered jobs and ordered migrations verified.");
+  console.log("Shopping Intelligence release preflight passed: isolated Cloudflare Pages and GitHub Actions worker, secret placeholders, source gates, registered jobs and ordered migrations verified.");
 }
