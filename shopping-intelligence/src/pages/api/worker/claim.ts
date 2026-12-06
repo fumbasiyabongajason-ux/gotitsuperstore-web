@@ -23,10 +23,13 @@ export const POST: APIRoute = async ({ request, locals }) => {
           locked_at=NULL,locked_by=NULL,lease_expires_at=NULL,completed_at=now(),updated_at=now()
         WHERE status='running' AND lease_expires_at < now() AND attempt_count >= max_attempts RETURNING id
       ), candidate AS (
-        SELECT id FROM ingestion_jobs
-        WHERE available_at <= now() AND attempt_count < max_attempts
-          AND (status='queued' OR (status='running' AND lease_expires_at < now()))
-        ORDER BY priority ASC,available_at ASC,created_at ASC FOR UPDATE SKIP LOCKED LIMIT 1
+        SELECT job.id FROM ingestion_jobs AS job
+        JOIN data_sources AS source ON source.id = job.source_id
+        WHERE job.available_at <= now() AND job.attempt_count < job.max_attempts
+          AND (job.status='queued' OR (job.status='running' AND job.lease_expires_at < now()))
+          AND source.permitted = true AND source.enabled = true
+        ORDER BY job.priority ASC,job.available_at ASC,job.created_at ASC
+        FOR UPDATE OF job SKIP LOCKED LIMIT 1
       )
       UPDATE ingestion_jobs AS job
       SET status='running',attempt_count=job.attempt_count+1,locked_at=now(),locked_by=${workerId},
@@ -34,6 +37,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
       FROM candidate, data_sources AS source
       LEFT JOIN retailers AS retailer ON retailer.id=source.retailer_id
       WHERE job.id=candidate.id AND source.id=job.source_id
+        AND source.permitted = true AND source.enabled = true
       RETURNING job.id,job.source_id,job.job_type,job.priority,job.attempt_count,job.max_attempts,
         job.idempotency_key,job.payload,job.lease_expires_at,
         source.source_type,source.source_url,source.configuration AS source_configuration,
