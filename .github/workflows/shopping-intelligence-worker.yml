@@ -9,7 +9,25 @@ concurrency:
   group: shopping-intelligence-background-worker
   cancel-in-progress: false
 jobs:
+  credential-gate:
+    runs-on: ubuntu-latest
+    outputs:
+      configured: ${{ steps.check.outputs.configured }}
+    steps:
+      - id: check
+        name: Check whether worker credentials are configured
+        env:
+          WORKER_SHARED_SECRET: ${{ secrets.WORKER_SHARED_SECRET }}
+        run: |
+          if [ -n "$WORKER_SHARED_SECRET" ]; then
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+            echo "Worker secret is not wired yet; this scheduled run will safely skip execution."
+          fi
   process-batch:
+    needs: credential-gate
+    if: needs.credential-gate.outputs.configured == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 6
     steps:
@@ -35,9 +53,4 @@ jobs:
           IDLE_EXIT_MS: "15000"
           POLL_INTERVAL_MS: "2000"
           LEASE_SECONDS: "180"
-        run: |
-          if [ -z "$WORKER_SHARED_SECRET" ]; then
-            echo "Worker credentials are not wired yet; safely skipping this scheduled batch."
-            exit 0
-          fi
-          node worker/src/index.mjs
+        run: node worker/src/index.mjs
