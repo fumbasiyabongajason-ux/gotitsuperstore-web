@@ -1,0 +1,41 @@
+name: Shopping Intelligence Background Worker
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: shopping-intelligence-background-worker
+  cancel-in-progress: false
+jobs:
+  process-batch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install application dependencies
+        working-directory: shopping-intelligence
+        run: npm install
+      - name: Validate worker code
+        working-directory: shopping-intelligence
+        run: |
+          find worker/src -type f -name '*.mjs' -print0 | xargs -0 -n1 node --check
+          npm --prefix worker test
+      - name: Process a bounded queue batch
+        working-directory: shopping-intelligence
+        env:
+          WORKER_API_BASE_URL: ${{ vars.SHOPPING_INTELLIGENCE_API_BASE_URL }}
+          WORKER_SHARED_SECRET: ${{ secrets.WORKER_SHARED_SECRET }}
+          MAX_JOBS_PER_RUN: "20"
+          MAX_RUNTIME_MS: "240000"
+          IDLE_EXIT_MS: "15000"
+          POLL_INTERVAL_MS: "2000"
+          LEASE_SECONDS: "180"
+        run: |
+          test -n "$WORKER_API_BASE_URL" || (echo "Missing repository variable SHOPPING_INTELLIGENCE_API_BASE_URL" && exit 1)
+          test -n "$WORKER_SHARED_SECRET" || (echo "Missing repository secret WORKER_SHARED_SECRET" && exit 1)
+          node worker/src/index.mjs
