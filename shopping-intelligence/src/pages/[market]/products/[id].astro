@@ -15,6 +15,8 @@ try {
   if (product && market) {
     offers = await sql`
       SELECT l.id AS listing_id, r.name AS retailer_name, l.product_url, l.affiliate_url, l.availability_status,
+        l.last_verified_at,
+        (l.last_verified_at >= now() - interval '24 hours') AS stock_current,
         p.price, p.currency_code, p.observed_at, p.evidence_url,
         (p.verification_status = 'verified' AND p.observed_at >= now() - interval '7 days'
           AND p.currency_code = ${market.currency_code}) AS verified_current,
@@ -61,12 +63,12 @@ const structuredJson = JSON.stringify(structured).replace(/</g, "\\u003c");
     {product.brand && <p>Brand: {product.brand}</p>}
     {product.image_url && <img src={product.image_url} alt={product.canonical_name} />}
     {product.description && <p>{product.description}</p>}
-    <p><a href={`/api/products/${productId}/price-history.json?market=${marketCode}`}>View verified price history</a></p>
+    <p><a href={`/api/products/${productId}/price-history.json?market=${marketCode}`}>View verified price history</a> · <a href={`/api/products/${productId}/comparison.json?market=${marketCode}`}>Compare evidence-backed landed costs</a> · <a href={`/api/products/${productId}/recommendations.json?market=${marketCode}`}>View explainable recommendations</a></p>
     <h2>Retailer offers</h2>
     {offers.length === 0 ? <p>No retailer offers have been verified for this market yet.</p> :
       <ul>{offers.map((offer) => <li>
         <strong>{offer.retailer_name}</strong> — {offer.verified_current ? `${offer.price} ${offer.currency_code}` : "Price not currently verified"}.
-        <span> Availability: {offer.availability_status ?? "unknown"}.</span>
+        <span> Availability: {offer.stock_current ? (offer.availability_status ?? "unknown") : "unknown or stale"}.</span>
         {offer.verified_current && <small> Verified {new Date(offer.observed_at).toISOString()}</small>}
         {offer.terms_current && <small> Returns: {offer.return_window_days ?? "not stated"} days · Warranty: {offer.warranty_months ?? "not stated"} months · <a href={offer.terms_url} rel="nofollow noopener">Terms evidence</a></small>}
         <a href={offer.product_url} rel="nofollow sponsored noopener" target="_blank">View retailer offer</a>

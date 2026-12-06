@@ -39,10 +39,10 @@ export const POST: APIRoute = async ({ request, locals }) => {
         INSERT INTO exchange_rates (base_currency, quote_currency, rate, source_id, observed_at, verification_status, evidence_url)
         SELECT ${base}, ${quote}, ${rate}, ${body.source_id}::uuid, ${observedAt.toISOString()}::timestamptz, 'verified',
           ${`https://api.frankfurter.dev/v1/${body.date}?from=${base}`}
-        WHERE NOT EXISTS (
-          SELECT 1 FROM exchange_rates WHERE base_currency = ${base} AND quote_currency = ${quote}
-            AND observed_at::date = ${body.date}::date AND verification_status = 'verified'
-        ) RETURNING id
+        ON CONFLICT (base_currency, quote_currency, observed_at)
+          WHERE verification_status = 'verified'
+        DO NOTHING
+        RETURNING id
       `;
       if (inserted.length) accepted += 1; else duplicates += 1;
     }
