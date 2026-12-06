@@ -7,7 +7,7 @@ INSERT INTO data_sources (
 SELECT
   r.id,
   NULL,
-  'partner_feed_pending',
+  'manual_review',
   r.name || ' — access review pending',
   r.website_url,
   NULL,
