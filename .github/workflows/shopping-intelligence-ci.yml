@@ -13,7 +13,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   validate:
-    name: Type-check and production build
+    name: Integrated production-readiness checks
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -23,14 +23,18 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+          cache: npm
+          cache-dependency-path: shopping-intelligence/package-lock.json
       - name: Install dependencies
         run: npm install
-      - name: Dependency audit (critical vulnerabilities)
-        run: npm audit --audit-level=critical
+      - name: Release preflight (isolation, source gates and migrations)
+        run: npm run release:preflight
+      - name: Dependency audit (high and critical vulnerabilities)
+        run: npm audit --audit-level=high
       - name: Astro type check
         run: npm run check
       - name: Worker JavaScript syntax check
-        run: node --check worker/src/index.mjs && node --check worker/src/adapters/ebay-browse.mjs && node --check worker/src/adapters/frankfurter.mjs && node --check worker/src/adapters/editorial.mjs && node --check worker/src/adapters/merchant-csv.mjs && node --check worker/src/lib/product-matching.mjs
+        run: find worker/src -type f -name '*.mjs' -print0 | xargs -0 -n1 node --check
       - name: Worker adapter tests
         run: npm --prefix worker test
       - name: Production build
