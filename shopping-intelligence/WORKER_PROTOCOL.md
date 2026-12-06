@@ -31,18 +31,13 @@ Returns `{ "job": null }` when the queue is empty, or a leased job. Claims use r
 
 `POST /api/worker/finish`
 
-Body:
-
-```json
-{
-  "job_id": "UUID",
-  "worker_id": "worker-eu-01",
-  "outcome": "succeeded",
-  "result": { "records_seen": 12, "records_accepted": 10 }
-}
-```
-
 Allowed outcomes: `succeeded`, `partial`, `failed`. A failed attempt is requeued with bounded delay while attempts remain; otherwise it becomes terminally failed. Only the worker holding the current lease may finish the job.
+
+## eBay import endpoint
+
+`POST /api/worker/import-ebay` is called only by the worker after a successful eBay Browse API search. It rechecks that the source UUID is an enabled, permitted `official_api` source tied to the eBay retailer and US market. It validates product URLs, numeric prices and USD currency before writing products, retailer listings and timestamped price observations. Unsupported or malformed records are rejected individually and counted in the ingestion run.
+
+The source record is intentionally registered with `permitted = false` and `enabled = false`. The adapter must not ingest until eBay production access and applicable display, caching, affiliate-link and comparison-use terms are confirmed. Required worker variables are listed in `worker/.env.example`.
 
 ## Safety contract
 
@@ -52,7 +47,7 @@ Allowed outcomes: `succeeded`, `partial`, `failed`. A failed attempt is requeued
 - Store source URLs, observation timestamps and raw evidence for factual observations.
 - Mark records verified only after deterministic checks against permitted evidence.
 - Do not publish AI-generated content until factual checks pass.
-- Workers must be idempotent using the job's `idempotency_key`; repeated delivery must not duplicate accepted records.
 - Keep secrets out of result payloads and error messages.
+- The worker must fail unsupported adapters rather than report false success.
 
-The queue API is infrastructure only. It does not itself crawl retailers, ingest live offers, or schedule jobs. Those capabilities are added through separately reviewed source adapters and scheduler configuration.
+The queue API is infrastructure only. It does not itself crawl retailers, ingest live offers, or schedule jobs. Each source adapter remains separately reviewed and explicitly enabled.
