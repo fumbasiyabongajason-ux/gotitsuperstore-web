@@ -34,6 +34,23 @@ async function getAccessToken() {
   return cachedToken;
 }
 
+export function normalizeEbayItems(items) {
+  return (items ?? []).map(item => ({
+    item_id: item.itemId,
+    title: item.title,
+    product_url: item.itemWebUrl,
+    affiliate_url: item.itemAffiliateWebUrl ?? null,
+    price: item.price?.value,
+    currency: item.price?.currency,
+    gtin: Array.isArray(item.gtins) ? item.gtins[0] : item.gtin ?? null,
+    image_url: item.image?.imageUrl ?? null,
+    brand: item.localizedAspects?.find(aspect => aspect.name?.toLowerCase() === "brand")?.value ?? null,
+    condition: item.condition ?? null,
+    seller: item.seller?.username ?? null,
+    buying_options: item.buyingOptions ?? []
+  }));
+}
+
 export async function runEbayBrowseJob(job, { apiRequest }) {
   const expectedSourceId = required("EBAY_SOURCE_ID");
   if (job.source_id !== expectedSourceId) {
@@ -64,20 +81,7 @@ export async function runEbayBrowseJob(job, { apiRequest }) {
     throw new Error(`eBay Browse API returned HTTP ${response.status}${detail ? `: ${detail}` : ""}`);
   }
 
-  const items = (payload.itemSummaries ?? []).map(item => ({
-    item_id: item.itemId,
-    title: item.title,
-    product_url: item.itemWebUrl,
-    affiliate_url: item.itemAffiliateWebUrl ?? null,
-    price: item.price?.value,
-    currency: item.price?.currency,
-    gtin: Array.isArray(item.gtins) ? item.gtins[0] : item.gtin ?? null,
-    image_url: item.image?.imageUrl ?? null,
-    brand: item.localizedAspects?.find(aspect => aspect.name?.toLowerCase() === "brand")?.value ?? null,
-    condition: item.condition ?? null,
-    seller: item.seller?.username ?? null,
-    buying_options: item.buyingOptions ?? []
-  }));
+  const items = normalizeEbayItems(payload.itemSummaries ?? []);
 
   const imported = await apiRequest("/api/worker/import-ebay", {
     source_id: job.source_id,
