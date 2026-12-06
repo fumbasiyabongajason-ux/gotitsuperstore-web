@@ -4,15 +4,8 @@ import { getWorkerEnvironment, isAuthorizedWorker } from "../../../lib/worker-au
 
 export const prerender = false;
 
-const allowedTypes = new Set([
-  "ingest_feed",
-  "verify_price",
-  "verify_stock",
-  "refresh_shipping",
-  "refresh_terms",
-  "refresh_exchange_rates",
-  "generate_editorial"
-]);
+// Only job types with a registered, tested handler may enter the live queue.
+const allowedTypes = new Set(["ingest_feed", "refresh_exchange_rates", "generate_editorial"]);
 
 export const POST: APIRoute = async ({ request, locals }) => {
   let env: ReturnType<typeof getWorkerEnvironment>;
@@ -43,7 +36,9 @@ export const POST: APIRoute = async ({ request, locals }) => {
   const jobType = body.job_type;
   const idempotencyKey = body.idempotency_key?.trim();
   if (!sourceId || !jobType || !allowedTypes.has(jobType) || !idempotencyKey || idempotencyKey.length > 240) {
-    return new Response(JSON.stringify({ error: "source_id, an allowed job_type and an idempotency_key (1–240 chars) are required." }), { status: 400 });
+    return new Response(JSON.stringify({
+      error: "source_id, a registered job_type (ingest_feed, refresh_exchange_rates, generate_editorial) and an idempotency_key (1–240 chars) are required."
+    }), { status: 400 });
   }
 
   const payload = JSON.stringify(body.payload ?? {});
@@ -58,6 +53,11 @@ export const POST: APIRoute = async ({ request, locals }) => {
       WHERE source.id = ${sourceId}::uuid
         AND source.permitted = true
         AND source.enabled = true
+        AND (
+          (${jobType} = 'ingest_feed' AND source.configuration->>'adapter' IN ('ebay-browse-v1','merchant-csv-v1'))
+          OR (${jobType} = 'refresh_exchange_rates' AND source.configuration->>'adapter' = 'frankfurter-v1')
+          OR ${jobType} = 'generate_editorial'
+        )
       ON CONFLICT (idempotency_key) DO NOTHING
       RETURNING id, source_id, job_type, status, priority, idempotency_key, created_at
     `;
@@ -82,7 +82,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
       });
     }
 
-    return new Response(JSON.stringify({ error: "Source is missing, disabled, or not approved for ingestion." }), { status: 403 });
+    return new Response(JSON.stringify({ error: "Source is missing, disabled, unapproved, or incompatible with the requested adapter." }), { status: 403 });
   } catch {
     return new Response(JSON.stringify({ error: "Unable to enqueue the job." }), { status: 500 });
   }
