@@ -55,10 +55,10 @@ if (!/one consolidated PR/i.test(enginePlan)) failures.push("Integrated engine d
 
 const migrationDir = new URL("db/migrations/", root);
 const migrationFiles = (await readdir(migrationDir)).filter((name) => /^\d{4}_.+\.sql$/.test(name)).sort();
-const expected = Array.from({ length: 7 }, (_, index) => String(index + 1).padStart(4, "0"));
+const expected = Array.from({ length: 8 }, (_, index) => String(index + 1).padStart(4, "0"));
 const actual = migrationFiles.map((name) => name.slice(0, 4));
 if (JSON.stringify(actual) !== JSON.stringify(expected)) {
-  failures.push(`Expected ordered migrations 0001–0007; found ${migrationFiles.join(", ") || "none"}.`);
+  failures.push(`Expected ordered migrations 0001–0008; found ${migrationFiles.join(", ") || "none"}.`);
 }
 
 if (failures.length) {
