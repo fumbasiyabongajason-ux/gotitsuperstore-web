@@ -44,10 +44,10 @@ export const prerender = false;
   </main>
   <footer>Got It Shopping Intelligence · Independent global shopping research</footer>
 <script>
-function byId(id: string): HTMLElement {
+function byId<T extends HTMLElement = HTMLElement>(id: string): T {
   const element = document.getElementById(id);
   if (!element) throw new Error(`Dashboard element not found: ${id}`);
-  return element;
+  return element as T;
 }
 const number = (value: unknown) => Number(value ?? 0).toLocaleString();
 async function refresh() {
