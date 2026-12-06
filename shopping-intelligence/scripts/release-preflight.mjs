@@ -10,6 +10,7 @@ const workflow = await read("../.github/workflows/shopping-intelligence-ci.yml")
 const deployWorkflow = await read("../.github/workflows/shopping-intelligence-pages-deploy.yml");
 const workerWorkflow = await read("../.github/workflows/shopping-intelligence-worker.yml");
 const claim = await read("src/pages/api/worker/claim.ts");
+const heartbeat = await read("src/pages/api/worker/heartbeat.ts");
 const enqueue = await read("src/pages/api/worker/enqueue.ts");
 const scheduler = await read("src/pages/api/worker/schedule.ts");
 const worker = await read("worker/src/index.mjs");
@@ -38,7 +39,8 @@ if (!scheduler.includes("'ebay-browse-v1','merchant-csv-v1'")) {
   failures.push("Scheduler must restrict retailer ingestion to implemented adapters.");
 }
 if (!worker.includes("merchant-csv-v1") || !worker.includes("ebay-browse-v1") ||
-    !worker.includes("MAX_JOBS_PER_RUN") || !worker.includes("idleExitMs")) {
+    !worker.includes("MAX_JOBS_PER_RUN") || !worker.includes("idleExitMs") ||
+    !worker.includes("/api/worker/heartbeat") || !heartbeat.includes("lease_expires_at")) {
   failures.push("Worker must register supported adapters and exit after a bounded batch.");
 }
 if (!workerWorkflow.includes("schedule:") || !workerWorkflow.includes("MAX_JOBS_PER_RUN") ||
