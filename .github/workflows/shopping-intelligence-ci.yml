@@ -40,5 +40,7 @@ jobs:
         run: npm run check
       - name: Worker JavaScript syntax check
         run: node --check worker/src/index.mjs && node --check worker/src/adapters/ebay-browse.mjs
+      - name: Worker adapter tests
+        run: npm --prefix worker test
       - name: Production build
         run: npm run build
