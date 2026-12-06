@@ -7,7 +7,7 @@ This application is isolated under `shopping-intelligence/`. It uses its dedicat
 - Website and API: Cloudflare Pages, root directory `shopping-intelligence`, build command `npm run build`, output `dist`.
 - Background jobs: GitHub Actions workflow `.github/workflows/shopping-intelligence-worker.yml`, scheduled every 15 minutes. Each run processes at most 20 jobs and exits within a bounded runtime.
 - Database: dedicated Neon project `GotItShoppingIntelligence`, database `gotit_shopping`.
-- Delivery: one consolidated GitHub PR. Cloudflare preview deployments are enabled for branches; production auto-deploy is disabled. Production deployment remains an explicit, confirmed workflow dispatch.
+- Delivery: one consolidated GitHub PR. Cloudflare preview deployments are enabled for branches, and the isolated Pages project is configured to deploy production only from `main` after the PR is merged. The manual, explicitly confirmed Pages workflow remains available as a fallback.
 
 ## Required credentials to wire before live operation
 
@@ -22,7 +22,7 @@ This application is isolated under `shopping-intelligence/`. It uses its dedicat
 - Secret `CLOUDFLARE_API_TOKEN`: token scoped to deploy the isolated Pages project.
 - Variable `CLOUDFLARE_ACCOUNT_ID`: Cloudflare account ID for the Pages deployment action.
 
-Do not put secrets in source files, build arguments, browser JavaScript, commits, issue comments or logs. Rotate a secret if it is exposed.
+Do not put secrets in source files, build arguments, browser JavaScript, commits, issue comments or logs. Rotate a secret if it is exposed. The Cloudflare API token and account ID are needed only if using the manual fallback workflow; normal Git-connected deployment uses the existing Cloudflare Pages Git integration.
 
 ## Retailer data permissions
 
@@ -34,7 +34,7 @@ Credentials are not a substitute for source permission. A source must be reviewe
 2. Preview deployment is inspected at both `/` and `/dashboard`.
 3. Configure the dedicated database and worker secrets in preview, then verify database health and a real approved source ingestion.
 4. Verify search, offers, comparison, price history, stock freshness and error handling against real evidence.
-5. Configure production environment variables, run the explicit Pages deployment workflow with confirmation `DEPLOY`, and repeat smoke tests.
+5. Configure production environment variables, merge the approved consolidated PR to `main`, allow Cloudflare Pages to deploy from `main`, and repeat smoke tests.
 6. Connect the custom domain only after the Cloudflare Pages deployment and TLS validation succeed.
 
 ## Dashboard
