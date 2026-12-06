@@ -1,0 +1,47 @@
+---
+import { getDatabase } from "../../lib/db";
+export const prerender = false;
+const marketCode = (Astro.params.market ?? "").toUpperCase();
+if (!/^[A-Z]{2}$/.test(marketCode)) return new Response("Market not found", { status: 404 });
+let market: any = null;
+try {
+  const sql = getDatabase(Astro.locals);
+  const rows = await sql`SELECT country_code, country_name, locale, currency_code FROM markets WHERE country_code = ${marketCode} AND is_active = true LIMIT 1`;
+  market = rows[0] ?? null;
+} catch { return new Response("Shopping market is temporarily unavailable", { status: 503 }); }
+if (!market) return new Response("Market not found", { status: 404 });
+const canonical = new URL(`/${marketCode.toLowerCase()}/`, Astro.site ?? Astro.url).toString();
+---
+<!doctype html>
+<html lang={market.locale}>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width" />
+  <title>Shopping in {market.country_name} | Got It Shopping Intelligence</title>
+  <meta name="description" content={`Discover products and compare evidence-backed shopping offers for ${market.country_name}. Prices and availability are shown only when verified.`} />
+  <link rel="canonical" href={canonical} />
+  <meta property="og:title" content={`Shopping in ${market.country_name}`} />
+  <meta property="og:description" content="Evidence-backed global product discovery and comparison." />
+  <meta property="og:type" content="website" />
+  <link rel="alternate" hreflang={market.locale} href={canonical} />
+  <link rel="alternate" hreflang="x-default" href={new URL("/", Astro.site ?? Astro.url).toString()} />
+</head>
+<body>
+  <header><a href="/">GOT IT · SHOPPING INTELLIGENCE</a><span>{market.country_name} · {market.currency_code}</span></header>
+  <main>
+    <p>LOCALIZED SHOPPING DISCOVERY</p>
+    <h1>Discover and compare products in {market.country_name}</h1>
+    <p>Browse global retailers and compare offers using current, attributable information. Unsupported prices and delivery claims are never presented as verified.</p>
+    <form action="/search" method="get">
+      <label for="q">What are you looking for?</label>
+      <input id="q" name="q" minlength="2" maxlength="120" required />
+      <input type="hidden" name="market" value={marketCode} />
+      <button type="submit">Search products</button>
+    </form>
+    <p>Market currency: {market.currency_code}. Retailer availability and delivery destinations are verified separately.</p>
+  </main>
+</body>
+</html>
+<style>
+  body{margin:0;background:#f6f8f5;color:#17221e;font:16px system-ui,sans-serif}header{display:flex;justify-content:space-between;padding:24px 6vw;background:white}a{color:inherit;text-decoration:none;font-weight:800}main{max-width:850px;margin:10vh auto;padding:24px}h1{font-size:clamp(38px,7vw,68px);line-height:1.05}main p{line-height:1.7;color:#53645a}form{display:flex;gap:10px;flex-wrap:wrap;margin:32px 0}label{width:100%;font-weight:700}input{padding:14px;border:1px solid #ccd6cf;border-radius:8px;flex:1;min-width:220px}button{padding:14px 22px;border:0;border-radius:8px;background:#176b45;color:white;font-weight:700}
+</style>

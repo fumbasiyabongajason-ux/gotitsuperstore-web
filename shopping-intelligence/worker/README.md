@@ -1,26 +1,15 @@
-# Background worker
+# Shopping Intelligence Worker
 
-Node.js 22+ background process for the authenticated ingestion queue.
+Node.js 22 worker for the isolated Shopping Intelligence engine.
 
-## Runtime environment
+## Runtime configuration
+Copy `.env.example` into a private environment file. Configure `WORKER_API_BASE_URL`, the same long random `WORKER_SHARED_SECRET` as the Cloudflare server secret, and a unique `WORKER_ID`. Set eBay credentials and source ID only after eBay access and source terms are approved. Set `FX_SOURCE_ID` only after the Frankfurter source candidate is approved and enabled.
 
-- `WORKER_API_BASE_URL`: deployed application origin, without a trailing slash.
-- `WORKER_SHARED_SECRET`: same high-entropy secret configured on the application server.
-- `WORKER_ID`: optional unique process identifier.
-- `POLL_INTERVAL_MS`: optional idle polling interval (default 5000; clamped 1000–60000).
-- `LEASE_SECONDS`: optional job lease (default 180; clamped 30–900).
+## Runtime
+The process runs a scheduler tick, polls the authenticated queue, atomically claims one leased job at a time, executes a registered adapter, and reports success/partial/failure. Failed jobs use bounded retry delays; expired leases are reclaimed by the API.
 
-For eBay Browse API integration, configure the variables in `worker/.env.example`.
-See `ADAPTERS.md` for the adapter's approval gate and data-handling boundaries.
+## Registered adapters
+- `ingest_feed`: eBay Browse API adapter (disabled until approved source and credentials exist).
+- `refresh_exchange_rates`: Frankfurter reference-rate adapter (disabled until source approval and enablement).
 
-Run with `npm start` from this directory.
-
-## Adapter policy
-
-Retailer adapters must use official APIs or feeds and be reviewed against source
-terms before activation. The worker rejects unsupported job types and does not
-report fabricated success. Multiple worker replicas can run concurrently because
-job claiming is protected by database row locks and expiring leases.
-
-Do not deploy until the application is deployed, both worker shared secrets are
-configured, the source is approved and enabled, and adapter credentials are set.
+Other job types intentionally fail closed until an adapter is implemented and registered. The worker never reports success for a job it did not execute.

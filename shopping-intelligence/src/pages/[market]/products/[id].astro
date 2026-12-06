@@ -1,0 +1,80 @@
+---
+import { getDatabase } from "../../../lib/db";
+export const prerender = false;
+const marketCode = (Astro.params.market ?? "").toUpperCase();
+const productId = Astro.params.id ?? "";
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+if (!/^[A-Z]{2}$/.test(marketCode) || !UUID.test(productId)) return new Response("Not found", { status: 404 });
+let product: any = null, offers: any[] = [], market: any = null;
+try {
+  const sql = getDatabase(Astro.locals);
+  const result = await sql`SELECT id, canonical_name, brand, model_number, description, image_url, gtin FROM products WHERE id = ${productId}::uuid LIMIT 1`;
+  product = result[0] ?? null;
+  const markets = await sql`SELECT country_code, country_name, locale, currency_code FROM markets WHERE country_code = ${marketCode} AND is_active = true LIMIT 1`;
+  market = markets[0] ?? null;
+  if (product && market) {
+    offers = await sql`
+      SELECT l.id AS listing_id, r.name AS retailer_name, l.product_url, l.affiliate_url, l.availability_status,
+        p.price, p.currency_code, p.observed_at, p.evidence_url,
+        (p.verification_status = 'verified' AND p.observed_at >= now() - interval '7 days'
+          AND p.currency_code = ${market.currency_code}) AS verified_current,
+        t.return_window_days, t.return_shipping_payer, t.warranty_months, t.warranty_provider,
+        t.terms_url, (t.verification_status = 'verified' AND t.observed_at >= now() - interval '90 days') AS terms_current
+      FROM retailer_listings l JOIN retailers r ON r.id = l.retailer_id
+      LEFT JOIN LATERAL (SELECT price, currency_code, observed_at, evidence_url, verification_status
+        FROM price_observations WHERE listing_id = l.id ORDER BY observed_at DESC LIMIT 1) p ON true
+      LEFT JOIN LATERAL (SELECT return_window_days, return_shipping_payer, warranty_months, warranty_provider,
+        terms_url, observed_at, verification_status FROM return_warranty_terms
+        WHERE listing_id = l.id AND market_id = (SELECT id FROM markets WHERE country_code = ${marketCode} LIMIT 1)
+        ORDER BY observed_at DESC LIMIT 1) t ON true
+      JOIN markets m ON m.id = l.market_id
+      WHERE l.product_id = ${productId}::uuid AND l.is_active = true
+        AND m.country_code = ${marketCode} ORDER BY verified_current DESC, p.price ASC NULLS LAST LIMIT 30
+    `;
+  }
+} catch { return new Response("Product page temporarily unavailable", { status: 503 }); }
+if (!product || !market) return new Response("Product not found", { status: 404 });
+const title = `${product.canonical_name} | ${market.country_name} | Got It Shopping Intelligence`;
+const canonical = new URL(`/${marketCode.toLowerCase()}/products/${productId}`, Astro.site ?? Astro.url).toString();
+const structured = {
+  "@context": "https://schema.org", "@type": "Product", name: product.canonical_name,
+  brand: product.brand ? { "@type": "Brand", name: product.brand } : undefined,
+  model: product.model_number || undefined, gtin: product.gtin || undefined,
+  image: product.image_url || undefined, description: product.description || undefined
+};
+const structuredJson = JSON.stringify(structured).replace(/</g, "\\u003c");
+---
+<!doctype html>
+<html lang={market.locale}>
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width" />
+  <title>{title}</title><meta name="description" content={product.description ?? `Compare ${product.canonical_name} offers in ${market.country_name} using evidence-backed retailer data.`} />
+  <link rel="canonical" href={canonical} />
+  <meta property="og:type" content="product" /><meta property="og:title" content={title} />
+  {product.image_url && <meta property="og:image" content={product.image_url} />}
+  <script type="application/ld+json" set:html={structuredJson} />
+</head>
+<body>
+  <header><a href={`/${marketCode.toLowerCase()}/`}>GOT IT · {market.country_name}</a></header>
+  <main>
+    <p>PRODUCT RESEARCH · {market.country_name}</p><h1>{product.canonical_name}</h1>
+    {product.brand && <p>Brand: {product.brand}</p>}
+    {product.image_url && <img src={product.image_url} alt={product.canonical_name} />}
+    {product.description && <p>{product.description}</p>}
+    <p><a href={`/api/products/${productId}/price-history.json?market=${marketCode}`}>View verified price history</a></p>
+    <h2>Retailer offers</h2>
+    {offers.length === 0 ? <p>No retailer offers have been verified for this market yet.</p> :
+      <ul>{offers.map((offer) => <li>
+        <strong>{offer.retailer_name}</strong> — {offer.verified_current ? `${offer.price} ${offer.currency_code}` : "Price not currently verified"}.
+        <span> Availability: {offer.availability_status ?? "unknown"}.</span>
+        {offer.verified_current && <small> Verified {new Date(offer.observed_at).toISOString()}</small>}
+        {offer.terms_current && <small> Returns: {offer.return_window_days ?? "not stated"} days · Warranty: {offer.warranty_months ?? "not stated"} months · <a href={offer.terms_url} rel="nofollow noopener">Terms evidence</a></small>}
+        <a href={offer.product_url} rel="nofollow sponsored noopener" target="_blank">View retailer offer</a>
+      </li>)}</ul>}
+    <p>Only current verified prices in the market currency are shown as verified. Shipping, taxes, returns and warranty are separately evidence-checked.</p>
+  </main>
+</body>
+</html>
+<style>
+body{margin:0;background:#f7f8f5;color:#17221e;font:16px system-ui,sans-serif}header{padding:22px 6vw;background:white}a{color:#176b45}main{max-width:900px;margin:7vh auto;padding:24px}h1{font-size:clamp(36px,6vw,60px)}img{max-width:280px;max-height:280px;object-fit:contain}li{padding:16px;border-bottom:1px solid #dde5de;line-height:1.8}li a{display:block}small{display:block;color:#68776e}
+</style>
