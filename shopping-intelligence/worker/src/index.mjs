@@ -31,9 +31,13 @@ async function request(path, body) {
   return payload;
 }
 
-// Retailer-specific adapters are registered here only after their source terms
-// and permitted/enabled flags have been reviewed. Never fabricate success.
-const handlers = new Map();
+import { runEbayBrowseJob } from "./adapters/ebay-browse.mjs";
+
+// The adapter is code-ready but the database source remains disabled until
+// eBay access and applicable data-use terms are approved.
+const handlers = new Map([
+  ["ingest_feed", job => runEbayBrowseJob(job, { apiRequest: request })]
+]);
 
 async function execute(job) {
   const handler = handlers.get(job.job_type);
