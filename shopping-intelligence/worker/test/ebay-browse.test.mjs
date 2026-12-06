@@ -6,6 +6,8 @@ process.env.EBAY_CLIENT_ID = "test-client";
 process.env.EBAY_CLIENT_SECRET = "test-secret";
 process.env.EBAY_SOURCE_ID = "source-ebay-us";
 process.env.EBAY_MARKETPLACE_ID = "EBAY_US";
+process.env.EBAY_AFFILIATE_CAMPAIGN_ID = "1234567890";
+process.env.EBAY_AFFILIATE_REFERENCE_ID = "shopping-test";
 
 test("normalizes eBay item summaries without inventing missing fields", () => {
   const [item] = normalizeEbayItems([{
@@ -70,6 +72,7 @@ test("uses OAuth, searches the selected marketplace and submits normalized evide
     assert.match(requests[0].url, /identity\/v1\/oauth2\/token/);
     assert.match(requests[1].url, /q=mechanical\+keyboard/);
     assert.equal(requests[1].init.headers["X-EBAY-C-MARKETPLACE-ID"], "EBAY_US");
+    assert.equal(requests[1].init.headers["X-EBAY-C-ENDUSERCTX"], "affiliateCampaignId=1234567890,affiliateReferenceId=shopping-test");
     assert.equal(imported.path, "/api/worker/import-ebay");
     assert.equal(imported.body.items[0].price, "49.50");
     assert.equal(result.records_accepted, 1);
