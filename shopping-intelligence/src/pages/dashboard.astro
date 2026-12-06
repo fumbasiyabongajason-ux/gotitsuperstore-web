@@ -44,41 +44,45 @@ export const prerender = false;
   </main>
   <footer>Got It Shopping Intelligence · Independent global shopping research</footer>
 <script>
-const $ = (id) => document.getElementById(id);
-const number = (value) => Number(value ?? 0).toLocaleString();
+function byId(id: string): HTMLElement {
+  const element = document.getElementById(id);
+  if (!element) throw new Error(`Dashboard element not found: ${id}`);
+  return element;
+}
+const number = (value: unknown) => Number(value ?? 0).toLocaleString();
 async function refresh() {
-  $("refresh").disabled = true;
-  $("overall").textContent = "Checking live database status…";
+  byId<HTMLButtonElement>("refresh").disabled = true;
+  byId("overall").textContent = "Checking live database status…";
   try {
     const response = await fetch("/api/dashboard.json", { headers: { accept: "application/json" }, cache: "no-store" });
     const data = await response.json();
     if (!response.ok || data.status !== "ok") throw new Error(data.message || "Database unavailable");
-    $("overall").textContent = "Database connected · live aggregate status";
-    $("overall").className = "overall good";
-    $("db-state").textContent = "Connected";
-    $("db-state").className = "good-text";
-    $("products").textContent = number(data.catalogue.products);
-    $("listings").textContent = number(data.catalogue.listings);
-    $("prices").textContent = number(data.catalogue.price_observations);
-    $("markets").textContent = number(data.markets);
-    $("sources").textContent = number(data.sources.active);
-    $("sources-detail").textContent = number(data.sources.total) + " registered in total";
-    $("queue").textContent = number(data.queue.queued) + " / " + number(data.queue.running);
-    $("failed").textContent = "Failed jobs: " + number(data.queue.failed);
-    $("catalogue-state").textContent = Number(data.catalogue.products) > 0 && Number(data.catalogue.price_observations) > 0 ? "Evidence available" : "No live catalogue evidence yet";
-    $("source-state").textContent = number(data.sources.active) + " approved and enabled";
-    $("last-run").textContent = data.lastIngestionAt ? new Date(data.lastIngestionAt).toLocaleString() : "No completed ingestion yet";
-    $("checked").textContent = "Last checked: " + new Date(data.checkedAt).toLocaleString();
+    byId("overall").textContent = "Database connected · live aggregate status";
+    byId("overall").className = "overall good";
+    byId("db-state").textContent = "Connected";
+    byId("db-state").className = "good-text";
+    byId("products").textContent = number(data.catalogue.products);
+    byId("listings").textContent = number(data.catalogue.listings);
+    byId("prices").textContent = number(data.catalogue.price_observations);
+    byId("markets").textContent = number(data.markets);
+    byId("sources").textContent = number(data.sources.active);
+    byId("sources-detail").textContent = number(data.sources.total) + " registered in total";
+    byId("queue").textContent = number(data.queue.queued) + " / " + number(data.queue.running);
+    byId("failed").textContent = "Failed jobs: " + number(data.queue.failed);
+    byId("catalogue-state").textContent = Number(data.catalogue.products) > 0 && Number(data.catalogue.price_observations) > 0 ? "Evidence available" : "No live catalogue evidence yet";
+    byId("source-state").textContent = number(data.sources.active) + " approved and enabled";
+    byId("last-run").textContent = data.lastIngestionAt ? new Date(data.lastIngestionAt).toLocaleString() : "No completed ingestion yet";
+    byId("checked").textContent = "Last checked: " + new Date(data.checkedAt).toLocaleString();
   } catch (error) {
-    $("overall").textContent = error instanceof Error ? error.message : "Dashboard unavailable";
-    $("overall").className = "overall bad";
-    $("db-state").textContent = "Unavailable";
-    $("db-state").className = "bad-text";
-    $("catalogue-state").textContent = "Not verified";
-    $("source-state").textContent = "Not verified";
-  } finally { $("refresh").disabled = false; }
+    byId("overall").textContent = error instanceof Error ? error.message : "Dashboard unavailable";
+    byId("overall").className = "overall bad";
+    byId("db-state").textContent = "Unavailable";
+    byId("db-state").className = "bad-text";
+    byId("catalogue-state").textContent = "Not verified";
+    byId("source-state").textContent = "Not verified";
+  } finally { byId<HTMLButtonElement>("refresh").disabled = false; }
 }
-$("refresh").addEventListener("click", refresh);
+byId<HTMLButtonElement>("refresh").addEventListener("click", refresh);
 refresh();
 </script>
 </body>
