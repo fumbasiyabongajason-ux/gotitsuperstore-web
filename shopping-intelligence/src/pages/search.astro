@@ -1,0 +1,35 @@
+---
+import { getDatabase } from "../lib/db";
+export const prerender = false;
+const query = (Astro.url.searchParams.get("q") ?? "").trim();
+const marketCode = (Astro.url.searchParams.get("market") ?? "ZA").trim().toUpperCase();
+if (query.length < 2 || query.length > 120 || !/^[A-Z]{2}$/.test(marketCode)) return new Response("Invalid search request", { status: 400 });
+let products: any[] = [], market: any = null;
+try {
+  const sql = getDatabase(Astro.locals);
+  const [marketRows, productRows] = await Promise.all([
+    sql`SELECT country_code,country_name,locale,currency_code FROM markets WHERE country_code=${marketCode} AND is_active=true LIMIT 1`,
+    sql`SELECT id,canonical_name,brand,description,image_url FROM products
+      WHERE canonical_name ILIKE ${"%" + query + "%"} OR COALESCE(brand,'') ILIKE ${"%" + query + "%"}
+      OR COALESCE(model_number,'') ILIKE ${"%" + query + "%"} OR COALESCE(gtin,'')=${query}
+      ORDER BY CASE WHEN lower(canonical_name)=lower(${query}) THEN 0 ELSE 1 END, canonical_name LIMIT 50`
+  ]);
+  market = marketRows[0] ?? null; products = productRows;
+} catch { return new Response("Search is temporarily unavailable", { status: 503 }); }
+if (!market) return new Response("Market not found", { status: 404 });
+---
+<!doctype html>
+<html lang={market.locale}>
+<head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width"/><title>Search results for {query} | Got It</title><meta name="robots" content="noindex,follow"/></head>
+<body>
+<header><a href="/">GOT IT · SHOPPING INTELLIGENCE</a><span>{market.country_name} · {market.currency_code}</span></header>
+<main><p>PRODUCT SEARCH</p><h1>Results for “{query}”</h1>
+{products.length ? <ul>{products.map((product)=><li>
+{product.image_url && <img src={product.image_url} alt={product.canonical_name}/>}
+<h2>{product.canonical_name}</h2>{product.brand && <p>{product.brand}</p>}
+<a href={`/${marketCode.toLowerCase()}/products/${product.id}`}>Compare retailer offers</a>
+</li>)}</ul> : <p>No matching products are in the catalogue yet. Approved retailer integrations will expand coverage.</p>}
+</main></body></html>
+<style>
+body{margin:0;background:#f7f8f5;color:#17221e;font:16px system-ui,sans-serif}header{display:flex;justify-content:space-between;padding:22px 6vw;background:#fff}a{color:#176b45}main{max-width:1000px;margin:6vh auto;padding:24px}h1{font-size:clamp(36px,6vw,60px)}li{list-style:none;background:white;border:1px solid #e1e8e1;border-radius:10px;padding:20px;margin:14px 0}li img{max-width:120px;max-height:120px;object-fit:contain}
+</style>

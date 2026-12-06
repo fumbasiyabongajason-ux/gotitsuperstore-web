@@ -1,0 +1,64 @@
+---
+import retailers from "../data/retailers.json";
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="description" content="Discover retailers and compare shopping options across global markets with evidence-backed product research and buying guides." />
+    <meta name="robots" content="index,follow" />
+    <title>Global Shopping Intelligence | Discover, Compare, Buy Better</title>
+  </head>
+  <body>
+    <header>
+      <a href="/" class="brand">GOT IT <span>SHOPPING INTELLIGENCE</span></a>
+      <nav aria-label="Main navigation"><a href="#discover">Discover</a><a href="#retailers">Retailers</a><a href="#method">Our standard</a></nav>
+    </header>
+    <main>
+      <section class="hero">
+        <p class="eyebrow">GLOBAL SHOPPING · INDEPENDENT RESEARCH</p>
+        <h1>Find it. Compare it.<br /><span>Buy with confidence.</span></h1>
+        <p class="intro">Search products and compare retailer offers across markets. Our platform is built around verified product identity, transparent sources and useful buying guidance.</p>
+        <form id="product-search" class="search">
+          <label for="product-query">What are you looking for?</label>
+          <input id="product-query" name="q" minlength="2" maxlength="120" placeholder="Search a product, brand or model" required />
+          <label for="product-market">Market</label>
+          <input id="product-market" name="market" value="ZA" pattern="[A-Za-z]{2}" maxlength="2" required />
+          <button type="submit">Search products</button>
+          <p id="product-search-status" role="status" aria-live="polite">Search the current product catalogue. Retailer prices are verified separately.</p>
+          <div id="product-results" class="results" aria-live="polite"></div>
+        </form>
+      </section>
+      <section id="discover" class="section">
+        <p class="eyebrow">THE THREE ENGINES</p><h2>A smarter way to shop globally</h2>
+        <div class="cards">
+          <article><span>01</span><h3>Shopping discovery</h3><p>Explore stores, categories, products and market-specific shopping information.</p></article>
+          <article><span>02</span><h3>Product comparison</h3><p>Compare verified offers, retailer conditions, currency and landed-cost evidence.</p></article>
+          <article><span>03</span><h3>Shopping intelligence</h3><p>Scheduled research and AI-assisted updates, with factual validation before publishing.</p></article>
+        </div>
+      </section>
+      <section id="retailers" class="section">
+        <p class="eyebrow">STARTING RETAILER DIRECTORY</p><h2>Retailers already featured in our mall</h2>
+        <p class="muted">This directory is an initial inventory reference, not a claim that every retailer ships to every country.</p>
+        <div class="retailers">{retailers.map((store) => <a href={`https://${store.domain}`} target="_blank" rel="noopener noreferrer" referrerpolicy="strict-origin-when-cross-origin"><strong>{store.name}</strong><small>{store.category.replace("-", " ")}</small></a>)}</div>
+      </section>
+      <section id="method" class="section method">
+        <p class="eyebrow">OUR STANDARD</p><h2>Evidence before recommendations</h2>
+        <p>Every offer is tied to a retailer, market, currency, source URL and verification timestamp. Unverified or stale information is labelled or withheld. AI can explain evidence; it cannot manufacture it.</p>
+      </section>
+    </main>
+    <footer>Independent shopping research · Operated from South Africa · Serving global shoppers</footer>
+    <script>
+      import "../scripts/search.ts";
+    </script>
+  </body>
+</html>
+<style>
+:root{font-family:Inter,ui-sans-serif,system-ui,sans-serif;color:#17221e;background:#f7f8f5;font-synthesis:none}*{box-sizing:border-box}body{margin:0}a{color:inherit;text-decoration:none}
+header{min-height:76px;padding:18px clamp(20px,6vw,88px);display:flex;align-items:center;justify-content:space-between;background:#fff;border-bottom:1px solid #e7ebe6}.brand{font-weight:900;letter-spacing:.04em}.brand span{display:block;font-size:9px;letter-spacing:.2em;color:#5e776a}nav{display:flex;gap:25px;font-size:13px;color:#52635a}
+.hero{padding:85px clamp(22px,10vw,150px);background:linear-gradient(125deg,#e9f2eb,#f8f7ef 68%,#e5eee9)}.eyebrow{font-size:11px;font-weight:800;letter-spacing:.18em;color:#397455}h1{font-size:clamp(42px,7vw,78px);line-height:1.02;letter-spacing:-.055em;margin:22px 0;max-width:850px}h1 span{color:#28764f}.intro{font-size:18px;line-height:1.7;max-width:660px;color:#52635a}
+.search{display:grid;grid-template-columns:minmax(0,1fr) 100px auto;gap:10px;max-width:900px;margin-top:28px}.search label:first-child{grid-column:1/-1}.search input{padding:15px;border:1px solid #cbd8cd;border-radius:8px;min-width:0}.search button{border:0;border-radius:8px;padding:14px 20px;background:#176b45;color:white;font-weight:800}.search p{grid-column:1/-1;color:#63746a;font-size:12px}.results{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}.results article{padding:18px;background:white;border:1px solid #dfe8df;border-radius:9px}.results a{color:#176b45;font-weight:700}
+.section{padding:70px clamp(22px,8vw,120px)}h2{font-size:clamp(29px,4vw,44px);letter-spacing:-.04em;margin:12px 0 25px}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.cards article{background:#fff;border:1px solid #e4eae4;border-radius:12px;padding:25px}.cards article span{color:#36815a;font-weight:800}h3{font-size:20px}.cards p,.method p{line-height:1.7;color:#5b6b62}.muted{font-size:12px;color:#718078}.retailers{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:25px}.retailers a{background:#fff;border:1px solid #e4eae4;border-radius:9px;padding:14px;display:flex;flex-direction:column;gap:6px}.retailers small{font-size:11px;color:#78877e;text-transform:capitalize}.method{background:#edf3ee}.method p{max-width:760px;font-size:17px}footer{padding:30px;text-align:center;font-size:12px;color:#718078}
+@media(max-width:700px){header{align-items:flex-start;gap:15px;flex-direction:column}nav{gap:15px;flex-wrap:wrap}.hero{padding-top:60px}.cards{grid-template-columns:1fr}.search{grid-template-columns:1fr}.search label:first-child,.search p,.results{grid-column:1}}
+</style>

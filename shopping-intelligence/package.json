@@ -1,0 +1,20 @@
+{
+  "name": "got-it-shopping-intelligence",
+  "private": true,
+  "version": "0.3.0",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro check && astro build",
+    "preview": "astro preview",
+    "check": "astro check"
+  },
+  "dependencies": {
+    "@astrojs/cloudflare": "^14.4.10",
+    "@neondatabase/serverless": "^1.0.2",
+    "@astrojs/check": "^0.9.0",
+    "astro": "^7.4.14",
+    "typescript": "^5.7.0"
+  },
+  "devDependencies": {}
+}
