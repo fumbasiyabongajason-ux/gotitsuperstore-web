@@ -7,6 +7,8 @@ const appEnv = await read(".env.example");
 const workerEnv = await read("worker/.env.example");
 const wrangler = JSON.parse(await read("wrangler.jsonc"));
 const workflow = await read("../.github/workflows/shopping-intelligence-ci.yml");
+const deployWorkflow = await read("../.github/workflows/shopping-intelligence-pages-deploy.yml");
+const render = await read("render.yaml");
 const claim = await read("src/pages/api/worker/claim.ts");
 const scheduler = await read("src/pages/api/worker/schedule.ts");
 const worker = await read("worker/src/index.mjs");
@@ -34,6 +36,13 @@ if (!scheduler.includes("'ebay-browse-v1','merchant-csv-v1'")) {
 if (!worker.includes("merchant-csv-v1") || !worker.includes("ebay-browse-v1")) {
   failures.push("Worker must register the supported retailer adapters.");
 }
+if (!render.includes("type: worker") || !render.includes("rootDir: shopping-intelligence")) {
+  failures.push("Render worker blueprint must remain isolated under shopping-intelligence/.");
+}
+if (!deployWorkflow.includes("workflow_dispatch:") || !deployWorkflow.includes("confirm_production == 'DEPLOY'") ||
+    !deployWorkflow.includes("gotit-shopping-intelligence")) {
+  failures.push("Pages production deploy must be manual, explicitly confirmed and target the isolated project.");
+}
 if (!/one consolidated PR/i.test(enginePlan)) failures.push("Integrated engine delivery contract is missing.");
 
 const migrationDir = new URL("db/migrations/", root);
@@ -49,5 +58,5 @@ if (failures.length) {
   for (const failure of failures) console.error(`- ${failure}`);
   process.exitCode = 1;
 } else {
-  console.log("Shopping Intelligence release preflight passed: isolated deployment config, secret placeholders, source gates, supported adapters and ordered migrations verified.");
+  console.log("Shopping Intelligence release preflight passed: isolated Pages and worker deployment config, secret placeholders, source gates, supported adapters and ordered migrations verified.");
 }
