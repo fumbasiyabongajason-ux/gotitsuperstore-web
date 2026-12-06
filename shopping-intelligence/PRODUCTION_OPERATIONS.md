@@ -5,7 +5,7 @@ This application is isolated under `shopping-intelligence/`. It uses its dedicat
 ## Hosting and execution
 
 - Website and API: Cloudflare Pages, root directory `shopping-intelligence`, build command `npm run build`, output `dist`.
-- Background jobs: GitHub Actions workflow `.github/workflows/shopping-intelligence-worker.yml`, scheduled every 15 minutes. Each run processes at most 20 jobs and exits within a bounded runtime.
+- Background jobs: GitHub Actions workflow `.github/workflows/shopping-intelligence-worker.yml`, scheduled every 15 minutes. Each run processes at most 20 jobs, renews active job leases through an authenticated heartbeat endpoint, and exits within a bounded runtime.
 - Database: dedicated Neon project `GotItShoppingIntelligence`, database `gotit_shopping`.
 - Delivery: one consolidated GitHub PR. Cloudflare preview deployments are enabled for branches, and the isolated Pages project is configured to deploy production only from `main` after the PR is merged. The manual, explicitly confirmed Pages workflow remains available as a fallback.
 
