@@ -10,10 +10,17 @@ Node.js 22+ background process for the authenticated ingestion queue.
 - `POLL_INTERVAL_MS`: optional idle polling interval (default 5000; clamped 1000–60000).
 - `LEASE_SECONDS`: optional job lease (default 180; clamped 30–900).
 
+For eBay Browse API integration, configure the variables in `worker/.env.example`.
+See `ADAPTERS.md` for the adapter's approval gate and data-handling boundaries.
+
 Run with `npm start` from this directory.
 
 ## Adapter policy
 
-The worker intentionally starts with no retailer adapters registered. An adapter must be implemented and reviewed against a retailer's official API/feed terms before it is registered. Unknown job types fail explicitly; the worker never reports fabricated success. Multiple worker replicas can run concurrently because job claiming is protected by database row locks and expiring leases.
+Retailer adapters must use official APIs or feeds and be reviewed against source
+terms before activation. The worker rejects unsupported job types and does not
+report fabricated success. Multiple worker replicas can run concurrently because
+job claiming is protected by database row locks and expiring leases.
 
-Do not deploy until the application is deployed, both shared secrets are configured, and at least one approved source adapter is ready.
+Do not deploy until the application is deployed, both worker shared secrets are
+configured, the source is approved and enabled, and adapter credentials are set.
