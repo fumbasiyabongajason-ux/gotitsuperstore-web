@@ -93,6 +93,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
       }
 
       try {
+        const affiliateUrl = isEbayUrl(item.affiliate_url) ? item.affiliate_url : null;
         let productId: string | undefined;
         const gtin = isGtin(item.gtin) ? item.gtin : null;
         if (gtin) {
@@ -136,7 +137,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
           )
           VALUES (
             ${source.retailer_id}::uuid, ${source.market_id}::uuid, ${productId}::uuid,
-            ${item.item_id}, ${productUrl}, ${item.affiliate_url ?? null}, ${title}, 'unknown', now()
+            ${item.item_id}, ${productUrl}, ${affiliateUrl}, ${title}, 'unknown', now()
           )
           ON CONFLICT (retailer_id, market_id, product_url)
           DO UPDATE SET
@@ -161,7 +162,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
               'condition', ${item.condition ?? null},
               'seller', ${item.seller ?? null},
               'buying_options', ${JSON.stringify(item.buying_options ?? [])}::jsonb,
-              'affiliate_url', ${item.affiliate_url ?? null}
+              'affiliate_url', ${affiliateUrl}
             )
           )
         `;
