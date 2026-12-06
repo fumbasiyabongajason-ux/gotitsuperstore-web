@@ -28,7 +28,7 @@ jobs:
       - name: Process a bounded queue batch
         working-directory: shopping-intelligence
         env:
-          WORKER_API_BASE_URL: ${{ vars.SHOPPING_INTELLIGENCE_API_BASE_URL }}
+          WORKER_API_BASE_URL: https://gotit-shopping-intelligence.pages.dev
           WORKER_SHARED_SECRET: ${{ secrets.WORKER_SHARED_SECRET }}
           MAX_JOBS_PER_RUN: "20"
           MAX_RUNTIME_MS: "240000"
