@@ -1,0 +1,907 @@
+{
+  "reviewed_at": "2026-12-06",
+  "scope": "50 retailers currently listed in Got It Superstore STORES.md",
+  "policy": "This matrix identifies integration routes, not permission grants. Every source remains disabled until documentary permission is recorded. robots.txt is a crawler instruction, not a licence or override of site terms.",
+  "retailers": [
+    {
+      "position": 1,
+      "name": "ASOS",
+      "domain": "asos.com",
+      "category": "fashion",
+      "featured": null,
+      "source": "STORES.md",
+      "access": {
+        "mode": "affiliate_network_candidate",
+        "status": "merchant_feed_and_publisher_acceptance_required",
+        "program": "Awin / CJ / Impact / Rakuten Advertising (merchant-by-merchant availability)",
+        "evidence": "Potential affiliate-network/product-feed route; merchant availability and publisher approval must be checked in the actual network account. This is not confirmation of an active feed.",
+        "policy_reference": null,
+        "robots_crawl": "not_authorized_by_robots_alone",
+        "enabled": false,
+        "permitted": false
+      }
+    },
+    {
+      "position": 2,
+      "name": "Rakuten",
+      "domain": "rakuten.com",
+      "category": "marketplace",
+      "featured": null,
+      "source": "STORES.md",
+      "access": {
+        "mode": "affiliate_network",
+        "status": "publisher_account_and_advertiser_approval",
+        "program": "Rakuten Advertising publisher product feeds",
+        "evidence": "Use only feeds available to approved publisher partnerships; distinguish Rakuten marketplace from Rakuten Advertising.",
+        "policy_reference": null,
+        "robots_crawl": "not_authorized_by_robots_alone",
+        "enabled": false,
+        "permitted": false
+      }
+    },
+    {
+      "position": 3,
+      "name": "Zalando",
+      "domain": "zalando.com",
+      "category": "fashion",
+      "featured": null,
+      "source": "STORES.md",
+      "access": {
+        "mode": "affiliate_network_candidate",
+        "status": "merchant_feed_and_publisher_acceptance_required",
+        "program": "Awin / CJ / Impact / Rakuten Advertising (merchant-by-merchant availability)",
+        "evidence": "Potential affiliate-network/product-feed route; merchant availability and publisher approval must be checked in the actual network account. This is not confirmation of an active feed.",
+        "policy_reference": null,
+        "robots_crawl": "not_authorized_by_robots_alone",
+        "enabled": false,
+        "permitted": false
+      }
+    },
+    {
+      "position": 4,
+      "name": "Sephora",
+      "domain": "sephora.com",
+      "category": "beauty",
+      "featured": null,
+      "source": "STORES.md",
+      "access": {
+        "mode": "affiliate_network_candidate",
+        "status": "merchant_feed_and_publisher_acceptance_required",
+        "program": "Awin / CJ / Impact / Rakuten Advertising (merchant-by-merchant availability)",
+        "evidence": "Potential affiliate-network/product-feed route; merchant availability and publisher approval must be checked in the actual network account. This is not confirmation of an active feed.",
+        "policy_reference": null,
+        "robots_crawl": "not_authorized_by_robots_alone",
+        "enabled": false,
+        "permitted": false
+      }
+    },
+    {
+      "position": 5,
+      "name": "Wayfair",
+      "domain": "wayfair.com",
+      "category": "home",
+      "featured": null,
+      "source": "STORES.md",
+      "access": {
+        "mode": "affiliate_network_candidate",
+        "status": "merchant_feed_and_publisher_acceptance_required",
+        "program": "Awin / CJ / Impact / Rakuten Advertising (merchant-by-merchant availability)",
+        "evidence": "Potential affiliate-network/product-feed route; merchant availability and publisher approval must be checked in the actual network account. This is not confirmation of an active feed.",
+        "policy_reference": null,
+        "robots_crawl": "not_authorized_by_robots_alone",
+        "enabled": false,
+        "permitted": false
+      }
+    },
+    {
+      "position": 6,
+      "name": "Apple",
+      "domain": "apple.com",
+      "category": "electronics",
+      "featured": null,
+      "source": "STORES.md",
+      "access": {
+        "mode": "partner_feed_or_licensed_data",
+        "status": "direct_partner_or_licensed_feed_required",
+        "program": "Direct retailer partnership or approved licensed feed provider",
+        "evidence": "No public general-purpose product API/feed permission verified in this review. Seek written partner permission or use an approved licensed feed provider.",
+        "policy_reference": null,
+        "robots_crawl": "not_authorized_by_robots_alone",
+        "enabled": false,
+        "permitted": false
+      }
+    },
+    {
+      "position": 7,
+      "name": "Booking.com",
+      "domain": "booking.com",
+      "category": "travel",
+      "featured": null,
+      "source": "STORES.md",
+      "access": {
+        "mode": "official_api",
+        "status": "managed_affiliate_partner_required",
+        "program": "Booking.com Demand API",
+        "evidence": "Requires managed affiliate partnership, partner centre, API token and affiliate ID.",
+        "policy_reference": "https://developers.booking.com/demand/docs/getting-started/prerequisites",
+        "robots_crawl": "not_authorized_by_robots_alone",
+        "enabled": false,
+        "permitted": false
+      }
+    },
+    {
+      "position": 8,
+      "name": "Newegg",
+      "domain": "newegg.com",
+      "category": "electronics",
+      "featured": null,
+      "source": "STORES.md",
+      "access": {
+        "mode": "affiliate_network_candidate",
+        "status": "merchant_feed_and_publisher_acceptance_required",
+        "program": "Awin / CJ / Impact / Rakuten Advertising (merchant-by-merchant availability)",
+        "evidence": "Potential affiliate-network/product-feed route; merchant availability and publisher approval must be checked in the actual network account. This is not confirmation of an active feed.",
+        "policy_reference": null,
+        "robots_crawl": "not_authorized_by_robots_alone",
+        "enabled": false,
+        "permitted": false
+      }
+    },
+    {
+      "position": 9,
+      "name": "Decathlon",
+      "domain": "decathlon.com",
+      "category": "sports",
+      "featured": null,
+      "source": "STORES.md",
+      "access": {
+        "mode": "affiliate_network_candidate",
+        "status": "merchant_feed_and_publisher_acceptance_required",
+        "program": "Awin / CJ / Impact / Rakuten Advertising (merchant-by-merchant availability)",
+        "evidence": "Potential affiliate-network/product-feed route; merchant availability and publisher approval must be checked in the actual network account. This is not confirmation of an active feed.",
+        "policy_reference": null,
+        "robots_crawl": "not_authorized_by_robots_alone",
+        "enabled": false,
+        "permitted": false
+      }
+    },
+    {
+      "position": 10,
+      "name": "Etsy",
+      "domain": "etsy.com",
+      "category": "marketplace",
+      "featured": null,
+      "source": "STORES.md",
+      "access": {
+        "mode": "official_api",
+        "status": "commercial_access_review",
+        "program": "Etsy Open API v3",
+        "evidence": "Commercial Access requires an existing approved app and manual review; seller access is limited to own shop.",
+        "policy_reference": "https://developers.etsy.com/documentation/",
+        "robots_crawl": "not_authorized_by_robots_alone",
+        "enabled": false,
+        "permitted": false
+      }
+    },
+    {
+      "position": 11,
+      "name": "eBay",
+      "domain": "ebay.com",
+      "category": "marketplace",
+      "featured": null,
+      "source": "STORES.md",
+      "access": {
+        "mode": "official_api",
+        "status": "approval_required",
+        "program": "eBay Buy/Browse API",
+        "evidence": "Official Buy API production access is partner-only and requires eBay approval.",
+        "policy_reference": "https://developer.ebay.com/api-docs/buy/static/buy-requirements.html",
+        "robots_crawl": "not_authorized_by_robots_alone",
+        "enabled": false,
+        "permitted": false
+      }
+    },
+    {
+      "position": 12,
+      "name": "Shein",
+      "domain": "shein.com",
+      "category": "fashion",
+      "featured": null,
+      "source": "STORES.md",
+      "access": {
+        "mode": "affiliate_network_candidate",
+        "status": "merchant_feed_and_publisher_acceptance_required",
+        "program": "Awin / CJ / Impact / Rakuten Advertising (merchant-by-merchant availability)",
+        "evidence": "Potential affiliate-network/product-feed route; merchant availability and publisher approval must be checked in the actual network account. This is not confirmation of an active feed.",
+        "policy_reference": null,
+        "robots_crawl": "not_authorized_by_robots_alone",
+        "enabled": false,
+        "permitted": false
+      }
+    },
+    {
+      "position": 13,
+      "name": "AliExpress",
+      "domain": "aliexpress.com",
+      "category": "marketplace",
+      "featured": null,
+      "source": "STORES.md",
+      "access": {
+        "mode": "affiliate_network_candidate",
+        "status": "merchant_feed_and_publisher_acceptance_required",
+        "program": "Awin / CJ / Impact / Rakuten Advertising (merchant-by-merchant availability)",
+        "evidence": "Potential affiliate-network/product-feed route; merchant availability and publisher approval must be checked in the actual network account. This is not confirmation of an active feed.",
+        "policy_reference": null,
+        "robots_crawl": "not_authorized_by_robots_alone",
+        "enabled": false,
+        "permitted": false
+      }
+    },
+    {
+      "position": 14,
+      "name": "JD.com",
+      "domain": "jd.com",
+      "category": "marketplace",
+      "featured": null,
+      "source": "STORES.md",
+      "access": {
+        "mode": "affiliate_network_candidate",
+        "status": "merchant_feed_and_publisher_acceptance_required",
+        "program": "Awin / CJ / Impact / Rakuten Advertising (merchant-by-merchant availability)",
+        "evidence": "Potential affiliate-network/product-feed route; merchant availability and publisher approval must be checked in the actual network account. This is not confirmation of an active feed.",
+        "policy_reference": null,
+        "robots_crawl": "not_authorized_by_robots_alone",
+        "enabled": false,
+        "permitted": false
+      }
+    },
+    {
+      "position": 15,
+      "name": "Trendyol",
+      "domain": "trendyol.com",
+      "category": "marketplace",
+      "featured": null,
+      "source": "STORES.md",
+      "access": {
+        "mode": "affiliate_network_candidate",
+        "status": "merchant_feed_and_publisher_acceptance_required",
+        "program": "Awin / CJ / Impact / Rakuten Advertising (merchant-by-merchant availability)",
+        "evidence": "Potential affiliate-network/product-feed route; merchant availability and publisher approval must be checked in the actual network account. This is not confirmation of an active feed.",
+        "policy_reference": null,
+        "robots_crawl": "not_authorized_by_robots_alone",
+        "enabled": false,
+        "permitted": false
+      }
+    },
+    {
+      "position": 16,
+      "name": "Farfetch",
+      "domain": "farfetch.com",
+      "category": "fashion",
+      "featured": null,
+      "source": "STORES.md",
+      "access": {
+        "mode": "affiliate_network_candidate",
+        "status": "merchant_feed_and_publisher_acceptance_required",
+        "program": "Awin / CJ / Impact / Rakuten Advertising (merchant-by-merchant availability)",
+        "evidence": "Potential affiliate-network/product-feed route; merchant availability and publisher approval must be checked in the actual network account. This is not confirmation of an active feed.",
+        "policy_reference": null,
+        "robots_crawl": "not_authorized_by_robots_alone",
+        "enabled": false,
+        "permitted": false
+      }
+    },
+    {
+      "position": 17,
+      "name": "SSENSE",
+      "domain": "ssense.com",
+      "category": "fashion",
+      "featured": null,
+      "source": "STORES.md",
+      "access": {
+        "mode": "partner_feed_or_licensed_data",
+        "status": "direct_partner_or_licensed_feed_required",
+        "program": "Direct retailer partnership or approved licensed feed provider",
+        "evidence": "No public general-purpose product API/feed permission verified in this review. Seek written partner permission or use an approved licensed feed provider.",
+        "policy_reference": null,
+        "robots_crawl": "not_authorized_by_robots_alone",
+        "enabled": false,
+        "permitted": false
+      }
+    },
+    {
+      "position": 18,
+      "name": "END.",
+      "domain": "endclothing.com",
+      "category": "fashion",
+      "featured": null,
+      "source": "STORES.md",
+      "access": {
+        "mode": "partner_feed_or_licensed_data",
+        "status": "direct_partner_or_licensed_feed_required",
+        "program": "Direct retailer partnership or approved licensed feed provider",
+        "evidence": "No public general-purpose product API/feed permission verified in this review. Seek written partner permission or use an approved licensed feed provider.",
+        "policy_reference": null,
+        "robots_crawl": "not_authorized_by_robots_alone",
+        "enabled": false,
+        "permitted": false
+      }
+    },
+    {
+      "position": 19,
+      "name": "Revolve",
+      "domain": "revolve.com",
+      "category": "fashion",
+      "featured": null,
+      "source": "STORES.md",
+      "access": {
+        "mode": "partner_feed_or_licensed_data",
+        "status": "direct_partner_or_licensed_feed_required",
+        "program": "Direct retailer partnership or approved licensed feed provider",
+        "evidence": "No public general-purpose product API/feed permission verified in this review. Seek written partner permission or use an approved licensed feed provider.",
+        "policy_reference": null,
+        "robots_crawl": "not_authorized_by_robots_alone",
+        "enabled": false,
+        "permitted": false
+      }
+    },
+    {
+      "position": 20,
+      "name": "Uniqlo",
+      "domain": "uniqlo.com",
+      "category": "fashion",
+      "featured": null,
+      "source": "STORES.md",
+      "access": {
+        "mode": "affiliate_network_candidate",
+        "status": "merchant_feed_and_publisher_acceptance_required",
+        "program": "Awin / CJ / Impact / Rakuten Advertising (merchant-by-merchant availability)",
+        "evidence": "Potential affiliate-network/product-feed route; merchant availability and publisher approval must be checked in the actual network account. This is not confirmation of an active feed.",
+        "policy_reference": null,
+        "robots_crawl": "not_authorized_by_robots_alone",
+        "enabled": false,
+        "permitted": false
+      }
+    },
+    {
+      "position": 21,
+      "name": "Mr Porter",
+      "domain": "mrporter.com",
+      "category": "fashion",
+      "featured": null,
+      "source": "STORES.md",
+      "access": {
+        "mode": "partner_feed_or_licensed_data",
+        "status": "direct_partner_or_licensed_feed_required",
+        "program": "Direct retailer partnership or approved licensed feed provider",
+        "evidence": "No public general-purpose product API/feed permission verified in this review. Seek written partner permission or use an approved licensed feed provider.",
+        "policy_reference": null,
+        "robots_crawl": "not_authorized_by_robots_alone",
+        "enabled": false,
+        "permitted": false
+      }
+    },
+    {
+      "position": 22,
+      "name": "Mytheresa",
+      "domain": "mytheresa.com",
+      "category": "fashion",
+      "featured": null,
+      "source": "STORES.md",
+      "access": {
+        "mode": "affiliate_network_candidate",
+        "status": "merchant_feed_and_publisher_acceptance_required",
+        "program": "Awin / CJ / Impact / Rakuten Advertising (merchant-by-merchant availability)",
+        "evidence": "Potential affiliate-network/product-feed route; merchant availability and publisher approval must be checked in the actual network account. This is not confirmation of an active feed.",
+        "policy_reference": null,
+        "robots_crawl": "not_authorized_by_robots_alone",
+        "enabled": false,
+        "permitted": false
+      }
+    },
+    {
+      "position": 23,
+      "name": "H&M",
+      "domain": "hm.com",
+      "category": "fashion",
+      "featured": null,
+      "source": "STORES.md",
+      "access": {
+        "mode": "affiliate_network_candidate",
+        "status": "merchant_feed_and_publisher_acceptance_required",
+        "program": "Awin / CJ / Impact / Rakuten Advertising (merchant-by-merchant availability)",
+        "evidence": "Potential affiliate-network/product-feed route; merchant availability and publisher approval must be checked in the actual network account. This is not confirmation of an active feed.",
+        "policy_reference": null,
+        "robots_crawl": "not_authorized_by_robots_alone",
+        "enabled": false,
+        "permitted": false
+      }
+    },
+    {
+      "position": 24,
+      "name": "Zara",
+      "domain": "zara.com",
+      "category": "fashion",
+      "featured": null,
+      "source": "STORES.md",
+      "access": {
+        "mode": "affiliate_network_candidate",
+        "status": "merchant_feed_and_publisher_acceptance_required",
+        "program": "Awin / CJ / Impact / Rakuten Advertising (merchant-by-merchant availability)",
+        "evidence": "Potential affiliate-network/product-feed route; merchant availability and publisher approval must be checked in the actual network account. This is not confirmation of an active feed.",
+        "policy_reference": null,
+        "robots_crawl": "not_authorized_by_robots_alone",
+        "enabled": false,
+        "permitted": false
+      }
+    },
+    {
+      "position": 25,
+      "name": "COS",
+      "domain": "cos.com",
+      "category": "fashion",
+      "featured": null,
+      "source": "STORES.md",
+      "access": {
+        "mode": "partner_feed_or_licensed_data",
+        "status": "direct_partner_or_licensed_feed_required",
+        "program": "Direct retailer partnership or approved licensed feed provider",
+        "evidence": "No public general-purpose product API/feed permission verified in this review. Seek written partner permission or use an approved licensed feed provider.",
+        "policy_reference": null,
+        "robots_crawl": "not_authorized_by_robots_alone",
+        "enabled": false,
+        "permitted": false
+      }
+    },
+    {
+      "position": 26,
+      "name": "Mango",
+      "domain": "mango.com",
+      "category": "fashion",
+      "featured": null,
+      "source": "STORES.md",
+      "access": {
+        "mode": "partner_feed_or_licensed_data",
+        "status": "direct_partner_or_licensed_feed_required",
+        "program": "Direct retailer partnership or approved licensed feed provider",
+        "evidence": "No public general-purpose product API/feed permission verified in this review. Seek written partner permission or use an approved licensed feed provider.",
+        "policy_reference": null,
+        "robots_crawl": "not_authorized_by_robots_alone",
+        "enabled": false,
+        "permitted": false
+      }
+    },
+    {
+      "position": 27,
+      "name": "Nike",
+      "domain": "nike.com",
+      "category": "sports",
+      "featured": null,
+      "source": "STORES.md",
+      "access": {
+        "mode": "affiliate_network_candidate",
+        "status": "merchant_feed_and_publisher_acceptance_required",
+        "program": "Awin / CJ / Impact / Rakuten Advertising (merchant-by-merchant availability)",
+        "evidence": "Potential affiliate-network/product-feed route; merchant availability and publisher approval must be checked in the actual network account. This is not confirmation of an active feed.",
+        "policy_reference": null,
+        "robots_crawl": "not_authorized_by_robots_alone",
+        "enabled": false,
+        "permitted": false
+      }
+    },
+    {
+      "position": 28,
+      "name": "& Other Stories",
+      "domain": "stories.com",
+      "category": "fashion",
+      "featured": null,
+      "source": "STORES.md",
+      "access": {
+        "mode": "partner_feed_or_licensed_data",
+        "status": "direct_partner_or_licensed_feed_required",
+        "program": "Direct retailer partnership or approved licensed feed provider",
+        "evidence": "No public general-purpose product API/feed permission verified in this review. Seek written partner permission or use an approved licensed feed provider.",
+        "policy_reference": null,
+        "robots_crawl": "not_authorized_by_robots_alone",
+        "enabled": false,
+        "permitted": false
+      }
+    },
+    {
+      "position": 29,
+      "name": "Selfridges",
+      "domain": "selfridges.com",
+      "category": "department-store",
+      "featured": null,
+      "source": "STORES.md",
+      "access": {
+        "mode": "affiliate_network_candidate",
+        "status": "merchant_feed_and_publisher_acceptance_required",
+        "program": "Awin / CJ / Impact / Rakuten Advertising (merchant-by-merchant availability)",
+        "evidence": "Potential affiliate-network/product-feed route; merchant availability and publisher approval must be checked in the actual network account. This is not confirmation of an active feed.",
+        "policy_reference": null,
+        "robots_crawl": "not_authorized_by_robots_alone",
+        "enabled": false,
+        "permitted": false
+      }
+    },
+    {
+      "position": 30,
+      "name": "Cult Beauty",
+      "domain": "cultbeauty.com",
+      "category": "beauty",
+      "featured": null,
+      "source": "STORES.md",
+      "access": {
+        "mode": "affiliate_network_candidate",
+        "status": "merchant_feed_and_publisher_acceptance_required",
+        "program": "Awin / CJ / Impact / Rakuten Advertising (merchant-by-merchant availability)",
+        "evidence": "Potential affiliate-network/product-feed route; merchant availability and publisher approval must be checked in the actual network account. This is not confirmation of an active feed.",
+        "policy_reference": null,
+        "robots_crawl": "not_authorized_by_robots_alone",
+        "enabled": false,
+        "permitted": false
+      }
+    },
+    {
+      "position": 31,
+      "name": "Lookfantastic",
+      "domain": "lookfantastic.com",
+      "category": "beauty",
+      "featured": null,
+      "source": "STORES.md",
+      "access": {
+        "mode": "affiliate_network_candidate",
+        "status": "merchant_feed_and_publisher_acceptance_required",
+        "program": "Awin / CJ / Impact / Rakuten Advertising (merchant-by-merchant availability)",
+        "evidence": "Potential affiliate-network/product-feed route; merchant availability and publisher approval must be checked in the actual network account. This is not confirmation of an active feed.",
+        "policy_reference": null,
+        "robots_crawl": "not_authorized_by_robots_alone",
+        "enabled": false,
+        "permitted": false
+      }
+    },
+    {
+      "position": 32,
+      "name": "Space NK",
+      "domain": "spacenk.com",
+      "category": "beauty",
+      "featured": null,
+      "source": "STORES.md",
+      "access": {
+        "mode": "affiliate_network_candidate",
+        "status": "merchant_feed_and_publisher_acceptance_required",
+        "program": "Awin / CJ / Impact / Rakuten Advertising (merchant-by-merchant availability)",
+        "evidence": "Potential affiliate-network/product-feed route; merchant availability and publisher approval must be checked in the actual network account. This is not confirmation of an active feed.",
+        "policy_reference": null,
+        "robots_crawl": "not_authorized_by_robots_alone",
+        "enabled": false,
+        "permitted": false
+      }
+    },
+    {
+      "position": 33,
+      "name": "The Body Shop",
+      "domain": "thebodyshop.com",
+      "category": "beauty",
+      "featured": null,
+      "source": "STORES.md",
+      "access": {
+        "mode": "affiliate_network_candidate",
+        "status": "merchant_feed_and_publisher_acceptance_required",
+        "program": "Awin / CJ / Impact / Rakuten Advertising (merchant-by-merchant availability)",
+        "evidence": "Potential affiliate-network/product-feed route; merchant availability and publisher approval must be checked in the actual network account. This is not confirmation of an active feed.",
+        "policy_reference": null,
+        "robots_crawl": "not_authorized_by_robots_alone",
+        "enabled": false,
+        "permitted": false
+      }
+    },
+    {
+      "position": 34,
+      "name": "iHerb",
+      "domain": "iherb.com",
+      "category": "health",
+      "featured": null,
+      "source": "STORES.md",
+      "access": {
+        "mode": "affiliate_network_candidate",
+        "status": "merchant_feed_and_publisher_acceptance_required",
+        "program": "Awin / CJ / Impact / Rakuten Advertising (merchant-by-merchant availability)",
+        "evidence": "Potential affiliate-network/product-feed route; merchant availability and publisher approval must be checked in the actual network account. This is not confirmation of an active feed.",
+        "policy_reference": null,
+        "robots_crawl": "not_authorized_by_robots_alone",
+        "enabled": false,
+        "permitted": false
+      }
+    },
+    {
+      "position": 35,
+      "name": "MyProtein",
+      "domain": "myprotein.com",
+      "category": "health",
+      "featured": null,
+      "source": "STORES.md",
+      "access": {
+        "mode": "affiliate_network_candidate",
+        "status": "merchant_feed_and_publisher_acceptance_required",
+        "program": "Awin / CJ / Impact / Rakuten Advertising (merchant-by-merchant availability)",
+        "evidence": "Potential affiliate-network/product-feed route; merchant availability and publisher approval must be checked in the actual network account. This is not confirmation of an active feed.",
+        "policy_reference": null,
+        "robots_crawl": "not_authorized_by_robots_alone",
+        "enabled": false,
+        "permitted": false
+      }
+    },
+    {
+      "position": 36,
+      "name": "Gymshark",
+      "domain": "gymshark.com",
+      "category": "sports",
+      "featured": null,
+      "source": "STORES.md",
+      "access": {
+        "mode": "affiliate_network_candidate",
+        "status": "merchant_feed_and_publisher_acceptance_required",
+        "program": "Awin / CJ / Impact / Rakuten Advertising (merchant-by-merchant availability)",
+        "evidence": "Potential affiliate-network/product-feed route; merchant availability and publisher approval must be checked in the actual network account. This is not confirmation of an active feed.",
+        "policy_reference": null,
+        "robots_crawl": "not_authorized_by_robots_alone",
+        "enabled": false,
+        "permitted": false
+      }
+    },
+    {
+      "position": 37,
+      "name": "On Running",
+      "domain": "on.com",
+      "category": "sports",
+      "featured": null,
+      "source": "STORES.md",
+      "access": {
+        "mode": "partner_feed_or_licensed_data",
+        "status": "direct_partner_or_licensed_feed_required",
+        "program": "Direct retailer partnership or approved licensed feed provider",
+        "evidence": "No public general-purpose product API/feed permission verified in this review. Seek written partner permission or use an approved licensed feed provider.",
+        "policy_reference": null,
+        "robots_crawl": "not_authorized_by_robots_alone",
+        "enabled": false,
+        "permitted": false
+      }
+    },
+    {
+      "position": 38,
+      "name": "Columbia",
+      "domain": "columbia.com",
+      "category": "outdoor",
+      "featured": null,
+      "source": "STORES.md",
+      "access": {
+        "mode": "partner_feed_or_licensed_data",
+        "status": "direct_partner_or_licensed_feed_required",
+        "program": "Direct retailer partnership or approved licensed feed provider",
+        "evidence": "No public general-purpose product API/feed permission verified in this review. Seek written partner permission or use an approved licensed feed provider.",
+        "policy_reference": null,
+        "robots_crawl": "not_authorized_by_robots_alone",
+        "enabled": false,
+        "permitted": false
+      }
+    },
+    {
+      "position": 39,
+      "name": "B&H Photo",
+      "domain": "bhphotovideo.com",
+      "category": "electronics",
+      "featured": null,
+      "source": "STORES.md",
+      "access": {
+        "mode": "partner_feed_or_licensed_data",
+        "status": "direct_partner_or_licensed_feed_required",
+        "program": "Direct retailer partnership or approved licensed feed provider",
+        "evidence": "No public general-purpose product API/feed permission verified in this review. Seek written partner permission or use an approved licensed feed provider.",
+        "policy_reference": null,
+        "robots_crawl": "not_authorized_by_robots_alone",
+        "enabled": false,
+        "permitted": false
+      }
+    },
+    {
+      "position": 40,
+      "name": "LEGO",
+      "domain": "lego.com",
+      "category": "toys",
+      "featured": null,
+      "source": "STORES.md",
+      "access": {
+        "mode": "affiliate_network_candidate",
+        "status": "merchant_feed_and_publisher_acceptance_required",
+        "program": "Awin / CJ / Impact / Rakuten Advertising (merchant-by-merchant availability)",
+        "evidence": "Potential affiliate-network/product-feed route; merchant availability and publisher approval must be checked in the actual network account. This is not confirmation of an active feed.",
+        "policy_reference": null,
+        "robots_crawl": "not_authorized_by_robots_alone",
+        "enabled": false,
+        "permitted": false
+      }
+    },
+    {
+      "position": 41,
+      "name": "Muji",
+      "domain": "muji.com",
+      "category": "home",
+      "featured": null,
+      "source": "STORES.md",
+      "access": {
+        "mode": "partner_feed_or_licensed_data",
+        "status": "direct_partner_or_licensed_feed_required",
+        "program": "Direct retailer partnership or approved licensed feed provider",
+        "evidence": "No public general-purpose product API/feed permission verified in this review. Seek written partner permission or use an approved licensed feed provider.",
+        "policy_reference": null,
+        "robots_crawl": "not_authorized_by_robots_alone",
+        "enabled": false,
+        "permitted": false
+      }
+    },
+    {
+      "position": 42,
+      "name": "IKEA",
+      "domain": "ikea.com",
+      "category": "home",
+      "featured": null,
+      "source": "STORES.md",
+      "access": {
+        "mode": "affiliate_network_candidate",
+        "status": "merchant_feed_and_publisher_acceptance_required",
+        "program": "Awin / CJ / Impact / Rakuten Advertising (merchant-by-merchant availability)",
+        "evidence": "Potential affiliate-network/product-feed route; merchant availability and publisher approval must be checked in the actual network account. This is not confirmation of an active feed.",
+        "policy_reference": null,
+        "robots_crawl": "not_authorized_by_robots_alone",
+        "enabled": false,
+        "permitted": false
+      }
+    },
+    {
+      "position": 43,
+      "name": "Lululemon",
+      "domain": "lululemon.com",
+      "category": "sports",
+      "featured": null,
+      "source": "STORES.md",
+      "access": {
+        "mode": "partner_feed_or_licensed_data",
+        "status": "direct_partner_or_licensed_feed_required",
+        "program": "Direct retailer partnership or approved licensed feed provider",
+        "evidence": "No public general-purpose product API/feed permission verified in this review. Seek written partner permission or use an approved licensed feed provider.",
+        "policy_reference": null,
+        "robots_crawl": "not_authorized_by_robots_alone",
+        "enabled": false,
+        "permitted": false
+      }
+    },
+    {
+      "position": 44,
+      "name": "Net-a-Porter",
+      "domain": "net-a-porter.com",
+      "category": "fashion",
+      "featured": null,
+      "source": "STORES.md",
+      "access": {
+        "mode": "affiliate_network_candidate",
+        "status": "merchant_feed_and_publisher_acceptance_required",
+        "program": "Awin / CJ / Impact / Rakuten Advertising (merchant-by-merchant availability)",
+        "evidence": "Potential affiliate-network/product-feed route; merchant availability and publisher approval must be checked in the actual network account. This is not confirmation of an active feed.",
+        "policy_reference": null,
+        "robots_crawl": "not_authorized_by_robots_alone",
+        "enabled": false,
+        "permitted": false
+      }
+    },
+    {
+      "position": 45,
+      "name": "Lush",
+      "domain": "lush.com",
+      "category": "beauty",
+      "featured": null,
+      "source": "STORES.md",
+      "access": {
+        "mode": "partner_feed_or_licensed_data",
+        "status": "direct_partner_or_licensed_feed_required",
+        "program": "Direct retailer partnership or approved licensed feed provider",
+        "evidence": "No public general-purpose product API/feed permission verified in this review. Seek written partner permission or use an approved licensed feed provider.",
+        "policy_reference": null,
+        "robots_crawl": "not_authorized_by_robots_alone",
+        "enabled": false,
+        "permitted": false
+      }
+    },
+    {
+      "position": 46,
+      "name": "Boots",
+      "domain": "boots.com",
+      "category": "health",
+      "featured": null,
+      "source": "STORES.md",
+      "access": {
+        "mode": "partner_feed_or_licensed_data",
+        "status": "direct_partner_or_licensed_feed_required",
+        "program": "Direct retailer partnership or approved licensed feed provider",
+        "evidence": "No public general-purpose product API/feed permission verified in this review. Seek written partner permission or use an approved licensed feed provider.",
+        "policy_reference": null,
+        "robots_crawl": "not_authorized_by_robots_alone",
+        "enabled": false,
+        "permitted": false
+      }
+    },
+    {
+      "position": 47,
+      "name": "The Outnet",
+      "domain": "theoutnet.com",
+      "category": "fashion",
+      "featured": null,
+      "source": "STORES.md",
+      "access": {
+        "mode": "partner_feed_or_licensed_data",
+        "status": "direct_partner_or_licensed_feed_required",
+        "program": "Direct retailer partnership or approved licensed feed provider",
+        "evidence": "No public general-purpose product API/feed permission verified in this review. Seek written partner permission or use an approved licensed feed provider.",
+        "policy_reference": null,
+        "robots_crawl": "not_authorized_by_robots_alone",
+        "enabled": false,
+        "permitted": false
+      }
+    },
+    {
+      "position": 48,
+      "name": "Costco",
+      "domain": "costco.com",
+      "category": "warehouse",
+      "featured": null,
+      "source": "STORES.md",
+      "access": {
+        "mode": "affiliate_network_candidate",
+        "status": "merchant_feed_and_publisher_acceptance_required",
+        "program": "Awin / CJ / Impact / Rakuten Advertising (merchant-by-merchant availability)",
+        "evidence": "Potential affiliate-network/product-feed route; merchant availability and publisher approval must be checked in the actual network account. This is not confirmation of an active feed.",
+        "policy_reference": null,
+        "robots_crawl": "not_authorized_by_robots_alone",
+        "enabled": false,
+        "permitted": false
+      }
+    },
+    {
+      "position": 49,
+      "name": "Takealot",
+      "domain": "takealot.com",
+      "category": "marketplace",
+      "featured": "local-pick",
+      "source": "STORES.md",
+      "access": {
+        "mode": "affiliate_network_candidate",
+        "status": "merchant_feed_and_publisher_acceptance_required",
+        "program": "Awin / CJ / Impact / Rakuten Advertising (merchant-by-merchant availability)",
+        "evidence": "Potential affiliate-network/product-feed route; merchant availability and publisher approval must be checked in the actual network account. This is not confirmation of an active feed.",
+        "policy_reference": null,
+        "robots_crawl": "not_authorized_by_robots_alone",
+        "enabled": false,
+        "permitted": false
+      }
+    },
+    {
+      "position": 50,
+      "name": "Amazon",
+      "domain": "amazon.com",
+      "category": "marketplace",
+      "featured": "global-pick",
+      "source": "STORES.md",
+      "access": {
+        "mode": "official_api",
+        "status": "written_approval_required",
+        "program": "Amazon Creators API",
+        "evidence": "Associates eligibility and sales threshold apply; Amazon policy restricts aggregation/analysis without express prior written approval.",
+        "policy_reference": "https://affiliate-program.amazon.com/creatorsapi/docs/en-us/introduction",
+        "robots_crawl": "not_authorized_by_robots_alone",
+        "enabled": false,
+        "permitted": false
+      }
+    }
+  ]
+}
