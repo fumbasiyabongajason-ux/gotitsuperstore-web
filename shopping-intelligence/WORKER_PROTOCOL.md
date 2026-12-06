@@ -11,7 +11,16 @@ Do not put either value in browser code, source control, logs, or job payloads.
 
 ## Enqueue a job
 
-`POST /api/worker/enqueue` uses the same bearer secret. The body must include `source_id`, an allowed `job_type`, and a stable `idempotency_key`; `payload` and `priority` are optional. The server inserts a job only when the referenced `data_sources` row is both `permitted = true` and `enabled = true`. Repeated idempotency keys return the existing job instead of creating duplicates. Unapproved or disabled sources are rejected.
+`POST /api/worker/enqueue` uses the same bearer secret. The body must include `source_id`, a registered `job_type`, and a stable `idempotency_key`; `payload` and `priority` are optional.
+
+Only these job types may enter the live queue:
+- `ingest_feed` — approved eBay Browse or merchant/affiliate CSV adapters
+- `refresh_exchange_rates` — approved Frankfurter reference FX adapter
+- `generate_editorial` — AI-assisted editorial draft generation
+
+Price/stock verification and shipping/terms refresh jobs are deliberately rejected until dedicated adapters are implemented and tested. This prevents the scheduler from filling the queue with work that cannot yet execute.
+
+The server inserts a job only when the referenced `data_sources` row is both `permitted = true` and `enabled = true`. It also checks that the requested job type matches the source's registered adapter. Repeated idempotency keys return the existing job instead of creating duplicates. Unapproved, disabled or incompatible sources are rejected.
 
 ## Claim a job
 
@@ -25,7 +34,7 @@ Body:
 { "worker_id": "worker-eu-01", "lease_seconds": 180 }
 ```
 
-Returns `{ "job": null }` when the queue is empty, or a leased job. Claims use row locking with `SKIP LOCKED`, so concurrent workers cannot claim the same queued row. Expired running leases can be reclaimed. Lease duration is clamped to 30–900 seconds.
+Returns `{ "job": null }` when the queue is empty, or a leased job. Claims use row locking with `SKIP LOCKED`, so concurrent workers cannot claim the same queued row. Source permission and enabled state are rechecked at claim time; disabling a source stops queued jobs from being processed. Expired running leases can be reclaimed. Lease duration is clamped to 30–900 seconds.
 
 ## Finish a job
 
