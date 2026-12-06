@@ -2,17 +2,17 @@ const form = document.querySelector<HTMLFormElement>("#product-search");
 const queryInput = document.querySelector<HTMLInputElement>("#product-query");
 const marketInput = document.querySelector<HTMLInputElement>("#product-market");
 const results = document.querySelector<HTMLElement>("#product-results");
-const status = document.querySelector<HTMLElement>("#product-search-status");
+const searchStatus = document.querySelector<HTMLElement>("#product-search-status");
 
 form?.addEventListener("submit", async (event) => {
   event.preventDefault();
   const query = queryInput?.value.trim() ?? "";
   const market = (marketInput?.value.trim() ?? "ZA").toUpperCase();
   if (query.length < 2 || query.length > 120 || !/^[A-Z]{2}$/.test(market)) {
-    if (status) status.textContent = "Enter at least two search characters and a two-letter market code.";
+    if (searchStatus) searchStatus.textContent = "Enter at least two search characters and a two-letter market code.";
     return;
   }
-  if (status) status.textContent = "Searching verified product records…";
+  if (searchStatus) searchStatus.textContent = "Searching verified product records…";
   if (results) results.replaceChildren();
   try {
     const response = await fetch(`/api/products/search.json?q=${encodeURIComponent(query)}&limit=30`, {
@@ -21,7 +21,7 @@ form?.addEventListener("submit", async (event) => {
     const payload = await response.json();
     if (!response.ok) throw new Error(payload.error ?? "Search unavailable");
     if (!payload.data?.length) {
-      if (status) status.textContent = "No matching products are in the catalogue yet. Product coverage grows as approved retailer feeds are connected.";
+      if (searchStatus) searchStatus.textContent = "No matching products are in the catalogue yet. Product coverage grows as approved retailer feeds are connected.";
       return;
     }
     for (const product of payload.data) {
@@ -40,8 +40,8 @@ form?.addEventListener("submit", async (event) => {
       article.append(link);
       results?.append(article);
     }
-    if (status) status.textContent = `${payload.count} catalogue result(s). Retailer prices are checked separately on each product page.`;
+    if (searchStatus) searchStatus.textContent = `${payload.count} catalogue result(s). Retailer prices are checked separately on each product page.`;
   } catch (error) {
-    if (status) status.textContent = error instanceof Error ? error.message : "Search could not be completed.";
+    if (searchStatus) searchStatus.textContent = error instanceof Error ? error.message : "Search could not be completed.";
   }
 });
