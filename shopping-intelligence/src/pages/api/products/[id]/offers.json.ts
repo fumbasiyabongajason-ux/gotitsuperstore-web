@@ -22,6 +22,7 @@ export const GET: APIRoute = async ({ params, url }) => {
         r.name AS retailer_name,
         r.website_url AS retailer_website,
         l.product_url,
+        l.affiliate_url,
         l.title_at_source,
         l.availability_status,
         l.shipping_available,
