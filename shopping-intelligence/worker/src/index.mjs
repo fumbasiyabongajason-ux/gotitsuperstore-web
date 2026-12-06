@@ -1,9 +1,12 @@
 const apiBaseUrl = required("WORKER_API_BASE_URL").replace(/\/$/, "");
 const secret = required("WORKER_SHARED_SECRET");
-const workerId = process.env.WORKER_ID || `worker-${process.pid}`;
-const pollIntervalMs = boundedNumber(process.env.POLL_INTERVAL_MS,5000,1000,60000);
+const workerId = process.env.WORKER_ID || `github-worker-${process.env.GITHUB_RUN_ID || process.pid}`;
+const pollIntervalMs = boundedNumber(process.env.POLL_INTERVAL_MS,2000,500,60000);
 const leaseSeconds = boundedNumber(process.env.LEASE_SECONDS,180,30,900);
 const schedulerIntervalMs = boundedNumber(process.env.SCHEDULER_INTERVAL_MS,60000,15000,3600000);
+const maxJobs = boundedNumber(process.env.MAX_JOBS_PER_RUN,20,1,100);
+const maxRuntimeMs = boundedNumber(process.env.MAX_RUNTIME_MS,240000,30000,300000);
+const idleExitMs = boundedNumber(process.env.IDLE_EXIT_MS,15000,1000,60000);
 let stopping=false,nextScheduleAt=0;
 function required(name){const value=process.env[name];if(!value)throw new Error(`Missing required environment variable: ${name}`);return value;}
 function boundedNumber(value,fallback,min,max){const parsed=Number(value??fallback);return Number.isFinite(parsed)?Math.min(max,Math.max(min,Math.floor(parsed))):fallback;}
@@ -46,15 +49,19 @@ async function processOne(){
  return true;
 }
 process.on("SIGTERM",()=>{stopping=true;});process.on("SIGINT",()=>{stopping=true;});
-console.log(`Shopping Intelligence worker ${workerId} started`);
-while(!stopping){
+console.log(`Shopping Intelligence bounded worker ${workerId} started (maxJobs=${maxJobs}, maxRuntimeMs=${maxRuntimeMs})`);
+const startedAt=Date.now();let processedJobs=0,lastWorkAt=Date.now();
+while(!stopping && processedJobs<maxJobs && Date.now()-startedAt<maxRuntimeMs){
  try{
   if(Date.now()>=nextScheduleAt){
    try{const scheduled=await request("/api/worker/schedule",{});if(scheduled.scheduled)console.log(`Scheduler enqueued ${scheduled.scheduled} job(s)`);}
    catch(error){console.error("Scheduler tick failed:",error instanceof Error?error.message:"unknown error");}
    nextScheduleAt=Date.now()+schedulerIntervalMs;
   }
-  const processed=await processOne();if(!processed)await new Promise(resolve=>setTimeout(resolve,pollIntervalMs));
- }catch(error){console.error("Worker loop error:",error instanceof Error?error.message:"unknown error");await new Promise(resolve=>setTimeout(resolve,Math.min(30000,pollIntervalMs*2)));}
+  const processed=await processOne();
+  if(processed){processedJobs++;lastWorkAt=Date.now();}
+  else if(Date.now()-lastWorkAt>=idleExitMs)break;
+  else await new Promise(resolve=>setTimeout(resolve,pollIntervalMs));
+ }catch(error){console.error("Worker loop error:",error instanceof Error?error.message:"unknown error");await new Promise(resolve=>setTimeout(resolve,Math.min(10000,pollIntervalMs*2)));}
 }
-console.log(`Shopping Intelligence worker ${workerId} stopped cleanly`);
+console.log(`Shopping Intelligence worker ${workerId} completed: ${processedJobs} job(s) in ${Date.now()-startedAt}ms`);
