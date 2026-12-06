@@ -131,16 +131,17 @@ export const POST: APIRoute = async ({ request, locals }) => {
 
         const listings = await sql`
           INSERT INTO retailer_listings (
-            retailer_id, market_id, product_id, retailer_sku, product_url,
+            retailer_id, market_id, product_id, retailer_sku, product_url, affiliate_url,
             title_at_source, availability_status, last_verified_at
           )
           VALUES (
             ${source.retailer_id}::uuid, ${source.market_id}::uuid, ${productId}::uuid,
-            ${item.item_id}, ${productUrl}, ${title}, 'unknown', now()
+            ${item.item_id}, ${productUrl}, ${item.affiliate_url ?? null}, ${title}, 'unknown', now()
           )
           ON CONFLICT (retailer_id, market_id, product_url)
           DO UPDATE SET
             product_id = EXCLUDED.product_id,
+            affiliate_url = COALESCE(EXCLUDED.affiliate_url, retailer_listings.affiliate_url),
             title_at_source = EXCLUDED.title_at_source,
             last_verified_at = now(),
             updated_at = now()
