@@ -19,8 +19,13 @@ type EbayItem = {
   buying_options?: string[];
 };
 
-const isGtin = (value: unknown): value is string =>
-  typeof value === "string" && /^(?:\d{8}|\d{12,14})$/.test(value);
+const isGtin = (value: unknown): value is string => {
+  if (typeof value !== "string" || !/^(?:\d{8}|\d{12,14})$/.test(value)) return false;
+  const digits = [...value].map(Number);
+  const checkDigit = digits.pop()!;
+  const sum = digits.reverse().reduce((total, digit, index) => total + digit * (index % 2 === 0 ? 3 : 1), 0);
+  return (10 - (sum % 10)) % 10 === checkDigit;
+};
 
 const isEbayUrl = (value: unknown): value is string => {
   if (typeof value !== "string" || value.length > 2048) return false;
@@ -148,6 +153,23 @@ export const POST: APIRoute = async ({ request, locals }) => {
             updated_at = now()
           RETURNING id
         `;
+        if (gtin) {
+          await sql`
+            INSERT INTO product_identifiers (product_id, identifier_type, normalized_value, source_id, evidence_url, verification_status)
+            VALUES (${productId}::uuid, 'gtin', ${gtin}, ${body.source_id}::uuid, ${productUrl}, 'verified')
+            ON CONFLICT (identifier_type, normalized_value, product_id)
+            DO UPDATE SET source_id = EXCLUDED.source_id, evidence_url = EXCLUDED.evidence_url,
+              verification_status = 'verified', updated_at = now()
+          `;
+        }
+        await sql`
+          INSERT INTO product_identifiers (product_id, identifier_type, normalized_value, source_id, evidence_url, verification_status)
+          VALUES (${productId}::uuid, 'retailer_sku', ${"ebay:" + item.item_id}, ${body.source_id}::uuid, ${productUrl}, 'verified')
+          ON CONFLICT (identifier_type, normalized_value, product_id)
+          DO UPDATE SET source_id = EXCLUDED.source_id, evidence_url = EXCLUDED.evidence_url,
+            verification_status = 'verified', updated_at = now()
+        `;
+
         await sql`
           INSERT INTO price_observations (
             listing_id, price, currency_code, observed_at, source_id,
