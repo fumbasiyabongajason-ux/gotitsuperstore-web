@@ -13,7 +13,7 @@ An isolated global shopping discovery and comparison application, operated indep
 3. **Intelligence and updates:** source permission gates, scheduled ingestion, eBay and generic merchant/affiliate CSV adapters, FX refresh, deterministic product identity, AI-assisted unpublished editorial drafts, queue retry and operations health.
 
 ## Database
-Ordered migrations `0001` through `0006` cover markets, retailers, products, offers, source permissions, ingestion jobs, FX rates, shipping quotes, return/warranty evidence, product identifiers, match candidates, recommendation snapshots, scheduler indexes and the disabled Frankfurter FX source candidate. The FX source and schedules remain disabled until source terms are reviewed and explicitly approved.
+Ordered migrations `0001` through `0007` cover markets, retailers, products, offers, source permissions, ingestion jobs, FX rates, shipping quotes, return/warranty evidence, product identifiers, match candidates, recommendation snapshots, scheduler/FX infrastructure and integrity/performance indexes. The Frankfurter FX source and schedule remain disabled until source terms are reviewed and explicitly approved.
 
 The initial reference seed contains 50 retailer positions and 12 categories. Retailers are reference records only; this does not imply stock or shipping coverage in every country.
 
@@ -29,7 +29,7 @@ The initial reference seed contains 50 retailer positions and 12 categories. Ret
 - `GET /api/ops/health.json` — protected queue, source and ingestion health summary.
 
 ## Worker and adapters
-The Node 22 worker runs a scheduler tick, claims authenticated leased jobs and routes them by the approved source adapter configuration:
+The Node 22 worker runs a scheduler tick, claims authenticated leased jobs and routes them by approved source configuration:
 - eBay Browse API (`ebay-browse-v1`)
 - Merchant/affiliate CSV feed (`merchant-csv-v1`), with approved HTTPS host, optional bearer token, field mapping, 10 MB/2,000-row bounds and retailer-domain validation
 - Frankfurter reference FX (`frankfurter-v1`)
@@ -48,4 +48,4 @@ npm --prefix worker test
 npm run build
 npm audit --audit-level=critical
 ```
-GitHub Actions runs these checks. It does not deploy or modify the existing mall.
+GitHub Actions runs these checks. The existing mall is not deployed by this workflow.
