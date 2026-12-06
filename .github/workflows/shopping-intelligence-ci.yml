@@ -30,7 +30,7 @@ jobs:
       - name: Astro type check
         run: npm run check
       - name: Worker JavaScript syntax check
-        run: node --check worker/src/index.mjs && node --check worker/src/adapters/ebay-browse.mjs && node --check worker/src/adapters/frankfurter.mjs && node --check worker/src/adapters/editorial.mjs && node --check worker/src/lib/product-matching.mjs
+        run: node --check worker/src/index.mjs && node --check worker/src/adapters/ebay-browse.mjs && node --check worker/src/adapters/frankfurter.mjs && node --check worker/src/adapters/editorial.mjs && node --check worker/src/adapters/merchant-csv.mjs && node --check worker/src/lib/product-matching.mjs
       - name: Worker adapter tests
         run: npm --prefix worker test
       - name: Production build

@@ -4,47 +4,48 @@ An isolated global shopping discovery and comparison application, operated indep
 
 ## Safety boundary
 - All application code remains under `shopping-intelligence/`.
-- Do not modify existing mall pages, root Netlify configuration, checkout, production data, or current deployment workflows.
-- This app uses its own Neon project and database. It must never connect to HLM, HIMCP, or the mall's production database.
+- Do not modify existing mall pages, root Netlify configuration, checkout, production data, or current mall deployment workflows.
+- This application uses its own Neon project and database. It must never connect to HLM, HIMCP, or the mall's production database.
 
-## Architecture
-- Astro server-rendered application on Cloudflare Pages.
-- Dedicated Neon PostgreSQL database: `gotit_shopping`.
-- Server-side API layer only for database access. Never expose a Postgres connection string or privileged credential in browser code.
-- Separate Node worker runtime with scheduler tick, authenticated queue polling, leases, retries and source-specific adapters.
-- Editorial architecture is evidence-gated; generated text cannot invent factual price, stock, shipping, warranty or returns data.
-
-## Three integrated engines
-1. **Global discovery:** global catalogue search, market routes, localized product pages, retailer/category discovery and structured metadata.
-2. **Comparison:** evidence-backed retailer offers, price freshness, currency conversion, shipping/duties/tax evidence and explainable recommendations.
-3. **Intelligence and updates:** source-permission gates, scheduled ingestion, product identity matching, FX refresh, price/stock/terms job types, auditability and publication gates.
+## Integrated engines
+1. **Global discovery:** searchable product catalogue, market-localized landing pages, product pages, retailer/category discovery and structured metadata.
+2. **Comparison:** evidence-backed offers, price history, FX conversion, shipping/duties/tax evidence, returns/warranty evidence and explainable recommendations.
+3. **Intelligence and updates:** source permission gates, scheduled ingestion, eBay and generic merchant/affiliate CSV adapters, FX refresh, deterministic product identity, AI-assisted unpublished editorial drafts, queue retry and operations health.
 
 ## Database
-Ordered migrations `0001` through `0006` cover markets, retailers, products, offers, source permissions, ingestion jobs, FX rates, shipping quotes, return/warranty evidence, product identifiers, match candidates, recommendation snapshots, scheduler indexes and the disabled Frankfurter FX source candidate. The FX source and schedules remain disabled until its usage terms are reviewed and explicitly approved.
+Ordered migrations `0001` through `0006` cover markets, retailers, products, offers, source permissions, ingestion jobs, FX rates, shipping quotes, return/warranty evidence, product identifiers, match candidates, recommendation snapshots, scheduler indexes and the disabled Frankfurter FX source candidate. The FX source and schedules remain disabled until source terms are reviewed and explicitly approved.
 
 The initial reference seed contains 50 retailer positions and 12 categories. Retailers are reference records only; this does not imply stock or shipping coverage in every country.
 
 ## Public API
-- `GET /api/health.json` — database connectivity check.
-- `GET /api/retailers.json`, `/api/categories.json`, `/api/markets.json` — directory/reference data.
-- `GET /api/products/search.json?q=...` — parameterized catalogue search.
-- `GET /api/products/:id/offers.json?market=ZA` — offer and price freshness data.
-- `GET /api/products/:id/comparison.json?market=ZA` — landed-cost comparison; total is withheld unless current verified price, shipping, duties, taxes and FX evidence exist.
+- `GET /api/health.json` — database connectivity.
+- `GET /api/retailers.json`, `/api/categories.json`, `/api/markets.json` — reference directories.
+- `GET /api/products/search.json?q=...` — catalogue search.
+- `GET /api/products/:id/offers.json?market=ZA` — offer and price freshness.
+- `GET /api/products/:id/price-history.json?market=ZA&days=90` — verified price observations with source evidence.
+- `GET /api/products/:id/comparison.json?market=ZA` — landed-cost comparison; total withheld unless current verified price, shipping, duties, taxes and FX evidence exist.
 - `GET /api/products/:id/recommendations.json?market=ZA` — explainable scoring from current verified prices and recent availability.
-- `GET /:market/` and `/:market/products/:id` — localized market and product discovery pages.
+- `GET /:market/` and `/:market/products/:id` — localized discovery and product pages.
 - `GET /api/ops/health.json` — protected queue, source and ingestion health summary.
 
-## Worker-only endpoints
-Authenticated worker endpoints schedule due jobs, enqueue approved sources, atomically claim leased work, record completion/retry outcomes, and import eBay/FX observations. They require `WORKER_SHARED_SECRET`; imports independently verify that each source is permitted and enabled.
+## Worker and adapters
+The Node 22 worker runs a scheduler tick, claims authenticated leased jobs and routes them by the approved source adapter configuration:
+- eBay Browse API (`ebay-browse-v1`)
+- Merchant/affiliate CSV feed (`merchant-csv-v1`), with approved HTTPS host, optional bearer token, field mapping, 10 MB/2,000-row bounds and retailer-domain validation
+- Frankfurter reference FX (`frankfurter-v1`)
+- OpenAI Responses API or Gemini generateContent for unpublished editorial drafts
 
-## Environment
-Cloudflare Pages requires server-side `DATABASE_URL` and `WORKER_SHARED_SECRET`. The separate Node 22 worker requires `WORKER_API_BASE_URL` and the same shared secret. eBay and FX source IDs/credentials are supplied only after source approvals. Never commit credentials or expose them to browser code.
+Editorial output is saved as `draft` with `needs_review`; no automatic publication. Other job types fail closed until a dedicated adapter is implemented.
 
-## Local quality gate
+## Environment and deployment
+Cloudflare Pages requires server-side `DATABASE_URL` and `WORKER_SHARED_SECRET`. The separate worker requires `WORKER_API_BASE_URL` and the same shared secret. eBay, merchant feed, FX and AI credentials are configured only after the respective source/access requirements are met. Never commit credentials or expose them to browser code.
+
+## Quality gate
 ```bash
 npm install
 npm run check
 npm --prefix worker test
 npm run build
+npm audit --audit-level=critical
 ```
-GitHub Actions runs Astro checks, worker syntax and adapter tests, production build and a critical dependency audit. It does not deploy or modify the existing mall.
+GitHub Actions runs these checks. It does not deploy or modify the existing mall.
