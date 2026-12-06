@@ -10,6 +10,7 @@ const workflow = await read("../.github/workflows/shopping-intelligence-ci.yml")
 const deployWorkflow = await read("../.github/workflows/shopping-intelligence-pages-deploy.yml");
 const render = await read("render.yaml");
 const claim = await read("src/pages/api/worker/claim.ts");
+const enqueue = await read("src/pages/api/worker/enqueue.ts");
 const scheduler = await read("src/pages/api/worker/schedule.ts");
 const worker = await read("worker/src/index.mjs");
 const enginePlan = await read("ENGINE_EXECUTION_PLAN.md");
@@ -29,6 +30,9 @@ if (!workflow.includes('paths: ["shopping-intelligence/**", ".github/workflows/s
 }
 if (!claim.includes("source.permitted = true") || !claim.includes("source.enabled = true")) {
   failures.push("Worker claim must re-check source permission and enabled state.");
+}
+if (!enqueue.includes('new Set(["ingest_feed", "refresh_exchange_rates", "generate_editorial"])')) {
+  failures.push("Queue must accept only job types with registered execution handlers.");
 }
 if (!scheduler.includes("'ebay-browse-v1','merchant-csv-v1'")) {
   failures.push("Scheduler must restrict retailer ingestion to implemented adapters.");
@@ -58,5 +62,5 @@ if (failures.length) {
   for (const failure of failures) console.error(`- ${failure}`);
   process.exitCode = 1;
 } else {
-  console.log("Shopping Intelligence release preflight passed: isolated Pages and worker deployment config, secret placeholders, source gates, supported adapters and ordered migrations verified.");
+  console.log("Shopping Intelligence release preflight passed: isolated Pages and worker deployment config, secret placeholders, source gates, registered jobs and ordered migrations verified.");
 }
