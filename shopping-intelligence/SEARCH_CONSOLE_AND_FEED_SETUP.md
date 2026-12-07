@@ -62,3 +62,13 @@ Do not scrape around login walls, CAPTCHAs, paywalls, bot challenges or access r
 - Enabled sources: 0
 
 Once an authorised feed is approved and configured, run the worker workflow manually for an initial ingestion, inspect the imported products and price evidence, then enable the recurring 15-minute worker schedule. Search Console metrics and product inventory are separate integrations: connecting one does not fabricate or create the other.
+
+## Creating the Google refresh token
+
+1. In Google Cloud Console, enable the Search Console API and create an OAuth 2.0 Web application client.
+2. Configure the OAuth consent screen and request only `https://www.googleapis.com/auth/webmasters.readonly`.
+3. Open the [Google OAuth 2.0 Playground](https://developers.google.com/oauthplayground/), open its settings, enable **Use your own OAuth credentials**, and enter the app client ID and secret.
+4. Authorise the Google account that has access to the verified Search Console property, then exchange the code in Step 2 and copy the refresh token.
+5. If the consent screen remains in Testing, refresh tokens for non-basic scopes can expire after seven days. For ongoing reporting, publish the consent configuration appropriately and complete any Google verification requirements that apply.
+
+The property must be verified and grant access to the same Google account. Prefer a URL-prefix property for the final Shopping Intelligence hostname so the dashboard measures this site, not the entire mall domain. The property URL must exactly match the Search Console property. Do not configure the mall root property if the goal is to measure a separate Shopping Intelligence hostname.
