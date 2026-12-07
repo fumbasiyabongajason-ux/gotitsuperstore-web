@@ -42,6 +42,31 @@ export const prerender = false;
         <li><span>Impressions, clicks, CTR &amp; position</span><b>Awaiting Search Console</b></li>
       </ul>
     </section>
+    <section class="panel search-console-panel">
+      <h2>Google Search Console</h2>
+      <p class="panel-intro">Connect the final Shopping Intelligence domain to measure real search performance. Credentials stay server-side; this dashboard receives aggregate metrics only.</p>
+      <div id="gsc-status" class="overall">Checking Search Console connection…</div>
+      <div class="growth-metrics">
+        <article><small>Search impressions · 28 days</small><strong id="gsc-impressions">—</strong><span>Google web search visibility</span></article>
+        <article><small>Search clicks · 28 days</small><strong id="gsc-clicks">—</strong><span>Organic clicks from Google</span></article>
+        <article><small>Average CTR / position</small><strong id="gsc-ctr">—</strong><span id="gsc-position">Average position: —</span></article>
+      </div>
+      <p id="gsc-period" class="timestamp">Waiting for property configuration</p>
+      <p class="panel-intro">Add these server-side Cloudflare Pages variables: <code>SEARCH_CONSOLE_CLIENT_ID</code>, <code>SEARCH_CONSOLE_CLIENT_SECRET</code>, <code>SEARCH_CONSOLE_REFRESH_TOKEN</code> and <code>SEARCH_CONSOLE_SITE_URL</code>.</p>
+      <button id="gsc-refresh" type="button">Refresh Search Console</button>
+    </section>
+    <section class="panel">
+      <h2>Live product-feed connection</h2>
+      <p class="panel-intro">Products are imported only from approved retailer APIs, partner feeds or licensed CSV feeds. No demo catalogue is used.</p>
+      <ul>
+        <li><span>Catalogue currently populated</span><b id="feed-product-count">Awaiting database check</b></li>
+        <li><span>Retailer sources permitted / enabled</span><b id="feed-source-count">Awaiting database check</b></li>
+        <li><span>CSV feed adapter</span><b>Ready · merchant / affiliate CSV</b></li>
+        <li><span>Feed authentication</span><b>GitHub Actions secret: MERCHANT_FEED_TOKEN</b></li>
+        <li><span>Feed safety</span><b>HTTPS · host allowlist · 10 MB · 2,000 rows</b></li>
+      </ul>
+      <p class="panel-intro">Review source permission and connection steps in the project setup guide.</p>
+    </section>
     <section class="panel">
       <h2>Production readiness</h2>
       <ul>
@@ -89,6 +114,8 @@ async function refresh() {
     byId("catalogue-state").textContent = Number(data.catalogue.products) > 0 && Number(data.catalogue.price_observations) > 0 ? "Evidence available" : "No live catalogue evidence yet";
     byId("source-state").textContent = number(data.sources.active) + " approved and enabled";
     byId("feed-state").textContent = number(data.sources.active) + " approved/enabled sources · " + number(data.catalogue.products) + " products currently indexed in the database";
+    byId("feed-product-count").textContent = number(data.catalogue.products) + " products";
+    byId("feed-source-count").textContent = number(data.sources.active) + " permitted + enabled / " + number(data.sources.total) + " registered";
     byId("last-run").textContent = data.lastIngestionAt ? new Date(data.lastIngestionAt).toLocaleString() : "No completed ingestion yet";
     byId("checked").textContent = "Last checked: " + new Date(data.checkedAt).toLocaleString();
   } catch (error) {
@@ -100,8 +127,35 @@ async function refresh() {
     byId("source-state").textContent = "Not verified";
   } finally { byId<HTMLButtonElement>("refresh").disabled = false; }
 }
+async function refreshSearchConsole() {
+  const status = byId("gsc-status");
+  status.className = "overall";
+  status.textContent = "Checking Search Console connection…";
+  try {
+    const response = await fetch("/api/search-console.json", { headers: { accept: "application/json" }, cache: "no-store" });
+    const data = await response.json();
+    if (data.status === "not_configured") {
+      status.textContent = "Not connected yet · add the four server-side Cloudflare variables below.";
+      byId("gsc-period").textContent = "Waiting for Search Console credentials and verified property access.";
+      return;
+    }
+    if (!response.ok || data.status !== "connected") throw new Error(data.message || "Search Console is not available.");
+    status.className = "overall good";
+    status.textContent = "Connected · " + data.siteUrl;
+    byId("gsc-impressions").textContent = number(data.metrics.impressions);
+    byId("gsc-clicks").textContent = number(data.metrics.clicks);
+    byId("gsc-ctr").textContent = (data.metrics.ctr * 100).toFixed(2) + "%";
+    byId("gsc-position").textContent = "Average position: " + data.metrics.position;
+    byId("gsc-period").textContent = data.period.startDate + " to " + data.period.endDate + " · data may be delayed by Google";
+  } catch (error) {
+    status.className = "overall bad";
+    status.textContent = error instanceof Error ? error.message : "Search Console connection failed.";
+  }
+}
 byId<HTMLButtonElement>("refresh").addEventListener("click", refresh);
+byId<HTMLButtonElement>("gsc-refresh").addEventListener("click", refreshSearchConsole);
 refresh();
+refreshSearchConsole();
 </script>
 </body>
 </html>
