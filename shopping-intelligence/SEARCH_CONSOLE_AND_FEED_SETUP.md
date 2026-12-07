@@ -72,3 +72,70 @@ Once an authorised feed is approved and configured, run the worker workflow manu
 5. If the consent screen remains in Testing, refresh tokens for non-basic scopes can expire after seven days. For ongoing reporting, publish the consent configuration appropriately and complete any Google verification requirements that apply.
 
 The property must be verified and grant access to the same Google account. Prefer a URL-prefix property for the final Shopping Intelligence hostname so the dashboard measures this site, not the entire mall domain. The property URL must exactly match the Search Console property. Do not configure the mall root property if the goal is to measure a separate Shopping Intelligence hostname.
+
+## Registering the first approved feed
+
+Do this only after the retailer/affiliate agreement or feed terms explicitly allow this use. Replace the placeholders; do not run it with a guessed URL or retailer. First identify the exact retailer slug and market:
+
+```sql
+SELECT r.slug, r.name, m.country_code, ds.id AS source_id,
+       ds.source_type, ds.source_url, ds.permitted, ds.enabled
+FROM data_sources ds
+JOIN retailers r ON r.id = ds.retailer_id
+LEFT JOIN markets m ON m.id = ds.market_id
+WHERE r.slug = 'REPLACE_WITH_RETAILER_SLUG';
+```
+
+Then update only that retailer's source candidate, using the exact approved HTTPS feed URL and the actual market:
+
+```sql
+UPDATE data_sources ds
+SET source_type = 'merchant_feed',
+    source_name = 'REPLACE_WITH_APPROVED_FEED_NAME',
+    source_url = 'https://APPROVED-FEED-HOST.example/path/feed.csv',
+    market_id = (SELECT id FROM markets WHERE country_code = 'ZA' LIMIT 1),
+    permitted = true,
+    enabled = true,
+    configuration = ds.configuration || jsonb_build_object(
+      'adapter', 'merchant-csv-v1',
+      'allowed_host', 'APPROVED-FEED-HOST.example',
+      'auth_required', false,
+      'interval_minutes', 60
+    ),
+    updated_at = now()
+FROM retailers r
+WHERE ds.retailer_id = r.id
+  AND r.slug = 'REPLACE_WITH_RETAILER_SLUG'
+  AND ds.configuration->>'source_registry_version' = '1'
+RETURNING ds.id, ds.source_type, ds.source_url, ds.permitted, ds.enabled;
+```
+
+Use the real market country code instead of ZA where appropriate. If the feed requires bearer authentication, set `auth_required` to true and wire `MERCHANT_FEED_TOKEN` as a GitHub Actions repository secret. Add the approved feed's exact CSV field names to the `field_map` object described above.
+
+Create the recurring schedule only after the source update returns exactly one approved row:
+
+```sql
+INSERT INTO update_schedules
+  (name, schedule_cron, timezone, task_type, enabled, configuration, next_run_at)
+SELECT
+  'REPLACE_WITH_UNIQUE_RETAILER_FEED_SCHEDULE',
+  '0 * * * *',
+  'UTC',
+  'retailer_ingestion',
+  true,
+  jsonb_build_object(
+    'source_id', ds.id::text,
+    'adapter', 'merchant-csv-v1',
+    'interval_minutes', 60
+  ),
+  now()
+FROM data_sources ds
+JOIN retailers r ON r.id = ds.retailer_id
+WHERE r.slug = 'REPLACE_WITH_RETAILER_SLUG'
+  AND ds.source_type = 'merchant_feed'
+  AND ds.permitted = true
+  AND ds.enabled = true
+  AND ds.configuration->>'adapter' = 'merchant-csv-v1';
+```
+
+Inspect the returned source ID and the ingestion job result before connecting another feed. Never enable all 50 candidates in bulk.
