@@ -65,7 +65,7 @@ Once an authorised feed is approved and configured, run the worker workflow manu
 
 ## Creating the Google refresh token
 
-1. In Google Cloud Console, enable the Search Console API and create an OAuth 2.0 Web application client.
+1. In Google Cloud Console, enable the Search Console API and create an OAuth 2.0 Web application client. Add `https://developers.google.com/oauthplayground` as an authorised redirect URI for that client.
 2. Configure the OAuth consent screen and request only `https://www.googleapis.com/auth/webmasters.readonly`.
 3. Open the [Google OAuth 2.0 Playground](https://developers.google.com/oauthplayground/), open its settings, enable **Use your own OAuth credentials**, and enter the app client ID and secret.
 4. Authorise the Google account that has access to the verified Search Console property, then exchange the code in Step 2 and copy the refresh token.
