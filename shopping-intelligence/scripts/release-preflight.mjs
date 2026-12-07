@@ -15,6 +15,8 @@ const enqueue = await read("src/pages/api/worker/enqueue.ts");
 const scheduler = await read("src/pages/api/worker/schedule.ts");
 const worker = await read("worker/src/index.mjs");
 const enginePlan = await read("ENGINE_EXECUTION_PLAN.md");
+const searchConsoleRoute = await read("src/pages/api/search-console.json.ts");
+const appEnvExample = await read(".env.example");
 
 const hasEmptyEnv = (content, key) => content.split(/\r?\n/).some((line) => line.trim() === `${key}=`);
 for (const key of ["DATABASE_URL", "WORKER_SHARED_SECRET"]) {
@@ -52,6 +54,12 @@ if (!deployWorkflow.includes("workflow_dispatch:") || !deployWorkflow.includes("
   failures.push("Pages production deploy must be manual, explicitly confirmed and target the isolated project.");
 }
 if (!/one consolidated PR/i.test(enginePlan)) failures.push("Integrated engine delivery contract is missing.");
+for (const key of ["SEARCH_CONSOLE_CLIENT_ID", "SEARCH_CONSOLE_CLIENT_SECRET", "SEARCH_CONSOLE_REFRESH_TOKEN", "SEARCH_CONSOLE_SITE_URL"]) {
+  if (!hasEmptyEnv(appEnvExample, key)) failures.push(`App .env.example must contain an empty ${key} placeholder.`);
+}
+if (!searchConsoleRoute.includes("webmasters.readonly") && !searchConsoleRoute.includes("searchAnalytics/query")) {
+  failures.push("Search Console read-only reporting integration is missing.");
+}
 
 const migrationDir = new URL("db/migrations/", root);
 const migrationFiles = (await readdir(migrationDir)).filter((name) => /^\d{4}_.+\.sql$/.test(name)).sort();
