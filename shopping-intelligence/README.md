@@ -13,7 +13,7 @@ An isolated global shopping discovery and comparison application, operated indep
 3. **Intelligence and updates:** source permission gates, scheduled ingestion, eBay and generic merchant/affiliate CSV adapters, FX refresh, deterministic product identity, AI-assisted unpublished editorial drafts, queue retry and operations health.
 
 ## Database
-Ordered migrations `0001` through `0007` cover markets, retailers, products, offers, source permissions, ingestion jobs, FX rates, shipping quotes, return/warranty evidence, product identifiers, match candidates, recommendation snapshots, scheduler/FX infrastructure and integrity/performance indexes. The Frankfurter FX source and schedule remain disabled until source terms are reviewed and explicitly approved.
+Ordered migrations `0001` through `0008` cover markets, retailers, products, offers, source permissions, ingestion jobs, FX rates, shipping quotes, return/warranty evidence, product identifiers, match candidates, recommendation snapshots, scheduler/FX infrastructure and integrity/performance indexes. The Frankfurter FX source and schedule remain disabled until source terms are reviewed and explicitly approved.
 
 The initial reference seed contains 50 retailer positions and 12 categories. Retailers are reference records only; this does not imply stock or shipping coverage in every country.
 
@@ -40,7 +40,9 @@ Only registered adapters are scheduled and accepted by the queue. The worker re-
 ## Environment and deployment
 Cloudflare Pages requires server-side `DATABASE_URL` and `WORKER_SHARED_SECRET`. The manual Pages workflow additionally requires GitHub secret `CLOUDFLARE_API_TOKEN` and repository variable `CLOUDFLARE_ACCOUNT_ID`; it can deploy only from `feat/global-shopping-intelligence` after the explicit `DEPLOY` confirmation. Keep database and worker secrets in their respective hosting environments, not in the GitHub workflow.
 
-The separate Render worker is described by `render.yaml`. Its runtime requires `WORKER_API_BASE_URL` and the same `WORKER_SHARED_SECRET`. eBay, merchant feed, FX and AI credentials are configured only after the respective source/access requirements are met. Credentials remain server-side; never commit them or expose them to browser code.
+The GitHub Actions worker runs bounded scheduled batches and requires the repository secret `WORKER_SHARED_SECRET`. A protected merchant CSV feed can additionally use the repository secret `MERCHANT_FEED_TOKEN`. eBay, merchant feed, FX and AI credentials are configured only after the respective source/access requirements are met. Credentials remain server-side; never commit them or expose them to browser code.
+
+Google Search Console reporting is available at `GET /api/search-console.json`. Configure `SEARCH_CONSOLE_CLIENT_ID`, `SEARCH_CONSOLE_CLIENT_SECRET`, `SEARCH_CONSOLE_REFRESH_TOKEN` and the exact `SEARCH_CONSOLE_SITE_URL` as server-side Cloudflare Pages environment variables. See `SEARCH_CONSOLE_AND_FEED_SETUP.md` for OAuth and feed setup.
 
 ## Quality and release gate
 ```bash
