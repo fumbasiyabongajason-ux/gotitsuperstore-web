@@ -48,6 +48,7 @@ jobs:
         env:
           WORKER_API_BASE_URL: https://gotit-shopping-intelligence.pages.dev
           WORKER_SHARED_SECRET: ${{ secrets.WORKER_SHARED_SECRET }}
+          MERCHANT_FEED_TOKEN: ${{ secrets.MERCHANT_FEED_TOKEN }}
           MAX_JOBS_PER_RUN: "20"
           MAX_RUNTIME_MS: "240000"
           IDLE_EXIT_MS: "15000"
