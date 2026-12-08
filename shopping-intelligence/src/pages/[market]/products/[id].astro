@@ -36,6 +36,7 @@ try {
   }
 } catch { return new Response("Product page temporarily unavailable", { status: 503 }); }
 if (!product || !market) return new Response("Product not found", { status: 404 });
+const cheapestOffer = offers.find((offer) => offer.verified_current) ?? null;
 const title = `${product.canonical_name} | ${market.country_name} | Got It Shopping Intelligence`;
 const canonical = new URL(`/${marketCode.toLowerCase()}/products/${productId}`, Astro.site ?? Astro.url).toString();
 const structured = {
@@ -57,14 +58,17 @@ const structuredJson = JSON.stringify(structured).replace(/</g, "\\u003c");
   <script type="application/ld+json" set:html={structuredJson} />
 </head>
 <body>
-  <header><a href={`/${marketCode.toLowerCase()}/`}>GOT IT · {market.country_name}</a></header>
+  <header><a href="/">GOT IT · SHOPPING INTELLIGENCE</a><span>{market.country_name}</span></header>
   <main>
     <p>PRODUCT RESEARCH · {market.country_name}</p><h1>{product.canonical_name}</h1>
     {product.brand && <p>Brand: {product.brand}</p>}
     {product.image_url && <img src={product.image_url} alt={product.canonical_name} />}
     {product.description && <p>{product.description}</p>}
     <p><a href={`/api/products/${productId}/price-history.json?market=${marketCode}`}>View verified price history</a> · <a href={`/api/products/${productId}/comparison.json?market=${marketCode}`}>Compare evidence-backed landed costs</a> · <a href={`/api/products/${productId}/recommendations.json?market=${marketCode}`}>View explainable recommendations</a></p>
-    <h2>Retailer offers</h2>
+    <section class="cheapest" aria-live="polite">
+      {cheapestOffer ? <><p class="winner-label">LOWEST CURRENT VERIFIED PRODUCT PRICE</p><h2>{cheapestOffer.retailer_name} is currently the cheaper store for this exact product</h2><p class="winner-price">{cheapestOffer.price} {cheapestOffer.currency_code}</p><p>Compared with other matched listings in {market.country_name}. Price evidence checked {new Date(cheapestOffer.observed_at).toISOString()}. Delivery and other charges may change the final amount.</p></> : <><h2>No verified cheapest store yet</h2><p>We do not currently have enough fresh, verified offers for this exact product to name a cheaper retailer.</p></>}
+    </section>
+    <h2>Compare the same product across retailers</h2>
     {offers.some((offer) => offer.affiliate_url) && <p class="affiliate-disclosure">Some links below are affiliate links. If you buy through one, we may earn a commission at no extra cost to you. The retailer controls final pricing, stock and checkout. <a href="/affiliate-disclosure">How affiliate links work</a>.</p>}
     {offers.length === 0 ? <p>No retailer offers have been verified for this market yet.</p> :
       <ul>{offers.map((offer) => <li>
@@ -74,10 +78,10 @@ const structuredJson = JSON.stringify(structured).replace(/</g, "\\u003c");
         {offer.terms_current && <small> Returns: {offer.return_window_days ?? "not stated"} days · Warranty: {offer.warranty_months ?? "not stated"} months · <a href={offer.terms_url} rel="nofollow noopener">Terms evidence</a></small>}
         <a href={offer.affiliate_url || offer.product_url} rel={offer.affiliate_url ? "nofollow sponsored noopener" : "nofollow noopener"} target="_blank">View retailer offer</a>
       </li>)}</ul>}
-    <p>Only current verified prices in the market currency are shown as verified. Shipping, taxes, returns and warranty are separately evidence-checked.</p>
+    <p>All listings on this page refer to the same product record. Only current verified prices in the market currency qualify for the cheapest-store highlight. Shipping, taxes, returns and warranty are separately evidence-checked.</p>
   </main>
 </body>
 </html>
 <style>
-body{margin:0;background:#f7f8f5;color:#17221e;font:16px system-ui,sans-serif}header{padding:22px 6vw;background:white}a{color:#176b45}main{max-width:900px;margin:7vh auto;padding:24px}h1{font-size:clamp(36px,6vw,60px)}img{max-width:280px;max-height:280px;object-fit:contain}li{padding:16px;border-bottom:1px solid #dde5de;line-height:1.8}li a{display:block}small{display:block;color:#68776e}.affiliate-disclosure{padding:14px;background:#edf3ee;border-radius:8px;font-size:13px;line-height:1.6}
+body{margin:0;background:#f7f8f5;color:#17221e;font:16px system-ui,sans-serif}header{padding:22px 6vw;background:white;display:flex;justify-content:space-between}a{color:#176b45}main{max-width:900px;margin:7vh auto;padding:24px}.cheapest{padding:24px;margin:28px 0;background:#eaf4ed;border:1px solid #c9dfcf;border-radius:12px}.cheapest h2{font-size:clamp(22px,4vw,32px);margin:8px 0}.winner-label{font-size:11px;font-weight:900;letter-spacing:.13em;color:#176b45}.winner-price{font-size:30px;font-weight:900;margin:8px 0}.cheapest p{line-height:1.6}footer{padding:25px 6vw;background:white;color:#63746a;font-size:12px}h1{font-size:clamp(36px,6vw,60px)}img{max-width:280px;max-height:280px;object-fit:contain}li{padding:16px;border-bottom:1px solid #dde5de;line-height:1.8}li a{display:block}small{display:block;color:#68776e}.affiliate-disclosure{padding:14px;background:#edf3ee;border-radius:8px;font-size:13px;line-height:1.6}
 </style>
