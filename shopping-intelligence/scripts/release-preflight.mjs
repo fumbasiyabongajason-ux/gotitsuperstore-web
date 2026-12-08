@@ -99,12 +99,36 @@ if (!productPage.includes("offer.affiliate_url || offer.product_url") ||
   failures.push("Affiliate links must use approved destinations and disclose commission relationships.");
 }
 
+
+const editorialMigration = await read("db/migrations/0009_editorial_publication.sql");
+const insightsIndex = await read("src/pages/insights/index.astro");
+const insightsArticle = await read("src/pages/insights/[slug].astro");
+const aboutPage = await read("src/pages/about.astro");
+const servicesPage = await read("src/pages/services.astro");
+const contactPage = await read("src/pages/contact.astro");
+if (!homepage.includes("Which store is cheaper?") || !homepage.includes("same product") ||
+    !productPage.includes("cheapestOffer.retailer_name")) {
+  failures.push("Public pages must compare the same product and highlight the cheapest current verified retailer.");
+}
+if (![aboutPage, servicesPage, contactPage].every((page) => page.includes("2023/224652/07"))) {
+  failures.push("Public company pages must show the verified Got It Superstore registration details.");
+}
+if (!editorialMigration.includes("enforce_editorial_publication_evidence") ||
+    !editorialMigration.includes("use_permission") ||
+    !insightsIndex.includes("status = 'published'") ||
+    !insightsArticle.includes("editorial_sources")) {
+  failures.push("Editorial publication must be evidence-linked and publish only approved, non-expired articles.");
+}
+if (!sitemapRoute.includes("editorial_articles") || !sitemapRoute.includes("status = 'published'")) {
+  failures.push("Sitemap must include published editorial articles only.");
+}
+
 const migrationDir = new URL("db/migrations/", root);
 const migrationFiles = (await readdir(migrationDir)).filter((name) => /^\d{4}_.+\.sql$/.test(name)).sort();
-const expected = Array.from({ length: 8 }, (_, index) => String(index + 1).padStart(4, "0"));
+const expected = Array.from({ length: 9 }, (_, index) => String(index + 1).padStart(4, "0"));
 const actual = migrationFiles.map((name) => name.slice(0, 4));
 if (JSON.stringify(actual) !== JSON.stringify(expected)) {
-  failures.push(`Expected ordered migrations 0001–0008; found ${migrationFiles.join(", ") || "none"}.`);
+  failures.push(`Expected ordered migrations 0001–0009; found ${migrationFiles.join(", ") || "none"}.`);
 }
 
 if (failures.length) {
