@@ -74,6 +74,12 @@ BEGIN
     IF NEW.fact_check_status <> 'passed' OR NEW.published_at IS NULL THEN
       RAISE EXCEPTION 'Editorial publication requires passed fact-check and published_at';
     END IF;
+    IF EXISTS (
+      SELECT 1 FROM editorial_claims c
+      WHERE c.article_id = NEW.id AND c.verification_status <> 'verified'
+    ) THEN
+      RAISE EXCEPTION 'Editorial publication requires all recorded claims to be verified';
+    END IF;
     IF NOT EXISTS (
       SELECT 1 FROM editorial_sources s
       WHERE s.article_id = NEW.id
