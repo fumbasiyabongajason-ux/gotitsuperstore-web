@@ -21,6 +21,8 @@ const sitemapRoute = await read("src/pages/sitemap.xml.ts");
 const robotsRoute = await read("src/pages/robots.txt.ts");
 const homepage = await read("src/pages/index.astro");
 const dashboardPage = await read("src/pages/dashboard.astro");
+const productPage = await read("src/pages/[market]/products/[id].astro");
+const affiliateDisclosure = await read("src/pages/affiliate-disclosure.astro");
 
 const hasEmptyEnv = (content, key) => content.split(/\r?\n/).some((line) => line.trim() === `${key}=`);
 for (const key of ["DATABASE_URL", "WORKER_SHARED_SECRET"]) {
@@ -77,6 +79,11 @@ if (!dashboardPage.includes("payload.catalogue?.products") ||
     !dashboardPage.includes("payload.sources?.active") ||
     !dashboardPage.includes('payload.status !== "connected"')) {
   failures.push("Dashboard must map the live API response shape and connected Search Console status.");
+}
+if (!productPage.includes("offer.affiliate_url || offer.product_url") ||
+    !productPage.includes("/affiliate-disclosure") ||
+    !affiliateDisclosure.includes("we may receive a commission")) {
+  failures.push("Affiliate links must use approved destinations and disclose commission relationships.");
 }
 
 const migrationDir = new URL("db/migrations/", root);
