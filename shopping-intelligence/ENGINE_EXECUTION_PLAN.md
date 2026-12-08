@@ -1,34 +1,44 @@
-# Integrated Global Shopping Intelligence Engine
+# Integrated Got It Shopping Intelligence Engine
 
 ## Delivery model
-One engine, one branch, one consolidated PR. All engineering work remains on `feat/global-shopping-intelligence`; no feature-by-feature PR fragmentation.
+One engine, one branch, one consolidated PR. All engineering work remains on feat/global-shopping-intelligence. No separate editorial engine and no fragmented feature PRs.
+
+## Product purpose
+A shopping intelligence publication operated by Got It Superstore (Pty) Ltd (CIPC 2023/224652/07). Its core comparison is: **which retailer is cheaper for the same exact product?** Product identity and variant matching happen before prices are ranked. Editorial research, buying guides, product news and retailer intelligence attract and educate shoppers; verified store comparisons help them decide where to buy.
 
 ## Integrated scope
-1. Source governance and ingestion adapters with permission gates, evidence retention and retries.
-2. Canonical product identity, GTIN/brand/model normalization and reviewable match candidates.
-3. Offer intelligence with verified price freshness, stock state and price history.
-4. Global commerce evidence for markets, FX, shipping, duties, taxes, returns and warranties.
-5. Cross-retailer comparison and explainable recommendations; totals withheld when evidence is incomplete.
-6. Global catalogue search, market-localized pages, product pages and responsive discovery.
-7. Structured metadata and evidence-gated editorial drafts.
-8. Scheduler, queue, bounded worker concurrency, lease recovery and operations health.
-9. Security headers, secret isolation, source-term gates, input validation and dependency auditing.
-10. Integrated CI, monitoring, deployment configuration and release verification.
+1. Exact product identity and variant matching.
+2. Same-product, same-market retailer offer comparison with a cheapest-current-verified-store highlight.
+3. Separate evidence for delivery, duties, taxes, returns and warranty; landed totals only when complete.
+4. Product specifications, model comparisons, launches, buyer guides, shopping news and retailer research.
+5. Evidence-linked editorial sources and claim verification, human review and guarded publication.
+6. Demand discovery using connected Search Console, authorised keyword/trend sources and first-party search activity.
+7. Approved retailer/product data feeds, source permission gates and ingestion retries.
+8. SEO, canonical metadata, Article/Product structured data, evidence-gated sitemap and noindex previews.
+9. Operations dashboard, queue, bounded worker concurrency, lease recovery and health checks.
+10. Security, secret isolation, privacy boundaries, CI and production release checks.
+
+## Editorial trust rules
+- Search interest does not prove sales or purchases.
+- A “cheapest store” label requires current verified offers for the same matched product and market currency.
+- “Fastest delivery” requires current destination-specific retailer delivery evidence.
+- “Best retailer” requires explicit criteria and evidence.
+- RSS feeds and robots.txt are not commercial content licences; source reuse must be reviewed.
+- AI can assist with research and drafting, but articles remain unpublished until sources and factual claims are reviewed.
+- Published pages require passed fact-check status and attributable sources with a permitted use basis.
 
 ## Integrated implementation
-- Authenticated scheduler tick; due schedules enqueue only permitted and enabled sources.
-- Dynamic worker routing based on each approved source's adapter configuration.
-- eBay Browse, generic merchant/affiliate CSV and Frankfurter FX adapters.
-- CSV bounds: HTTPS only, approved feed host, redirects disabled, 10 MB and 2,000 rows maximum; product URLs constrained to retailer HTTPS domain.
-- OpenAI/Gemini editorial generation using verified product evidence; drafts are never auto-published.
-- FX-aware cross-market comparison; landed totals require current verified price, shipping, duties, taxes and fresh FX evidence.
-- Deterministic recommendations, verified price history, localized market/product routes and Product structured data.
-- Protected operations health, security headers and CI for Astro, worker syntax/tests, production build and critical dependency audit.
-- Integrity indexes prevent duplicate verified FX observations and accelerate verified offer/freshness queries.
+- Product page identifies the lowest current verified offer from matched listings and displays the observation time.
+- Existing comparison API continues to calculate landed cost only when current verified price, shipping, duties, taxes and fresh FX evidence exist.
+- Editorial migration 0009 adds articles, sources, claims and a database publication gate.
+- /insights and /insights/:slug expose only published, non-expired articles and source attributions.
+- About, Services and Contact pages carry the verified Got It Superstore company identity and existing contact route.
+- Scheduler, worker, approved feeds, Search Console reporting and evidence-gated SEO remain integrated.
 
 ## Release boundaries
 - Existing mall pages, checkout, root Netlify config, production database and mall deployment workflow remain untouched.
-- eBay, merchant feeds and Frankfurter sources remain disabled until access and applicable use terms are reviewed and approved.
-- Retailer prices, availability, shipping, taxes, returns and warranty facts must be evidence-backed and timestamped. AI may explain evidence, never invent it.
-- Production deployment requires real Cloudflare/Neon/worker secrets, at least one approved retailer source, successful end-to-end ingestion, CI green, monitoring and smoke tests.
-- Keep this PR in draft until all release gates pass. Do not merge or enable production traffic prematurely.
+- Retailer feeds remain disabled until access and applicable use terms are documented and approved.
+- No fabricated prices, products, availability, delivery claims, retailer policies, search volumes or sales rankings.
+- Credentials are configured only after implementation; no secrets are placed in source code or chat.
+- Custom subdomain is attached only after the current DNS provider is confirmed; root mall DNS remains unchanged.
+- Keep this PR in draft until migration, credentials, approved source, live ingestion, preview smoke tests, monitoring and custom-domain checks pass.
