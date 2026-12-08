@@ -57,31 +57,38 @@ export const prerender = false;
     </section>
   </main>
   <script>
-    const number = (value) => new Intl.NumberFormat().format(Number(value ?? 0));
+    const number = (value: unknown) => new Intl.NumberFormat().format(Number(value ?? 0));
+    const setText = (id: string, value: string) => {
+      const element = document.getElementById(id);
+      if (element) element.textContent = value;
+    };
+
     async function refresh() {
-      const overall = document.querySelector("#overall");
-      overall.textContent = "Refreshing live engine status…";
+      const overall = document.getElementById("overall");
+      if (overall) overall.textContent = "Refreshing live engine status…";
       try {
         const response = await fetch("/api/dashboard.json", { cache: "no-store" });
         const payload = await response.json();
-        if (!response.ok) throw new Error(payload.error || "Dashboard unavailable");
-        overall.textContent = "Database connected · live status";
-        document.querySelector("#products").textContent = number(payload.catalogue?.products);
-        document.querySelector("#listings").textContent = number(payload.catalogue?.listings);
-        document.querySelector("#prices").textContent = number(payload.catalogue?.price_observations);
-        document.querySelector("#markets").textContent = number(payload.markets);
+        if (!response.ok) throw new Error(payload.message || "Dashboard unavailable");
+        if (overall) overall.textContent = "Database connected · live status";
+        setText("products", number(payload.catalogue?.products));
+        setText("listings", number(payload.catalogue?.listings));
+        setText("prices", number(payload.catalogue?.price_observations));
+        setText("markets", number(payload.markets));
         const activeSources = Number(payload.sources?.active ?? 0);
-        document.querySelector("#sources").textContent = number(activeSources);
-        document.querySelector("#queue").textContent = number(Number(payload.queue?.queued ?? 0) + Number(payload.queue?.running ?? 0));
-        document.querySelector("#sources-detail").textContent = activeSources ? "Permitted and enabled" : "No approved feeds yet";
-        document.querySelector("#failed").textContent = "Failed jobs: " + number(payload.queue?.failed);
-        document.querySelector("#feed-state").textContent = activeSources ? "Approved sources connected" : "Awaiting authorised feeds";
+        setText("sources", number(activeSources));
+        setText("queue", number(Number(payload.queue?.queued ?? 0) + Number(payload.queue?.running ?? 0)));
+        setText("sources-detail", activeSources ? "Permitted and enabled" : "No approved feeds yet");
+        setText("failed", "Failed jobs: " + number(payload.queue?.failed));
+        setText("feed-state", activeSources ? "Approved sources connected" : "Awaiting authorised feeds");
       } catch (error) {
-        overall.textContent = error instanceof Error ? error.message : "Database unavailable";
+        if (overall) overall.textContent = error instanceof Error ? error.message : "Database unavailable";
       }
     }
+
     async function refreshSearchConsole() {
-      const status = document.querySelector("#gsc-status");
+      const status = document.getElementById("gsc-status");
+      if (!status) return;
       status.textContent = "Refreshing Search Console…";
       try {
         const response = await fetch("/api/search-console.json", { cache: "no-store" });
@@ -93,17 +100,18 @@ export const prerender = false;
           return;
         }
         status.textContent = "Search Console connected · aggregate metrics";
-        document.querySelector("#gsc-impressions").textContent = number(payload.metrics.impressions);
-        document.querySelector("#gsc-clicks").textContent = number(payload.metrics.clicks);
-        document.querySelector("#gsc-ctr").textContent = (payload.metrics.ctr * 100).toFixed(2) + "%";
-        document.querySelector("#gsc-position").textContent = "Average position: " + Number(payload.metrics.position).toFixed(1);
-        document.querySelector("#gsc-period").textContent = payload.period.startDate + " to " + payload.period.endDate;
+        setText("gsc-impressions", number(payload.metrics.impressions));
+        setText("gsc-clicks", number(payload.metrics.clicks));
+        setText("gsc-ctr", (payload.metrics.ctr * 100).toFixed(2) + "%");
+        setText("gsc-position", "Average position: " + Number(payload.metrics.position).toFixed(1));
+        setText("gsc-period", payload.period.startDate + " to " + payload.period.endDate);
       } catch {
         status.textContent = "Search Console connection unavailable.";
       }
     }
-    document.querySelector("#refresh").addEventListener("click", refresh);
-    document.querySelector("#gsc-refresh").addEventListener("click", refreshSearchConsole);
+
+    document.getElementById("refresh")?.addEventListener("click", refresh);
+    document.getElementById("gsc-refresh")?.addEventListener("click", refreshSearchConsole);
     refresh();
     refreshSearchConsole();
   </script>
