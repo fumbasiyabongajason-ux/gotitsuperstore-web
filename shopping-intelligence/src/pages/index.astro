@@ -1,5 +1,6 @@
 ---
 import retailers from "../data/retailers.json";
+const canonical = new URL("/", Astro.url).toString();
 ---
 <!doctype html>
 <html lang="en">
@@ -8,6 +9,10 @@ import retailers from "../data/retailers.json";
     <meta name="viewport" content="width=device-width" />
     <meta name="description" content="Discover retailers and compare shopping options across global markets with evidence-backed product research and buying guides." />
     <meta name="robots" content="index,follow" />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Global Shopping Intelligence | Got It" />
+    <meta property="og:description" content="Discover products and compare shopping options using verified retailer evidence." />
     <title>Global Shopping Intelligence | Discover, Compare, Buy Better</title>
   </head>
   <body>
