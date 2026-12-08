@@ -20,6 +20,7 @@ const appEnvExample = await read(".env.example");
 const sitemapRoute = await read("src/pages/sitemap.xml.ts");
 const robotsRoute = await read("src/pages/robots.txt.ts");
 const homepage = await read("src/pages/index.astro");
+const dashboardPage = await read("src/pages/dashboard.astro");
 
 const hasEmptyEnv = (content, key) => content.split(/\r?\n/).some((line) => line.trim() === `${key}=`);
 for (const key of ["DATABASE_URL", "WORKER_SHARED_SECRET"]) {
@@ -71,6 +72,11 @@ if (!robotsRoute.includes("Sitemap:") || !robotsRoute.includes("Disallow: /dashb
 }
 if (!homepage.includes('<link rel="canonical" href={canonical} />')) {
   failures.push("Homepage canonical URL is missing.");
+}
+if (!dashboardPage.includes("payload.catalogue?.products") ||
+    !dashboardPage.includes("payload.sources?.active") ||
+    !dashboardPage.includes('payload.status !== "connected"')) {
+  failures.push("Dashboard must map the live API response shape and connected Search Console status.");
 }
 
 const migrationDir = new URL("db/migrations/", root);
