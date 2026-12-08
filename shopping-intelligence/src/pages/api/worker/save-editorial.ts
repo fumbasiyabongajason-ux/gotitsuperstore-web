@@ -47,11 +47,11 @@ export const POST: APIRoute = async ({ request, locals }) => {
     };
     const articleType = articleTypes[body.content_type!] ?? "buying_guide";
     const articleSlug = body.market_code!.toLowerCase() + "-" + body.slug;
-    const articles = await sql\`
+    const articles = await sql`
       INSERT INTO editorial_articles (market_id, slug, content_type, title, summary, body_text,
         locale, status, fact_check_status, author_name, generated_at)
-      VALUES (\${markets[0].id}::uuid, \${body.slug}, \${articleType}, \${body.title.trim()},
-        \${body.title.trim()}, \${body.body_markdown}, \${body.locale ?? markets[0].locale},
+      VALUES (${markets[0].id}::uuid, ${articleSlug}, ${articleType}, ${body.title.trim()},
+        ${body.summary?.trim() || body.title.trim()}, ${body.body_markdown}, ${body.locale ?? markets[0].locale},
         'needs_review', 'needs_review', 'Got It Shopping Intelligence', now())
       ON CONFLICT (slug) DO UPDATE SET
         title = EXCLUDED.title, summary = EXCLUDED.summary, body_text = EXCLUDED.body_text,
@@ -61,9 +61,9 @@ export const POST: APIRoute = async ({ request, locals }) => {
         generated_at = now()
       WHERE editorial_articles.status <> 'published'
       RETURNING id, slug, title, summary, status, fact_check_status, generated_at
-    \`;
+    `;
     if (!articles[0]) return Response.json({ error: "A published editorial article with this slug is protected." }, { status: 409 });
-    const evidenceRows = await sql\`
+    const evidenceRows = await sql`
       SELECT l.id AS listing_id, l.product_url, po.evidence_url, r.name AS retailer_name,
         po.price, po.currency_code, po.observed_at, ds.source_name, ds.source_url
       FROM retailer_listings l
@@ -73,29 +73,29 @@ export const POST: APIRoute = async ({ request, locals }) => {
         SELECT price, currency_code, observed_at, evidence_url, verification_status
         FROM price_observations WHERE listing_id = l.id ORDER BY observed_at DESC LIMIT 1
       ) po ON true
-      WHERE l.id = ANY(\${body.source_listing_ids}::uuid[])
+      WHERE l.id = ANY(${body.source_listing_ids}::uuid[])
       ORDER BY l.id, ds.created_at DESC
-    \`;
+    `;
     for (const evidence of evidenceRows) {
       const sourceUrl = evidence.evidence_url || evidence.product_url || evidence.source_url;
       if (!sourceUrl || !/^https:\\/\\//i.test(sourceUrl)) continue;
-      const sourceRows = await sql\`
+      const sourceRows = await sql`
         INSERT INTO editorial_sources (article_id, source_name, publisher, source_url,
           source_type, use_permission, attribution_text, accessed_at, notes)
-        VALUES (\${articles[0].id}::uuid, \${evidence.retailer_name}, \${evidence.source_name},
-          \${sourceUrl}, 'retailer_feed', 'link_only',
-          \${"Retailer listing and price evidence; verify the retailer's live offer before purchase."},
-          now(), \${"Source registry: " + evidence.source_name})
+        VALUES (${articles[0].id}::uuid, ${evidence.retailer_name}, ${evidence.source_name},
+          ${sourceUrl}, 'retailer_feed', 'link_only',
+          ${"Retailer listing and price evidence; verify the retailer's live offer before purchase."},
+          now(), ${"Source registry: " + evidence.source_name})
         ON CONFLICT (article_id, source_url) DO NOTHING
         RETURNING id
-      \`;
+      `;
       if (sourceRows[0] && evidence.price !== null && evidence.observed_at) {
-        await sql\`
+        await sql`
           INSERT INTO editorial_claims (article_id, source_id, claim_text, section_label, verification_status, checked_at)
-          VALUES (\${articles[0].id}::uuid, \${sourceRows[0].id}::uuid,
-            \${evidence.retailer_name + " price observation: " + evidence.price + " " + evidence.currency_code + " at " + new Date(evidence.observed_at).toISOString()},
+          VALUES (${articles[0].id}::uuid, ${sourceRows[0].id}::uuid,
+            ${evidence.retailer_name + " price observation: " + evidence.price + " " + evidence.currency_code + " at " + new Date(evidence.observed_at).toISOString()},
             'Retailer offer evidence', 'unverified', now())
-        \`;
+        `;
       }
     }
     await sql`INSERT INTO audit_events (actor_type, actor_id, action, entity_type, entity_id, details)
