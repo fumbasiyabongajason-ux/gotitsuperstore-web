@@ -20,6 +20,7 @@ const searchConsoleRoute = await read("src/pages/api/search-console.json.ts");
 const appEnvExample = await read(".env.example");
 const sitemapRoute = await read("src/pages/sitemap.xml.ts");
 const robotsRoute = await read("src/pages/robots.txt.ts");
+const middleware = await read("src/middleware.ts");
 const homepage = await read("src/pages/index.astro");
 const dashboardPage = await read("src/pages/dashboard.astro");
 const productPage = await read("src/pages/[market]/products/[id].astro");
@@ -77,8 +78,12 @@ if (!searchConsoleRoute.includes("webmasters.readonly") && !searchConsoleRoute.i
 if (!sitemapRoute.includes("verification_status = 'verified'") || !sitemapRoute.includes("interval '7 days'")) {
   failures.push("XML sitemap must include only products with recent verified price evidence.");
 }
-if (!robotsRoute.includes("Sitemap:") || !robotsRoute.includes("Disallow: /dashboard")) {
-  failures.push("Crawler directives must publish the sitemap and keep the private dashboard out of indexing.");
+if (!robotsRoute.includes("Sitemap:") || !robotsRoute.includes("Disallow: /dashboard") ||
+    !robotsRoute.includes("CF_PAGES_BRANCH") || !robotsRoute.includes("Disallow: /")) {
+  failures.push("Crawler directives must publish the production sitemap, block private routes and disallow preview indexing.");
+}
+if (!middleware.includes("CF_PAGES_BRANCH") || !middleware.includes('response.headers.set("X-Robots-Tag", "noindex, nofollow")')) {
+  failures.push("Preview deployments must receive a noindex response header.");
 }
 if (!homepage.includes('<link rel="canonical" href={canonical} />')) {
   failures.push("Homepage canonical URL is missing.");
