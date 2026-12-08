@@ -79,7 +79,7 @@ Cloudflare Pages requires server-side DATABASE_URL and WORKER_SHARED_SECRET. Git
 
 The free Pages hostname is https://gotit-shopping-intelligence.pages.dev. The custom hostname intelligence.gotitsuperstore.co.za is already attached to the Pages project but is pending because its CNAME is not yet present. Add CNAME host intelligence -> gotit-shopping-intelligence.pages.dev at the authoritative DNS provider; do not change nameservers or the mall root/www records. Follow CUSTOM_DOMAIN_SETUP.md.
 
-## Custom hostname handoff\n\nSee CUSTOM_DOMAIN_SETUP.md for the exact CNAME record and verification steps. The DNS provider is not assumed; use the provider currently authoritative for gotitsuperstore.co.za.\n\n## Quality and release gate
+## Custom hostname handoff\n\nSee CUSTOM_DOMAIN_SETUP.md for the exact CNAME record and verification steps. See FINAL_OWNER_SETUP.md for the complete credentials, approved-source and release handoff checklist. The DNS provider is not assumed; use the provider currently authoritative for gotitsuperstore.co.za.\n\n## Quality and release gate
 
 ```bash
 npm install
