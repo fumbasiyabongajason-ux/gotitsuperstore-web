@@ -111,6 +111,7 @@ const termsPage = await read("src/pages/terms.astro");
 const saveEditorialRoute = await read("src/pages/api/worker/save-editorial.ts");
 const editorialWorkerAdapter = await read("worker/src/adapters/editorial.mjs");
 const customDomainGuide = await read("CUSTOM_DOMAIN_SETUP.md");
+const ownerSetup = await read("FINAL_OWNER_SETUP.md");
 if (!homepage.includes("Which store is cheaper?") || !homepage.includes("same product") ||
     !productPage.includes("cheapestOffer.retailer_name")) {
   failures.push("Public pages must compare the same product and highlight the cheapest current verified retailer.");
@@ -136,7 +137,7 @@ if (!saveEditorialRoute.includes("INSERT INTO editorial_articles") ||
     !editorialWorkerAdapter.includes("saved.article?.id")) {
   failures.push("Editorial worker must save drafts and source evidence into the public editorial pipeline.");
 }
-if (!customDomainGuide.includes("intelligence") ||
+if (!ownerSetup.includes("DATABASE_URL") || !ownerSetup.includes("WORKER_SHARED_SECRET") || !ownerSetup.includes("intelligence.gotitsuperstore.co.za")) {\n  failures.push("Final owner setup checklist must cover credentials and the selected subdomain.");\n}\nif (!customDomainGuide.includes("intelligence") ||
     !customDomainGuide.includes("gotit-shopping-intelligence.pages.dev") ||
     !customDomainGuide.includes("Do not change or delete the root")) {
   failures.push("Custom domain handoff must preserve the existing mall DNS and document the exact Pages CNAME.");
