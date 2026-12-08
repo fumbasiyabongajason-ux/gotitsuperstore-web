@@ -137,7 +137,10 @@ if (!saveEditorialRoute.includes("INSERT INTO editorial_articles") ||
     !editorialWorkerAdapter.includes("saved.article?.id")) {
   failures.push("Editorial worker must save drafts and source evidence into the public editorial pipeline.");
 }
-if (!ownerSetup.includes("DATABASE_URL") || !ownerSetup.includes("WORKER_SHARED_SECRET") || !ownerSetup.includes("intelligence.gotitsuperstore.co.za")) {\n  failures.push("Final owner setup checklist must cover credentials and the selected subdomain.");\n}\nif (!customDomainGuide.includes("intelligence") ||
+if (!ownerSetup.includes("DATABASE_URL") || !ownerSetup.includes("WORKER_SHARED_SECRET") || !ownerSetup.includes("intelligence.gotitsuperstore.co.za")) {
+  failures.push("Final owner setup checklist must cover credentials and the selected subdomain.");
+}
+if (!customDomainGuide.includes("intelligence") ||
     !customDomainGuide.includes("gotit-shopping-intelligence.pages.dev") ||
     !customDomainGuide.includes("Do not change or delete the root")) {
   failures.push("Custom domain handoff must preserve the existing mall DNS and document the exact Pages CNAME.");
