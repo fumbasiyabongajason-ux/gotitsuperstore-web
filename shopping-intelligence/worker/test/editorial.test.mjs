@@ -20,11 +20,14 @@ test("editorial adapter saves AI text as an unpublished fact-check draft", async
           listing_ids: ["listing-id"]
         };
         saved = { path, body };
-        return { draft: { id: "draft-id", title: body.title } };
+        return { draft: { id: "draft-id", title: body.title }, article: { id: "article-id", slug: "za-sample-guide", title: body.title } };
       }
     });
     assert.equal(saved.path, "/api/worker/save-editorial");
     assert.equal(saved.body.publication_status, undefined);
+    assert.ok(saved.body.summary.length > 0);
+    assert.equal(result.editorial_id, "article-id");
+    assert.equal(result.slug, "za-sample-guide");
     assert.equal(result.publication_status, "draft");
     assert.equal(result.fact_check_status, "needs_review");
   } finally { globalThis.fetch = originalFetch; }
