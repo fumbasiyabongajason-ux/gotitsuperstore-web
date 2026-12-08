@@ -44,11 +44,12 @@ The existing worker already supports an approved merchant/affiliate CSV feed usi
     "availability": "availability",
     "affiliate_url": "affiliate_url"
   },
-  "interval_minutes": 60
+  "interval_minutes": 60,
+  "editorial_use_permission": "unknown"
 }
 ```
 
-The source row must use `source_type` = `merchant_feed` or `affiliate_feed`, point to the retailer's authorised HTTPS feed URL, and reference the correct retailer and market. If the feed requires bearer authentication, set `auth_required` to true and add `MERCHANT_FEED_TOKEN` as a GitHub Actions repository secret for the worker. The same secret is used by the CSV adapter; use a feed endpoint that supports one shared token, or extend the adapter before connecting multiple feeds with different tokens.
+The source row must use `source_type` = `merchant_feed` or `affiliate_feed`, point to the retailer's authorised HTTPS feed URL, and reference the correct retailer and market. The optional `editorial_use_permission` configuration must remain `unknown` unless the agreement explicitly permits editorial use; use only `link_only`, `metadata_only`, `licensed`, `owned` or `manual_approved` when documented. Feed-ingestion permission alone does not imply permission to reuse feed content in articles. If the feed requires bearer authentication, set `auth_required` to true and add `MERCHANT_FEED_TOKEN` as a GitHub Actions repository secret for the worker. The same secret is used by the CSV adapter; use a feed endpoint that supports one shared token, or extend the adapter before connecting multiple feeds with different tokens.
 
 CSV imports are bounded to HTTPS, an explicitly approved feed host, no redirects, 10 MB and 2,000 rows per job. Product links are validated against the retailer domain. The feed must provide genuine product identity and price/availability evidence. A source must not be enabled until its contract, API/feed terms and permitted use have been reviewed and approval has been recorded.
 
