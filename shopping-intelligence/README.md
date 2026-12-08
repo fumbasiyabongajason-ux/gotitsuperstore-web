@@ -1,6 +1,6 @@
 # Got It Shopping Intelligence
 
-Got It Shopping Intelligence is the product-research and retailer-comparison publication operated by **Got It Superstore (Pty) Ltd**, South Africa (CIPC registration no. **2023/224652/07**). It is a companion to the existing Got It Superstore mall, not a replacement for it.
+Got It Shopping Intelligence is the product-research and retailer-comparison publication operated by **Siyabonga Fumba (Pty) Ltd trading as Got It Superstore**, South Africa (CIPC registration no. **2023/224652/07**). It is a companion to the existing Got It Superstore mall, not a replacement for it.
 
 ## Product direction
 
@@ -28,7 +28,7 @@ The Contact page links to the established Got It Superstore contact form. No new
 
 ## Company identity and relationship to the mall
 
-Got It Shopping Intelligence is operated by Got It Superstore (Pty) Ltd, CIPC registration no. 2023/224652/07, South Africa. The companion site remains isolated from the existing mall's pages, checkout, production database, root Netlify configuration and deployment workflows. The mall remains at https://gotitsuperstore.co.za/.
+Got It Shopping Intelligence is operated by Siyabonga Fumba (Pty) Ltd trading as Got It Superstore, CIPC registration no. 2023/224652/07, South Africa. The companion site remains isolated from the existing mall's pages, checkout, production database, root Netlify configuration and deployment workflows. The mall remains at https://gotitsuperstore.co.za/.
 
 Got It is a shopping research and affiliate discovery business, not the retailer of third-party products. Retailers handle sales, payments, stock, delivery, returns and warranties. Affiliate links are disclosed; commissions do not add a charge to the shopper.
 
