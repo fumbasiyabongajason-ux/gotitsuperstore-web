@@ -8,6 +8,7 @@ const workerEnv = await read("worker/.env.example");
 const wrangler = JSON.parse(await read("wrangler.jsonc"));
 const workflow = await read("../.github/workflows/shopping-intelligence-ci.yml");
 const deployWorkflow = await read("../.github/workflows/shopping-intelligence-pages-deploy.yml");
+const previewWorkflow = await read("../.github/workflows/shopping-intelligence-pages-preview.yml");
 const workerWorkflow = await read("../.github/workflows/shopping-intelligence-worker.yml");
 const claim = await read("src/pages/api/worker/claim.ts");
 const heartbeat = await read("src/pages/api/worker/heartbeat.ts");
@@ -55,9 +56,16 @@ if (!workerWorkflow.includes("schedule:") || !workerWorkflow.includes("MAX_JOBS_
     !workerWorkflow.includes("WORKER_SHARED_SECRET")) {
   failures.push("GitHub Actions worker must run scheduled bounded batches with secret-based auth.");
 }
-if (!deployWorkflow.includes("workflow_dispatch:") || !deployWorkflow.includes("confirm_production == 'DEPLOY'") ||
+if (!deployWorkflow.includes("workflow_dispatch:") || !deployWorkflow.includes("github.ref == 'refs/heads/main'") ||
+    !deployWorkflow.includes("confirm_production == 'DEPLOY'") || !deployWorkflow.includes("--branch=main") ||
     !deployWorkflow.includes("gotit-shopping-intelligence")) {
-  failures.push("Pages production deploy must be manual, explicitly confirmed and target the isolated project.");
+  failures.push("Pages production deploy must be restricted to main, explicitly confirmed and target the isolated project.");
+}
+if (!previewWorkflow.includes("workflow_dispatch:") ||
+    !previewWorkflow.includes("github.ref == 'refs/heads/feat/global-shopping-intelligence'") ||
+    !previewWorkflow.includes("confirm_preview == 'PREVIEW'") ||
+    !previewWorkflow.includes("--branch=feat/global-shopping-intelligence")) {
+  failures.push("Pages preview deploy must be restricted to the feature branch and require explicit preview confirmation.");
 }
 if (!/one consolidated PR/i.test(enginePlan)) failures.push("Integrated engine delivery contract is missing.");
 for (const key of ["SEARCH_CONSOLE_CLIENT_ID", "SEARCH_CONSOLE_CLIENT_SECRET", "SEARCH_CONSOLE_REFRESH_TOKEN", "SEARCH_CONSOLE_SITE_URL"]) {
