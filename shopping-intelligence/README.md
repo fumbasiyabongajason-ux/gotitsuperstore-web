@@ -17,6 +17,12 @@ Ordered migrations `0001` through `0008` cover markets, retailers, products, off
 
 The initial reference seed contains 50 retailer positions and 12 categories. Retailers are reference records only; this does not imply stock or shipping coverage in every country.
 
+## Search discovery and transparency
+- `/robots.txt` publishes crawl rules and the sitemap location.
+- `/sitemap.xml` includes active market pages and only product pages with a retailer listing and a verified price observed within the last seven days.
+- The homepage publishes a canonical URL; product pages use canonical URLs and Product structured data.
+- `/affiliate-disclosure` explains that identified affiliate links may earn commission. Product pages use the approved affiliate destination when one is present and disclose it beside the offer list.
+
 ## Public API
 - `GET /api/health.json` — database connectivity.
 - `GET /api/retailers.json`, `/api/categories.json`, `/api/markets.json` — reference directories.
