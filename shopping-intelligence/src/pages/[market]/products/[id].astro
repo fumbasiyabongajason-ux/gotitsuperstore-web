@@ -65,18 +65,19 @@ const structuredJson = JSON.stringify(structured).replace(/</g, "\\u003c");
     {product.description && <p>{product.description}</p>}
     <p><a href={`/api/products/${productId}/price-history.json?market=${marketCode}`}>View verified price history</a> · <a href={`/api/products/${productId}/comparison.json?market=${marketCode}`}>Compare evidence-backed landed costs</a> · <a href={`/api/products/${productId}/recommendations.json?market=${marketCode}`}>View explainable recommendations</a></p>
     <h2>Retailer offers</h2>
+    {offers.some((offer) => offer.affiliate_url) && <p class="affiliate-disclosure">Some links below are affiliate links. If you buy through one, we may earn a commission at no extra cost to you. The retailer controls final pricing, stock and checkout. <a href="/affiliate-disclosure">How affiliate links work</a>.</p>}
     {offers.length === 0 ? <p>No retailer offers have been verified for this market yet.</p> :
       <ul>{offers.map((offer) => <li>
         <strong>{offer.retailer_name}</strong> — {offer.verified_current ? `${offer.price} ${offer.currency_code}` : "Price not currently verified"}.
         <span> Availability: {offer.stock_current ? (offer.availability_status ?? "unknown") : "unknown or stale"}.</span>
         {offer.verified_current && <small> Verified {new Date(offer.observed_at).toISOString()}</small>}
         {offer.terms_current && <small> Returns: {offer.return_window_days ?? "not stated"} days · Warranty: {offer.warranty_months ?? "not stated"} months · <a href={offer.terms_url} rel="nofollow noopener">Terms evidence</a></small>}
-        <a href={offer.product_url} rel="nofollow sponsored noopener" target="_blank">View retailer offer</a>
+        <a href={offer.affiliate_url || offer.product_url} rel={offer.affiliate_url ? "nofollow sponsored noopener" : "nofollow noopener"} target="_blank">View retailer offer</a>
       </li>)}</ul>}
     <p>Only current verified prices in the market currency are shown as verified. Shipping, taxes, returns and warranty are separately evidence-checked.</p>
   </main>
 </body>
 </html>
 <style>
-body{margin:0;background:#f7f8f5;color:#17221e;font:16px system-ui,sans-serif}header{padding:22px 6vw;background:white}a{color:#176b45}main{max-width:900px;margin:7vh auto;padding:24px}h1{font-size:clamp(36px,6vw,60px)}img{max-width:280px;max-height:280px;object-fit:contain}li{padding:16px;border-bottom:1px solid #dde5de;line-height:1.8}li a{display:block}small{display:block;color:#68776e}
+body{margin:0;background:#f7f8f5;color:#17221e;font:16px system-ui,sans-serif}header{padding:22px 6vw;background:white}a{color:#176b45}main{max-width:900px;margin:7vh auto;padding:24px}h1{font-size:clamp(36px,6vw,60px)}img{max-width:280px;max-height:280px;object-fit:contain}li{padding:16px;border-bottom:1px solid #dde5de;line-height:1.8}li a{display:block}small{display:block;color:#68776e}.affiliate-disclosure{padding:14px;background:#edf3ee;border-radius:8px;font-size:13px;line-height:1.6}
 </style>
