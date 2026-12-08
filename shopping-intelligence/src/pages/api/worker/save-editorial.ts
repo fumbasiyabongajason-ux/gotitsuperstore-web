@@ -63,6 +63,8 @@ export const POST: APIRoute = async ({ request, locals }) => {
       RETURNING id, slug, title, summary, status, fact_check_status, generated_at
     `;
     if (!articles[0]) return Response.json({ error: "A published editorial article with this slug is protected." }, { status: 409 });
+    await sql`DELETE FROM editorial_claims WHERE article_id = ${articles[0].id}::uuid`;
+    await sql`DELETE FROM editorial_sources WHERE article_id = ${articles[0].id}::uuid`;
     const evidenceRows = await sql`
       SELECT l.id AS listing_id, l.product_url, po.evidence_url, r.name AS retailer_name,
         po.price, po.currency_code, po.observed_at, po.verification_status, ds.source_name, ds.source_url, ds.configuration
