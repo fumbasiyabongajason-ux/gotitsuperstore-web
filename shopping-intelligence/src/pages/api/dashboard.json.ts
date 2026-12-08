@@ -8,7 +8,7 @@ export const prerender = false;
 export const GET: APIRoute = async ({ locals }) => {
   try {
     const sql = getDatabase(locals);
-    const [catalogue, sources, queue, markets, latestRun] = await Promise.all([
+    const [catalogue, sources, queue, markets, latestRun, editorial] = await Promise.all([
       sql`SELECT
         (SELECT count(*)::integer FROM products) AS products,
         (SELECT count(*)::integer FROM retailer_listings) AS listings,
@@ -21,7 +21,12 @@ export const GET: APIRoute = async ({ locals }) => {
         count(*) FILTER (WHERE status = 'failed')::integer AS failed
         FROM ingestion_jobs`,
       sql`SELECT count(*)::integer AS total FROM markets`,
-      sql`SELECT max(finished_at) AS last_finished_at FROM ingestion_runs`
+      sql`SELECT max(finished_at) AS last_finished_at FROM ingestion_runs`,
+      sql`SELECT count(*) FILTER (WHERE status = 'draft')::integer AS drafts,
+        count(*) FILTER (WHERE status = 'needs_review')::integer AS needs_review,
+        count(*) FILTER (WHERE status = 'approved')::integer AS approved,
+        count(*) FILTER (WHERE status = 'published')::integer AS published
+        FROM editorial_articles`
     ]);
     return Response.json({
       status: "ok",
@@ -30,7 +35,8 @@ export const GET: APIRoute = async ({ locals }) => {
       sources: sources[0],
       queue: queue[0],
       markets: markets[0]?.total ?? 0,
-      lastIngestionAt: latestRun[0]?.last_finished_at ?? null
+      lastIngestionAt: latestRun[0]?.last_finished_at ?? null,
+      editorial: editorial[0]
     }, { headers: { "cache-control": "no-store" } });
   } catch {
     return Response.json({ status: "unavailable", message: "The dashboard cannot reach the Shopping Intelligence database yet." }, {
