@@ -115,9 +115,10 @@ if (!homepage.includes("Which store is cheaper?") || !homepage.includes("same pr
     !productPage.includes("cheapestOffer.retailer_name")) {
   failures.push("Public pages must compare the same product and highlight the cheapest current verified retailer.");
 }
-if (![aboutPage, servicesPage, contactPage, privacyPage, termsPage].every((page) => page.includes("2023/224652/07"))) {
-  failures.push("Public company pages must show the verified Got It Superstore registration details.");
+if (![aboutPage, servicesPage, contactPage, privacyPage, termsPage].every((page) => page.includes("2023/224652/07") && page.includes("Siyabonga Fumba (Pty) Ltd trading as Got It Superstore"))) {
+  failures.push("Public company pages must show the registered operator, trading name and verified CIPC registration details.");
 }
+if (!contactPage.includes("24–48 hours")) failures.push("Contact page must match the existing Got It Superstore response window.");
 if (!editorialMigration.includes("enforce_editorial_publication_evidence") ||
     !editorialMigration.includes("use_permission") ||
     !insightsIndex.includes("status = 'published'") ||
