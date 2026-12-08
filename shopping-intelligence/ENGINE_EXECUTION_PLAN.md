@@ -4,7 +4,7 @@
 One engine, one branch, one consolidated PR. All engineering work remains on feat/global-shopping-intelligence. No separate editorial engine and no fragmented feature PRs.
 
 ## Product purpose
-A shopping intelligence publication operated by Got It Superstore (Pty) Ltd (CIPC 2023/224652/07). Its core comparison is: **which retailer is cheaper for the same exact product?** Product identity and variant matching happen before prices are ranked. Editorial research, buying guides, product news and retailer intelligence attract and educate shoppers; verified store comparisons help them decide where to buy.
+A shopping intelligence publication operated by Siyabonga Fumba (Pty) Ltd trading as Got It Superstore (CIPC 2023/224652/07). Its core comparison is: **which retailer is cheaper for the same exact product?** Product identity and variant matching happen before prices are ranked. Editorial research, buying guides, product news and retailer intelligence attract and educate shoppers; verified store comparisons help them decide where to buy.
 
 ## Integrated scope
 1. Exact product identity and variant matching.
