@@ -70,10 +70,11 @@ export async function runEditorialJob(job, { apiRequest }) {
   const markdown = (await generate(provider, key, model, prompt)).trim();
   if (markdown.length < 80 || markdown.length > 30000) throw new Error("AI provider returned an empty or oversized editorial draft.");
   const title = String(job.payload?.title ?? `${product.canonical_name}: shopping guide`).slice(0, 180);
+  const summary = markdown.split(/\\n\\s*\\n/).map(part => part.replace(/^#{1,6}\\s+/gm, "").trim()).find(Boolean)?.slice(0, 320) || title;
   const saved = await apiRequest("/api/worker/save-editorial", {
-    source_id: job.source_id, market_code: marketCode, content_type: contentType, slug, title,
+    source_id: job.source_id, market_code: marketCode, content_type: contentType, slug, title, summary,
     body_markdown: markdown, locale: product.locale, model_provider: provider, model_name: model,
     source_listing_ids: context.listing_ids ?? []
   });
-  return { editorial_id: saved.draft?.id, title: saved.draft?.title, publication_status: "draft", fact_check_status: "needs_review", evidence_offer_count: verifiedOffers.length };
+  return { editorial_id: saved.article?.id, slug: saved.article?.slug, title: saved.article?.title, publication_status: "draft", fact_check_status: "needs_review", evidence_offer_count: verifiedOffers.length };
 }
