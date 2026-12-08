@@ -106,11 +106,13 @@ const insightsArticle = await read("src/pages/insights/[slug].astro");
 const aboutPage = await read("src/pages/about.astro");
 const servicesPage = await read("src/pages/services.astro");
 const contactPage = await read("src/pages/contact.astro");
+const privacyPage = await read("src/pages/privacy.astro");
+const termsPage = await read("src/pages/terms.astro");
 if (!homepage.includes("Which store is cheaper?") || !homepage.includes("same product") ||
     !productPage.includes("cheapestOffer.retailer_name")) {
   failures.push("Public pages must compare the same product and highlight the cheapest current verified retailer.");
 }
-if (![aboutPage, servicesPage, contactPage].every((page) => page.includes("2023/224652/07"))) {
+if (![aboutPage, servicesPage, contactPage, privacyPage, termsPage].every((page) => page.includes("2023/224652/07"))) {
   failures.push("Public company pages must show the verified Got It Superstore registration details.");
 }
 if (!editorialMigration.includes("enforce_editorial_publication_evidence") ||
