@@ -7,12 +7,12 @@ export const POST: APIRoute = async ({ request, locals }) => {
   let env: ReturnType<typeof getWorkerEnvironment>;
   try { env = getWorkerEnvironment(locals); } catch { return Response.json({ error: "Worker service is not configured." }, { status: 503 }); }
   if (!(await isAuthorizedWorker(request, env.secret))) return Response.json({ error: "Unauthorized." }, { status: 401 });
-  let body: { source_id?: string; market_code?: string; content_type?: string; slug?: string; title?: string; body_markdown?: string; locale?: string; model_provider?: string; model_name?: string; source_listing_ids?: string[] };
+  let body: { source_id?: string; market_code?: string; content_type?: string; slug?: string; title?: string; summary?: string; body_markdown?: string; locale?: string; model_provider?: string; model_name?: string; source_listing_ids?: string[] };
   try { body = await request.json(); } catch { return Response.json({ error: "JSON body required." }, { status: 400 }); }
   const types = new Set(["buying_guide","comparison_summary","category_intro","deal_roundup","faq"]);
   if (!body.source_id || !/^[A-Z]{2}$/.test((body.market_code ?? "").toUpperCase()) ||
       !types.has(body.content_type ?? "") || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(body.slug ?? "") ||
-      !body.title?.trim() || body.title.length > 180 || !body.body_markdown?.trim() || body.body_markdown.length > 30000 ||
+      !body.title?.trim() || body.title.length > 180 || (body.summary !== undefined && body.summary.length > 320) || !body.body_markdown?.trim() || body.body_markdown.length > 30000 ||
       !Array.isArray(body.source_listing_ids) || body.source_listing_ids.length > 100 ||
       body.source_listing_ids.some(id => !UUID.test(id))) {
     return Response.json({ error: "Invalid editorial draft fields." }, { status: 400 });
@@ -46,6 +46,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
       faq: "buying_guide"
     };
     const articleType = articleTypes[body.content_type!] ?? "buying_guide";
+    const articleSlug = body.market_code!.toLowerCase() + "-" + body.slug;
     const articles = await sql\`
       INSERT INTO editorial_articles (market_id, slug, content_type, title, summary, body_text,
         locale, status, fact_check_status, author_name, generated_at)
@@ -59,7 +60,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
         fact_check_status = CASE WHEN editorial_articles.status = 'published' THEN editorial_articles.fact_check_status ELSE 'needs_review' END,
         generated_at = now()
       WHERE editorial_articles.status <> 'published'
-      RETURNING id, slug, title, status, fact_check_status, generated_at
+      RETURNING id, slug, title, summary, status, fact_check_status, generated_at
     \`;
     if (!articles[0]) return Response.json({ error: "A published editorial article with this slug is protected." }, { status: 409 });
     const evidenceRows = await sql\`
