@@ -33,7 +33,7 @@ export const GET: APIRoute = async ({ url }) => {
     ]);
     const origin = url.origin;
     const entries = [
-      ...["/", "/about", "/services", "/contact", "/insights", "/affiliate-disclosure"].map((path) => `<url><loc>${xml(new URL(path, origin).toString())}</loc></url>`),
+      ...["/", "/about", "/services", "/contact", "/insights", "/affiliate-disclosure", "/privacy", "/terms"].map((path) => `<url><loc>${xml(new URL(path, origin).toString())}</loc></url>`),
       ...markets.map((market) => `<url><loc>${xml(new URL(`/${String(market.country_code).toLowerCase()}/`, origin).toString())}</loc></url>`),
       ...articles.map((article) => {
         const loc = new URL(`/insights/${article.slug}`, origin).toString();
