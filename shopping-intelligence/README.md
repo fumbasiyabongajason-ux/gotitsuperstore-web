@@ -77,9 +77,9 @@ Only registered adapters are scheduled and accepted by the queue. The worker re-
 
 Cloudflare Pages requires server-side DATABASE_URL and WORKER_SHARED_SECRET. GitHub Actions requires the corresponding worker secret and deployment credentials. Search Console OAuth variables are documented in SEARCH_CONSOLE_AND_FEED_SETUP.md. Keep all credentials server-side; never commit them or expose them to browser code.
 
-The intended free Pages hostname is https://gotit-shopping-intelligence.pages.dev. The planned custom hostname is intelligence.gotitsuperstore.co.za; connect it only after confirming which DNS provider manages the existing domain. Do not alter the mall root domain or its current hosting.
+The free Pages hostname is https://gotit-shopping-intelligence.pages.dev. The custom hostname intelligence.gotitsuperstore.co.za is already attached to the Pages project but is pending because its CNAME is not yet present. Add CNAME host intelligence -> gotit-shopping-intelligence.pages.dev at the authoritative DNS provider; do not change nameservers or the mall root/www records. Follow CUSTOM_DOMAIN_SETUP.md.
 
-## Quality and release gate
+## Custom hostname handoff\n\nSee CUSTOM_DOMAIN_SETUP.md for the exact CNAME record and verification steps. The DNS provider is not assumed; use the provider currently authoritative for gotitsuperstore.co.za.\n\n## Quality and release gate
 
 ```bash
 npm install
