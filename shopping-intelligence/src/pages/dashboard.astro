@@ -66,12 +66,16 @@ export const prerender = false;
         const payload = await response.json();
         if (!response.ok) throw new Error(payload.error || "Dashboard unavailable");
         overall.textContent = "Database connected · live status";
-        for (const key of ["products", "listings", "prices", "markets", "sources", "queue"]) {
-          document.querySelector("#" + key).textContent = number(payload[key]);
-        }
-        document.querySelector("#sources-detail").textContent = payload.sources ? "Permitted and enabled" : "No approved feeds yet";
-        document.querySelector("#failed").textContent = "Failed jobs: " + number(payload.failed);
-        document.querySelector("#feed-state").textContent = payload.sources ? "Approved sources connected" : "Awaiting authorised feeds";
+        document.querySelector("#products").textContent = number(payload.catalogue?.products);
+        document.querySelector("#listings").textContent = number(payload.catalogue?.listings);
+        document.querySelector("#prices").textContent = number(payload.catalogue?.price_observations);
+        document.querySelector("#markets").textContent = number(payload.markets);
+        const activeSources = Number(payload.sources?.active ?? 0);
+        document.querySelector("#sources").textContent = number(activeSources);
+        document.querySelector("#queue").textContent = number(Number(payload.queue?.queued ?? 0) + Number(payload.queue?.running ?? 0));
+        document.querySelector("#sources-detail").textContent = activeSources ? "Permitted and enabled" : "No approved feeds yet";
+        document.querySelector("#failed").textContent = "Failed jobs: " + number(payload.queue?.failed);
+        document.querySelector("#feed-state").textContent = activeSources ? "Approved sources connected" : "Awaiting authorised feeds";
       } catch (error) {
         overall.textContent = error instanceof Error ? error.message : "Database unavailable";
       }
@@ -82,7 +86,7 @@ export const prerender = false;
       try {
         const response = await fetch("/api/search-console.json", { cache: "no-store" });
         const payload = await response.json();
-        if (!response.ok || payload.status !== "ok") {
+        if (!response.ok || payload.status !== "connected") {
           status.textContent = payload.status === "not_configured"
             ? "Search Console credentials are not configured yet."
             : payload.message || "Search Console connection unavailable.";
