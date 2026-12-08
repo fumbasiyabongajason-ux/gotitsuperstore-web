@@ -17,6 +17,9 @@ const worker = await read("worker/src/index.mjs");
 const enginePlan = await read("ENGINE_EXECUTION_PLAN.md");
 const searchConsoleRoute = await read("src/pages/api/search-console.json.ts");
 const appEnvExample = await read(".env.example");
+const sitemapRoute = await read("src/pages/sitemap.xml.ts");
+const robotsRoute = await read("src/pages/robots.txt.ts");
+const homepage = await read("src/pages/index.astro");
 
 const hasEmptyEnv = (content, key) => content.split(/\r?\n/).some((line) => line.trim() === `${key}=`);
 for (const key of ["DATABASE_URL", "WORKER_SHARED_SECRET"]) {
@@ -59,6 +62,15 @@ for (const key of ["SEARCH_CONSOLE_CLIENT_ID", "SEARCH_CONSOLE_CLIENT_SECRET", "
 }
 if (!searchConsoleRoute.includes("webmasters.readonly") && !searchConsoleRoute.includes("searchAnalytics/query")) {
   failures.push("Search Console read-only reporting integration is missing.");
+}
+if (!sitemapRoute.includes("verification_status = 'verified'") || !sitemapRoute.includes("interval '7 days'")) {
+  failures.push("XML sitemap must include only products with recent verified price evidence.");
+}
+if (!robotsRoute.includes("Sitemap:") || !robotsRoute.includes("Disallow: /dashboard")) {
+  failures.push("Crawler directives must publish the sitemap and keep the private dashboard out of indexing.");
+}
+if (!homepage.includes('<link rel="canonical" href={canonical} />')) {
+  failures.push("Homepage canonical URL is missing.");
 }
 
 const migrationDir = new URL("db/migrations/", root);
