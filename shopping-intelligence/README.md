@@ -19,6 +19,7 @@ The publication also covers product specifications and model differences, produc
 - / — same-product store comparison proposition and product discovery.
 - /insights and /insights/:slug — published product insights, buying guides, retailer research and shopping news.
 - /about, /services, /contact — company, services and contact information.
+- /privacy and /terms — public privacy notice and website terms.
 - /affiliate-disclosure — commercial relationship disclosure.
 - /dashboard — private, noindex operational and editorial pipeline status.
 - /:market/ and /:market/products/:id — market and product comparison pages.
