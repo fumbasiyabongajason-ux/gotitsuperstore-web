@@ -48,3 +48,7 @@ Credentials are not a substitute for source permission. A source must be reviewe
 ## Dashboard
 
 `/dashboard` is a read-only aggregate view. It reports database connectivity, product/listing/price counts, active source count, queue counts and last completed ingestion. It deliberately does not expose credentials, private source configuration, job payloads or customer data. Source approval and credential changes remain server-side operations.
+
+## Custom hostname
+
+The Pages custom domain `intelligence.gotitsuperstore.co.za` has been registered on the Pages project. It is pending because DNS validation reports `CNAME record not set`. Add a CNAME at the authoritative DNS provider: host/name `intelligence`, target `gotit-shopping-intelligence.pages.dev`, TTL automatic. Do not change nameservers or the mall root/`www` records. Follow `CUSTOM_DOMAIN_SETUP.md` and verify TLS before changing Search Console to the final hostname.
