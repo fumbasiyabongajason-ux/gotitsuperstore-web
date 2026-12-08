@@ -65,7 +65,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
     if (!articles[0]) return Response.json({ error: "A published editorial article with this slug is protected." }, { status: 409 });
     const evidenceRows = await sql`
       SELECT l.id AS listing_id, l.product_url, po.evidence_url, r.name AS retailer_name,
-        po.price, po.currency_code, po.observed_at, ds.source_name, ds.source_url
+        po.price, po.currency_code, po.observed_at, po.verification_status, ds.source_name, ds.source_url, ds.configuration
       FROM retailer_listings l
       JOIN retailers r ON r.id = l.retailer_id
       JOIN data_sources ds ON ds.retailer_id = l.retailer_id AND ds.permitted = true AND ds.enabled = true
@@ -83,13 +83,13 @@ export const POST: APIRoute = async ({ request, locals }) => {
         INSERT INTO editorial_sources (article_id, source_name, publisher, source_url,
           source_type, use_permission, attribution_text, accessed_at, notes)
         VALUES (${articles[0].id}::uuid, ${evidence.retailer_name}, ${evidence.source_name},
-          ${sourceUrl}, 'retailer_feed', 'link_only',
+          ${sourceUrl}, 'retailer_feed', CASE WHEN ${evidence.configuration?.editorial_use_permission ?? null} IN ('link_only','metadata_only','licensed','owned','manual_approved') THEN ${evidence.configuration?.editorial_use_permission ?? null} ELSE 'unknown' END,
           ${"Retailer listing and price evidence; verify the retailer's live offer before purchase."},
           now(), ${"Source registry: " + evidence.source_name})
         ON CONFLICT (article_id, source_url) DO NOTHING
         RETURNING id
       `;
-      if (sourceRows[0] && evidence.price !== null && evidence.observed_at) {
+      if (sourceRows[0] && evidence.price !== null && evidence.observed_at && evidence.verification_status === "verified") {
         await sql`
           INSERT INTO editorial_claims (article_id, source_id, claim_text, section_label, verification_status, checked_at)
           VALUES (${articles[0].id}::uuid, ${sourceRows[0].id}::uuid,
