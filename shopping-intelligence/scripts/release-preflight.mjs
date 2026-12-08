@@ -108,6 +108,9 @@ const servicesPage = await read("src/pages/services.astro");
 const contactPage = await read("src/pages/contact.astro");
 const privacyPage = await read("src/pages/privacy.astro");
 const termsPage = await read("src/pages/terms.astro");
+const saveEditorialRoute = await read("src/pages/api/worker/save-editorial.ts");
+const editorialWorkerAdapter = await read("worker/src/adapters/editorial.mjs");
+const customDomainGuide = await read("CUSTOM_DOMAIN_SETUP.md");
 if (!homepage.includes("Which store is cheaper?") || !homepage.includes("same product") ||
     !productPage.includes("cheapestOffer.retailer_name")) {
   failures.push("Public pages must compare the same product and highlight the cheapest current verified retailer.");
@@ -123,6 +126,19 @@ if (!editorialMigration.includes("enforce_editorial_publication_evidence") ||
 }
 if (!sitemapRoute.includes("editorial_articles") || !sitemapRoute.includes("status = 'published'")) {
   failures.push("Sitemap must include published editorial articles only.");
+}
+
+
+if (!saveEditorialRoute.includes("INSERT INTO editorial_articles") ||
+    !saveEditorialRoute.includes("INSERT INTO editorial_sources") ||
+    !saveEditorialRoute.includes("editorial_use_permission") ||
+    !editorialWorkerAdapter.includes("saved.article?.id")) {
+  failures.push("Editorial worker must save drafts and source evidence into the public editorial pipeline.");
+}
+if (!customDomainGuide.includes("intelligence") ||
+    !customDomainGuide.includes("gotit-shopping-intelligence.pages.dev") ||
+    !customDomainGuide.includes("Do not change or delete the root")) {
+  failures.push("Custom domain handoff must preserve the existing mall DNS and document the exact Pages CNAME.");
 }
 
 const migrationDir = new URL("db/migrations/", root);
