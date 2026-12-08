@@ -66,4 +66,4 @@ A source being publicly reachable or allowing crawlers does not by itself grant 
 
 ## Company identity
 
-Shopping Intelligence is operated by **Siyabonga Fumba (Pty) Ltd**, trading as **Got It Superstore**, CIPC registration no. **2023/224652/07**. The existing mall root domain and its deployment remain separate and unchanged.
+Got It Shopping Intelligence is a division of **Siyabonga Fumba (Pty) Ltd**, the registered company behind Got It Superstore, CIPC registration no. **2023/224652/07**. The existing mall root domain and its deployment remain separate and unchanged.
