@@ -25,6 +25,18 @@ export const prerender = false;
       <article><small>Approved active sources</small><strong id="sources">—</strong><span id="sources-detail">Awaiting check</span></article>
       <article><small>Queued / running jobs</small><strong id="queue">—</strong><span id="failed">Failed jobs: —</span></article>
     </section>
+    <section class="panel editorial-panel">
+      <h2>Editorial publication pipeline</h2>
+      <p class="panel-intro">Product insights, buying guides, retailer research and shopping news move through evidence review before publication. Generated drafts are not published automatically.</p>
+      <div class="growth-metrics">
+        <article><small>Drafts</small><strong id="editorial-drafts">—</strong><span>Research content created</span></article>
+        <article><small>Needs review</small><strong id="editorial-review">—</strong><span>Awaiting human verification</span></article>
+        <article><small>Approved</small><strong id="editorial-approved">—</strong><span>Passed editorial checks</span></article>
+        <article><small>Published</small><strong id="editorial-published">—</strong><span>Public insight articles</span></article>
+      </div>
+      <p class="muted">Only articles with passed fact-check status and attributable, permitted sources can be published.</p>
+      <a href="/insights">View public insights →</a>
+    </section>
     <section class="panel growth-panel">
       <h2>Demand-led growth engine</h2>
       <p class="panel-intro">The website is being built to index high-interest products found in approved retailer feeds—not to wait for every visitor to request a product.</p>
@@ -81,6 +93,10 @@ export const prerender = false;
         setText("sources-detail", activeSources ? "Permitted and enabled" : "No approved feeds yet");
         setText("failed", "Failed jobs: " + number(payload.queue?.failed));
         setText("feed-state", activeSources ? "Approved sources connected" : "Awaiting authorised feeds");
+        setText("editorial-drafts", number(payload.editorial?.drafts));
+        setText("editorial-review", number(payload.editorial?.needs_review));
+        setText("editorial-approved", number(payload.editorial?.approved));
+        setText("editorial-published", number(payload.editorial?.published));
       } catch (error) {
         if (overall) overall.textContent = error instanceof Error ? error.message : "Database unavailable";
       }
