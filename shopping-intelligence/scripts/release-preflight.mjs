@@ -116,7 +116,7 @@ if (!homepage.includes("Which store is cheaper?") || !homepage.includes("same pr
     !productPage.includes("cheapestOffer.retailer_name")) {
   failures.push("Public pages must compare the same product and highlight the cheapest current verified retailer.");
 }
-if (![aboutPage, servicesPage, contactPage, privacyPage, termsPage].every((page) => page.includes("2023/224652/07") && page.includes("Siyabonga Fumba (Pty) Ltd trading as Got It Superstore"))) {
+if (![aboutPage, servicesPage, contactPage, privacyPage, termsPage].every((page) => page.includes("2023/224652/07") && page.includes("Siyabonga Fumba (Pty) Ltd") && page.includes("Got It Superstore division"))) {
   failures.push("Public company pages must show the registered operator, trading name and verified CIPC registration details.");
 }
 if (!contactPage.includes("24–48 hours")) failures.push("Contact page must match the existing Got It Superstore response window.");
