@@ -78,7 +78,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
     `;
     for (const evidence of evidenceRows) {
       const sourceUrl = evidence.evidence_url || evidence.product_url || evidence.source_url;
-      if (!sourceUrl || !/^https:\\/\\//i.test(sourceUrl)) continue;
+      if (!sourceUrl || !sourceUrl.toLowerCase().startsWith("https://")) continue;
       const sourceRows = await sql`
         INSERT INTO editorial_sources (article_id, source_name, publisher, source_url,
           source_type, use_permission, attribution_text, accessed_at, notes)
