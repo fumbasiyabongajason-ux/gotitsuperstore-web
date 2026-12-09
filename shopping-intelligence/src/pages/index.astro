@@ -6,13 +6,13 @@ const canonical = new URL("/", Astro.url).toString();
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width" />
-  <meta name="description" content="Independent shopping intelligence from Got It: compare the same product across retailers, find the better-value store, and read useful product and retailer research." />
+  <meta name="description" content="Original shopping research, buying guides and product comparisons built from publicly available web information, with source links and clear evidence standards." />
   <meta name="robots" content="index,follow" />
   <link rel="canonical" href={canonical} />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Got It Shopping Intelligence | Find the better store" />
-  <meta property="og:description" content="Compare the same product across retailers. Discover product insights, retailer research and practical buying guides." />
-  <title>Got It Shopping Intelligence | Compare stores. Buy smarter.</title>
+  <meta property="og:title" content="Got It Shopping Intelligence | Research before you buy" />
+  <meta property="og:description" content="Explore product research, practical buying guides, model comparisons and source-linked shopping intelligence." />
+  <title>Got It Shopping Intelligence | Research before you buy.</title>
 </head>
 <body>
   <header>
@@ -24,15 +24,15 @@ const canonical = new URL("/", Astro.url).toString();
   <main>
     <section class="hero">
       <p class="eyebrow">INDEPENDENT SHOPPING RESEARCH · SOUTH AFRICA AND BEYOND</p>
-      <h1>Same product.<br /><span>Which store is cheaper?</span></h1>
-      <p class="intro">Search for a specific product and compare that exact model across retailers. We identify the better verified store offer—not a confusing list of unrelated prices.</p>
+      <h1>Understand the product.<br /><span>Shop with better information.</span></h1>
+      <p class="intro">We research products, explain model differences, follow shopping developments and publish practical buying guides using publicly available web sources. When current evidence allows it, we also compare the exact same product across stores.</p>
       <form id="product-search" class="search">
         <label for="product-query">Search a product, brand or exact model</label>
         <input id="product-query" name="q" minlength="2" maxlength="120" placeholder="e.g. Apple iPhone 16 Pro 256GB" required />
         <label for="product-market">Market</label>
         <input id="product-market" name="market" value="ZA" pattern="[A-Za-z]{2}" maxlength="2" required />
         <button type="submit">Find the better store</button>
-        <p id="product-search-status" role="status" aria-live="polite">We compare matching product identities. Offers are ranked only when their price evidence is current and verified.</p>
+        <p id="product-search-status" role="status" aria-live="polite">Price comparisons appear only when current public evidence verifies the exact same model, condition and market. Otherwise, explore the research articles below.</p>
         <div id="product-results" class="results" aria-live="polite"></div>
       </form>
       <div class="trust-row"><span>Exact product matching</span><span>Verified retailer evidence</span><span>Clear comparison methodology</span></div>
@@ -40,8 +40,8 @@ const canonical = new URL("/", Astro.url).toString();
 
     <section id="compare" class="section compare-section">
       <p class="eyebrow">THE CORE SHOPPING TOOL</p>
-      <h2>One product. Multiple stores. A clear winner.</h2>
-      <p class="section-intro">For example: if you search for an iPhone 16 Pro 256GB, we compare that same storage, model and condition across participating stores. We then show which retailer has the lowest current verified product price. Delivery, import costs and other charges are shown separately when reliable evidence is available.</p>
+      <h2>When the evidence is there, compare the exact same product across stores.</h2>
+      <p class="section-intro">For example: an iPhone 16 Pro 256GB must be matched against that same storage, model and condition. A store is named as cheaper only when current, publicly verifiable price evidence supports the comparison. Delivery, import costs and other charges remain separate unless reliable evidence supports a complete total.</p>
       <div class="comparison-steps">
         <article><b>01</b><h3>Match the exact model</h3><p>Brand, model number, storage, colour, size and product identifiers help prevent unlike-for-like comparisons.</p></article>
         <article><b>02</b><h3>Check each retailer</h3><p>We use current, publicly verifiable price evidence when available, record its source and check date, and do not claim a live winner when the evidence is missing.</p></article>
