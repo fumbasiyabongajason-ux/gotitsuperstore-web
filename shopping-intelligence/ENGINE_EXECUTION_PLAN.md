@@ -4,41 +4,35 @@
 One engine, one branch, one consolidated PR. All engineering work remains on feat/global-shopping-intelligence. No separate editorial engine and no fragmented feature PRs.
 
 ## Product purpose
-A shopping intelligence publication operated by Got It Superstore, a division of Siyabonga Fumba (Pty) Ltd (CIPC 2023/224652/07). Its core comparison is: **which retailer is cheaper for the same exact product?** Product identity and variant matching happen before prices are ranked. Editorial research, buying guides, product news and retailer intelligence attract and educate shoppers; verified store comparisons help them decide where to buy.
+A public-web-research-driven shopping intelligence publication operated by Got It Superstore, a division of Siyabonga Fumba (Pty) Ltd (CIPC 2023/224652/07). The publication researches publicly available product information, consumer guidance, launches, category developments and retailer information; turns verified facts into original, useful articles; and links to its sources. It does not wait for retailer API credentials or feed approvals to publish editorial research.
+
+The separate comparison capability answers **which store is cheaper for this exact product?** That claim is made only when current, public, reliable price evidence exists for the same exact product, condition and market. It is not simulated or inferred from editorial research. If evidence is unavailable, the page explains that no verified comparison is currently available.
 
 ## Integrated scope
-1. Exact product identity and variant matching.
-2. Same-product, same-market retailer offer comparison with a cheapest-current-verified-store highlight.
-3. Separate evidence for delivery, duties, taxes, returns and warranty; landed totals only when complete.
-4. Product specifications, model comparisons, launches, buyer guides, shopping news and retailer research.
-5. Evidence-linked editorial sources and claim verification, human review and guarded publication.
-6. Demand discovery using connected Search Console, authorised keyword/trend sources and first-party search activity.
-7. Approved retailer/product data feeds, source permission gates and ingestion retries.
+1. Public-web research and original editorial explainers, buying guides, model comparisons, product news and category research.
+2. Source register with publisher, URL, access date, attribution and evidence for individual factual claims.
+3. Same-product, same-market retailer price comparison only when current, reliable price evidence is available.
+4. Separate evidence for delivery, duties, taxes, returns and warranty; landed totals only when complete.
+5. Human editorial review, clear update dates and guarded publication.
+6. Demand discovery using public trend/search evidence and first-party Search Console data where configured; never treat search interest as purchases.
+7. Optional retailer feeds and ingestion remain separate from the editorial publishing path.
 8. SEO, canonical metadata, Article/Product structured data, evidence-gated sitemap and noindex previews.
-9. Operations dashboard, queue, bounded worker concurrency, lease recovery and health checks.
-10. Security, secret isolation, privacy boundaries, CI and production release checks.
+9. Operations dashboard, queue, worker recovery and health checks.
+10. Security, privacy boundaries, CI and production release checks.
 
-## Editorial trust rules
-- Search interest does not prove sales or purchases.
-- A “cheapest store” label requires current verified offers for the same matched product and market currency.
-- “Fastest delivery” requires current destination-specific retailer delivery evidence.
-- “Best retailer” requires explicit criteria and evidence.
-- RSS feeds and robots.txt are not commercial content licences; source reuse must be reviewed.
-- AI can assist with research and drafting, but articles remain unpublished until sources and factual claims are reviewed.
-- Published pages require passed fact-check status and attributable sources with a permitted use basis.
-
-## Integrated implementation
-- Product page identifies the lowest current verified offer from matched listings and displays the observation time.
-- Existing comparison API continues to calculate landed cost only when current verified price, shipping, duties, taxes and fresh FX evidence exist.
-- Editorial migration 0009 adds articles, sources, claims and a database publication gate.
-- /insights and /insights/:slug expose only published, non-expired articles and source attributions.
-- About, Services and Contact pages carry the verified Got It Superstore company identity and existing contact route.
-- Scheduler, worker, approved feeds, Search Console reporting and evidence-gated SEO remain integrated.
+## Public-web research rules
+- Use publicly accessible web pages and primary sources wherever possible; cite/link sources and record access dates.
+- Write original explanations and analysis. Do not copy whole articles, images, tables or proprietary databases.
+- Public availability, RSS or robots.txt is not a blanket content-reuse licence; link-only attribution is sufficient for factual research when the article uses original wording and does not reproduce protected material.
+- No login to private accounts, paywall bypass, CAPTCHA/WAF bypass, credential sharing, or restricted scraping.
+- Date time-sensitive facts and revisit them; stale prices, policies and product availability must not be presented as current.
+- Claims such as “most purchased”, “cheapest”, “fastest delivery” or “best retailer” require the relevant evidence. If unavailable, do not make the claim.
+- AI may assist with research and drafting, but source and claim checks plus human review remain required before publication.
 
 ## Release boundaries
 - Existing mall pages, checkout, root Netlify config, production database and mall deployment workflow remain untouched.
-- Retailer feeds remain disabled until access and applicable use terms are documented and approved.
+- Retailer feed approval is not required for editorial launch. Feeds are optional and remain disabled unless their access and data-use terms are documented.
 - No fabricated prices, products, availability, delivery claims, retailer policies, search volumes or sales rankings.
 - Credentials are configured only after implementation; no secrets are placed in source code or chat.
 - Custom subdomain is attached only after the current DNS provider is confirmed; root mall DNS remains unchanged.
-- Keep this PR in draft until migration, credentials, approved source, live ingestion, preview smoke tests, monitoring and custom-domain checks pass.
+- Keep this PR in draft until migrations 0001–0010, preview, editorial article rendering, source attribution, CI, monitoring and custom-domain checks pass.
