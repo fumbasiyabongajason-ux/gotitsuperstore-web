@@ -44,7 +44,7 @@ Use automatic TTL. Do not change nameservers or the apex/root/`www` records for 
 
 ## 4. Editorial content — no retailer approval required
 
-Apply migrations 0001–0013 to the dedicated Neon database. Migration 0010 seeds three original, source-linked South African smartphone explainers. Migration 0011 adds 47 product-specific guides from the mall's curated deal pool; migrations 0012–0013 add category-specific buying checks, source records, publication status and SEO keywords. This provides 50 separate article pages plus the separate About/company-details page. The editorial path uses publicly accessible web research, original wording and analysis, source links and claim verification. It does not require retailer API credentials, merchant feeds or retailer approval. It does not copy complete articles, images or proprietary datasets, access private accounts, bypass paywalls or defeat site controls.
+Apply migrations 0001–0013 to the dedicated Neon database. The welcome and 50 editorial routes include a session-only Read & Agree gate for the Terms of Use and acknowledgement of the Privacy Notice. Migration 0010 seeds three original, source-linked South African smartphone explainers. Migration 0011 adds 47 product-specific guides from the mall's curated deal pool; migrations 0012–0013 add category-specific buying checks, source records, publication status and SEO keywords. This provides 50 separate article pages plus the separate About/company-details page. The editorial path uses publicly accessible web research, original wording and analysis, source links and claim verification. It does not require retailer API credentials, merchant feeds or retailer approval. It does not copy complete articles, images or proprietary datasets, access private accounts, bypass paywalls or defeat site controls.
 
 Retailer feeds are optional. If added later, each feed/API must have its own documented access and data-use rights. This is separate from the public-web editorial publication.
 
@@ -61,4 +61,5 @@ Retailer feeds are optional. If added later, each feed/API must have its own doc
 
 ## Company identity
 
-Got It Shopping Intelligence is part of Got It Superstore, a division of **Siyabonga Fumba (Pty) Ltd**, CIPC registration no. **2023/224652/07**. The existing mall root domain and its deployment remain separate and unchanged.
+Got It Shopping Intelligence is operated by **Got It Superstore (Pty) Ltd**, trading through **gotitsuperstore.co.za**, CIPC registration no. **2023/224652/07**. The public Shopping Intelligence pages do not display a personal name. The existing mall root domain and its deployment remain separate and unchanged.
+\n\n## Privacy launch gate\nConfirm that the Information Officer is registered with the South African Information Regulator, that the contact form routes privacy requests to the responsible person, and that Cloudflare, Neon, GitHub, Google and Formspree retention and cross-border processing settings match the published notice. The policy text does not itself establish operational compliance.\n
