@@ -36,4 +36,4 @@ The separate comparison capability answers **which store is cheaper for this exa
 - No fabricated prices, products, availability, delivery claims, retailer policies, search volumes or sales rankings.
 - Credentials are configured only after implementation; no secrets are placed in source code or chat.
 - Custom subdomain is attached only after the current DNS provider is confirmed; root mall DNS remains unchanged.
-- Keep this PR in draft until migrations 0001–0010, preview, editorial article rendering, source attribution, CI, monitoring and custom-domain checks pass.
+- Keep this PR in draft until migrations 0001–0013, preview, all 50 article URLs, source attribution, CI, monitoring and custom-domain checks pass.
