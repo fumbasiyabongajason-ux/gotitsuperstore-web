@@ -1,6 +1,6 @@
 # Got It Shopping Intelligence
 
-Got It Shopping Intelligence is the product-research and retailer-comparison publication operated by **Got It Superstore, a division of Siyabonga Fumba (Pty) Ltd**, South Africa (CIPC registration no. **2023/224652/07**). It is a companion to the existing Got It Superstore mall, not a replacement for it.
+Got It Shopping Intelligence is the product-research and retailer-comparison publication operated by **Got It Superstore (Pty) Ltd**, trading through **gotitsuperstore.co.za**, South Africa (CIPC registration no. **2023/224652/07**). It is a companion to the existing Got It Superstore mall, not a replacement for it.
 
 ## Product direction
 
@@ -28,7 +28,7 @@ The Contact page links to the established Got It Superstore contact form. No new
 
 ## Company identity and relationship to the mall
 
-Got It Shopping Intelligence is operated by Got It Superstore, a division of Siyabonga Fumba (Pty) Ltd, CIPC registration no. 2023/224652/07, South Africa. The companion site remains isolated from the existing mall's pages, checkout, production database, root Netlify configuration and deployment workflows. The mall remains at https://gotitsuperstore.co.za/.
+Got It Shopping Intelligence is operated by Got It Superstore (Pty) Ltd, trading through gotitsuperstore.co.za, CIPC registration no. 2023/224652/07, South Africa. The companion site remains isolated from the existing mall's pages, checkout, production database, root Netlify configuration and deployment workflows. The mall remains at https://gotitsuperstore.co.za/.
 
 Got It is a shopping research and affiliate discovery business, not the retailer of third-party products. Retailers handle sales, payments, stock, delivery, returns and warranties. Affiliate links are disclosed; commissions do not add a charge to the shopper.
 
@@ -36,7 +36,7 @@ Got It is a shopping research and affiliate discovery business, not the retailer
 
 The publication is research-led and does not depend on retailer API/feed approval. Editorial staff research publicly accessible web sources, use factual information and short attributed quotations only where appropriate, write original summaries and analysis, and link readers to the original publisher. Public availability is not treated as permission to republish articles, images, databases or substantial copied text. Source links and attribution are recorded; article claims are checked and dated. No login, private account access, paywall bypass, CAPTCHA bypass or restricted scraping is used.
 
-Migration `0010_public_web_editorial_seed.sql` adds three sourced launch articles: a South African smartphone buying checklist, a practical smartphone model-comparison method, and a guide to phone warranties and consumer rights. Migration `0011_mall_product_seo_articles.sql` adds 47 original product-specific buying guides based on the mall's 61-entry daily product pool. Each guide has a unique SEO title, description, keyword set and retailer source link. Migrations 0012–0013 complete the category-specific buying checks, attach the first-party mall catalogue source, add five intent-led SEO keywords per page and publish the 47 guides after editorial review. The three initial explainers remain published and now also carry SEO keywords. The database contains 50 separate published article pages, plus separate About, Services, Contact, Privacy, Terms and Affiliate Disclosure pages. The 47 guides do not claim current prices, stock, shipping or search-volume rankings.
+Migration `0010_public_web_editorial_seed.sql` adds three sourced launch articles: a South African smartphone buying checklist, a practical smartphone model-comparison method, and a guide to phone warranties and consumer rights. Migration `0011_mall_product_seo_articles.sql` adds 47 original product-specific buying guides based on the mall's 61-entry daily product pool. Each guide has a unique SEO title, description, keyword set and retailer source link. Migrations 0012–0013 complete the category-specific buying checks, attach the first-party mall catalogue source, add five intent-led SEO keywords per page and publish the 47 guides after editorial review. The three initial explainers remain published and now also carry SEO keywords. The database contains 50 separate published article pages, plus separate About, Services, Contact, Privacy, Terms and Affiliate Disclosure pages. The homepage, research index and each article route display a session-only Read & Agree gate for the Terms of Use and acknowledgement of the Privacy Notice. The gate does not collect marketing consent and article content remains server-rendered for search indexing. The 47 guides do not claim current prices, stock, shipping or search-volume rankings.
 
 ## Evidence-led editorial publication
 
@@ -97,3 +97,4 @@ npm audit --audit-level=high
 ```
 
 Production is not ready until migrations 0001–0013 and earlier migrations are applied, hosting secrets are configured, seeded editorial pages render correctly, editorial review/publication and source attribution are tested, CI is green, Pages is deployed and healthy, and the custom-domain DNS/TLS check passes. Retailer feed approval is not a launch blocker for the editorial publication. Exact store-price comparisons remain unavailable until trustworthy current public evidence or a separately authorised feed is available. Keep the consolidated PR in draft until these release gates pass.
+\n\n## Privacy launch gate\nThe public Privacy Notice covers POPIA and international privacy frameworks where applicable. Before production, confirm the Information Officer is registered with the South African Information Regulator, privacy requests reach the designated contact, and the published description matches actual Cloudflare, Neon, GitHub, Google and Formspree retention and transfer settings. Publishing the notice alone does not establish operational compliance.\n
