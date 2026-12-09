@@ -108,6 +108,7 @@ const servicesPage = await read("src/pages/services.astro");
 const contactPage = await read("src/pages/contact.astro");
 const privacyPage = await read("src/pages/privacy.astro");
 const termsPage = await read("src/pages/terms.astro");
+const agreementGate = await read("src/components/AgreementGate.astro");
 const saveEditorialRoute = await read("src/pages/api/worker/save-editorial.ts");
 const editorialWorkerAdapter = await read("worker/src/adapters/editorial.mjs");
 const customDomainGuide = await read("CUSTOM_DOMAIN_SETUP.md");
