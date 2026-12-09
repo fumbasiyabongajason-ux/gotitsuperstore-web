@@ -4,7 +4,7 @@
 One engine, one branch, one consolidated PR. All engineering work remains on feat/global-shopping-intelligence. No separate editorial engine and no fragmented feature PRs.
 
 ## Product purpose
-A public-web-research-driven shopping intelligence publication operated by Got It Superstore, a division of Siyabonga Fumba (Pty) Ltd (CIPC 2023/224652/07). The publication researches publicly available product information, consumer guidance, launches, category developments and retailer information; turns verified facts into original, useful articles; and links to its sources. It does not wait for retailer API credentials or feed approvals to publish editorial research.
+A public-web-research-driven shopping intelligence publication operated by Got It Superstore (Pty) Ltd, trading through gotitsuperstore.co.za (CIPC 2023/224652/07). The publication researches publicly available product information, consumer guidance, launches, category developments and retailer information; turns verified facts into original, useful articles; and links to its sources. It does not wait for retailer API credentials or feed approvals to publish editorial research.
 
 The separate comparison capability answers **which store is cheaper for this exact product?** That claim is made only when current, public, reliable price evidence exists for the same exact product, condition and market. It is not simulated or inferred from editorial research. If evidence is unavailable, the page explains that no verified comparison is currently available.
 
@@ -19,7 +19,7 @@ The separate comparison capability answers **which store is cheaper for this exa
 8. SEO, canonical metadata, Article/Product structured data, evidence-gated sitemap and noindex previews.
 9. Operations dashboard, queue, worker recovery and health checks.
 10. 47 additional mall-product buying guides, each with SEO title, description, keyword phrases and source link; AI-assisted content remains in editorial review until approved.
-11. Security, privacy boundaries, CI and production release checks.
+11. Security, privacy boundaries, CI and production release checks.\n12. Mall-themed welcome page, session-only Read & Agree gate across the 50 editorial routes, separate About/Services/Contact pages, and POPIA/international privacy notice.
 
 ## Public-web research rules
 - Use publicly accessible web pages and primary sources wherever possible; cite/link sources and record access dates.
