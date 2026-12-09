@@ -154,7 +154,7 @@ const migrationFiles = (await readdir(migrationDir)).filter((name) => /^\d{4}_.+
 const expected = Array.from({ length: 11 }, (_, index) => String(index + 1).padStart(4, "0"));
 const actual = migrationFiles.map((name) => name.slice(0, 4));
 if (JSON.stringify(actual) !== JSON.stringify(expected)) {
-  failures.push(`Expected ordered migrations 0001–0011; found ${migrationFiles.join(", ") || "none"}.`);
+  failures.push(`Expected ordered migrations 0001–0013; found ${migrationFiles.join(", ") || "none"}.`);
 }
 
 if (failures.length) {
