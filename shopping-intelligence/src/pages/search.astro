@@ -20,7 +20,7 @@ if (!market) return new Response("Market not found", { status: 404 });
 ---
 <!doctype html>
 <html lang={market.locale}>
-<head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width"/><title>Search results for {query} | Got It</title><meta name="robots" content="noindex,follow"/></head>
+<head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet"/><title>Search results for {query} | Got It</title><meta name="robots" content="noindex,follow"/></head>
 <body>
 <header><a href="/">GOT IT · SHOPPING INTELLIGENCE</a><span>{market.country_name} · {market.currency_code}</span></header>
 <main><p>PRODUCT SEARCH</p><h1>Results for “{query}”</h1>
@@ -29,7 +29,7 @@ if (!market) return new Response("Market not found", { status: 404 });
 <h2>{product.canonical_name}</h2>{product.brand && <p>{product.brand}</p>}
 <a href={`/${marketCode.toLowerCase()}/products/${product.id}`}>Compare retailer offers</a>
 </li>)}</ul> : <p>No matching products are in the catalogue yet. Approved retailer integrations will expand coverage.</p>}
-</main></body></html>
+</main><footer><a href="/">Got It Shopping Intelligence</a> · <a href="/about">About</a> · <a href="/services">Services</a> · <a href="/contact">Contact</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · CIPC 2023/224652/07</footer></body></html>
 <style>
-body{margin:0;background:#f7f8f5;color:#17221e;font:16px system-ui,sans-serif}header{display:flex;justify-content:space-between;padding:22px 6vw;background:#fff}a{color:#176b45}main{max-width:1000px;margin:6vh auto;padding:24px}h1{font-size:clamp(36px,6vw,60px)}li{list-style:none;background:white;border:1px solid #e1e8e1;border-radius:10px;padding:20px;margin:14px 0}li img{max-width:120px;max-height:120px;object-fit:contain}
+body{margin:0;background:#FAF7EF;color:#0E2A47;font:16px Inter,Arial,sans-serif}header{display:flex;justify-content:space-between;padding:22px 6vw;background:#fff}a{color:#00A86B}h1,h2{font-family:Poppins,Inter,sans-serif}footer{padding:24px 6vw;background:#061a2e;color:#d9e2ea;font-size:12px}footer a{color:#ffab72}main{max-width:1000px;margin:6vh auto;padding:24px}h1{font-size:clamp(36px,6vw,60px)}li{list-style:none;background:white;border:1px solid #e1e8e1;border-radius:10px;padding:20px;margin:14px 0}li img{max-width:120px;max-height:120px;object-fit:contain}
 </style>
