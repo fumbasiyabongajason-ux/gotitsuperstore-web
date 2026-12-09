@@ -32,6 +32,12 @@ Got It Shopping Intelligence is operated by Got It Superstore, a division of Siy
 
 Got It is a shopping research and affiliate discovery business, not the retailer of third-party products. Retailers handle sales, payments, stock, delivery, returns and warranties. Affiliate links are disclosed; commissions do not add a charge to the shopper.
 
+## Public-web editorial publication
+
+The publication is research-led and does not depend on retailer API/feed approval. Editorial staff research publicly accessible web sources, use factual information and short attributed quotations only where appropriate, write original summaries and analysis, and link readers to the original publisher. Public availability is not treated as permission to republish articles, images, databases or substantial copied text. Source links and attribution are recorded; article claims are checked and dated. No login, private account access, paywall bypass, CAPTCHA bypass or restricted scraping is used.
+
+Migration `0010_public_web_editorial_seed.sql` adds the first three sourced launch articles: a South African smartphone buying checklist, a practical smartphone model-comparison method, and a guide to phone warranties and consumer rights. These are original editorial explainers linked to public primary sources. They do not represent live store prices or current stock.
+
 ## Evidence-led editorial publication
 
 Migration 0009_editorial_publication.sql adds editorial articles, source attribution and claim verification. The public insights routes expose only non-expired articles marked published. The database publication gate requires a passed fact-check, a publication timestamp and at least one attributable source with an approved use basis. AI-generated material remains a draft/review item until a human reviewer verifies it.
@@ -42,7 +48,7 @@ Search interest is a demand signal, not proof of purchases. Claims such as “mo
 
 Ordered migrations 0001 through 0009 cover markets, retailers, products, offers, source permissions, ingestion jobs, FX rates, shipping quotes, return/warranty evidence, product identifiers, match candidates, recommendation snapshots, scheduler/FX infrastructure, integrity indexes and the editorial publication/evidence model. Apply all migrations to the dedicated Neon database before deploying the app.
 
-The initial reference seed contains 50 retailer positions and 12 categories. Retailer records are reference inventory only; they do not imply permission to ingest, stock availability or shipping coverage. No retailer source is permitted or enabled until documented access rights are reviewed.
+The initial reference seed contains 50 retailer positions and 12 categories. Retailer records are reference inventory only; they do not imply permission to ingest, stock availability or shipping coverage. Public-web editorial research can proceed independently. Retailer feed ingestion and exact live-price comparisons remain optional, separate capabilities and require their own lawful source access.
 
 ## Search discovery and transparency
 
@@ -90,4 +96,4 @@ npm run build
 npm audit --audit-level=high
 ```
 
-Production is not ready until migration 0009 and all earlier migrations are applied, hosting secrets are configured, at least one retailer source is permitted and enabled, ingestion and editorial review paths are tested, CI is green, Pages is deployed and healthy, and the custom-domain DNS/TLS check passes. Keep the consolidated PR in draft until these release gates pass.
+Production is not ready until migrations 0001–0010 and earlier migrations are applied, hosting secrets are configured, seeded editorial pages render correctly, editorial review/publication and source attribution are tested, CI is green, Pages is deployed and healthy, and the custom-domain DNS/TLS check passes. Retailer feed approval is not a launch blocker for the editorial publication. Exact store-price comparisons remain unavailable until trustworthy current public evidence or a separately authorised feed is available. Keep the consolidated PR in draft until these release gates pass.
