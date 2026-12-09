@@ -44,13 +44,13 @@ Use automatic TTL. Do not change nameservers or the apex/root/`www` records for 
 
 ## 4. Editorial content — no retailer approval required
 
-Apply migrations 0001–0010 to the dedicated Neon database. Migration 0010 seeds three original, source-linked launch articles. The editorial path uses publicly accessible web research, original wording and analysis, source links and claim verification. It does not require retailer API credentials, merchant feeds or retailer approval. It does not copy complete articles, images or proprietary datasets, access private accounts, bypass paywalls or defeat site controls.
+Apply migrations 0001–0013 to the dedicated Neon database. Migration 0010 seeds three original, source-linked South African smartphone explainers. Migration 0011 adds 47 product-specific guides from the mall's curated deal pool; migrations 0012–0013 add category-specific buying checks, source records, publication status and SEO keywords. This provides 50 separate article pages plus the separate About/company-details page. The editorial path uses publicly accessible web research, original wording and analysis, source links and claim verification. It does not require retailer API credentials, merchant feeds or retailer approval. It does not copy complete articles, images or proprietary datasets, access private accounts, bypass paywalls or defeat site controls.
 
 Retailer feeds are optional. If added later, each feed/API must have its own documented access and data-use rights. This is separate from the public-web editorial publication.
 
 ## 5. Release order
 
-1. Apply and verify migrations 0001–0010 on the dedicated Neon database.
+1. Apply and verify migrations 0001–0013 on the dedicated Neon database.
 2. Add core Cloudflare Pages and GitHub Actions credentials.
 3. Add the DNS CNAME and wait for Pages verification and TLS.
 4. Dispatch the manual preview workflow with confirmation `PREVIEW`; test homepage, all three seeded insights, search, contact, privacy, terms, robots and sitemap.
