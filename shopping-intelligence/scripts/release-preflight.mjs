@@ -120,8 +120,14 @@ if (!homepage.includes("publicly available web sources") || !homepage.includes("
 if (![aboutPage, servicesPage, contactPage, privacyPage, termsPage].every((page) => page.includes("2023/224652/07"))) {
   failures.push("Public company and policy pages must retain the verified CIPC registration number.");
 }
-if (!aboutPage.includes("Got It Superstore, a division of Siyabonga Fumba") || aboutPage.includes("(Pty) Ltd")) {
-  failures.push("The About company-details page must use the requested display name without changing other company details.");
+if (!aboutPage.includes("Got It Superstore (Pty) Ltd") || aboutPage.includes("Siyabonga Fumba")) {
+  failures.push("The About company-details page must show Got It Superstore without the personal name and retain the company identity.");
+}
+if (!homepage.includes("<AgreementGate />") || !insightsIndex.includes("<AgreementGate />") || !insightsArticle.includes("<AgreementGate />") || !agreementGate.includes("Read &amp; Agree") || !agreementGate.includes("sessionStorage")) {
+  failures.push("The welcome and all 50 research article routes must use the session-based terms acknowledgement gate.");
+}
+if (!privacyPage.includes("POPIA") || !privacyPage.includes("GDPR") || !privacyPage.includes("CCPA/CPRA") || !privacyPage.includes("Information Officer")) {
+  failures.push("The privacy notice must cover POPIA and applicable international privacy rights and contact route.");
 }
 if (!contactPage.includes("24–48 hours")) failures.push("Contact page must match the existing Got It Superstore response window.");
 if (!editorialMigration.includes("enforce_editorial_publication_evidence") ||
