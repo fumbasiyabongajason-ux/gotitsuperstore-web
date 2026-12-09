@@ -95,4 +95,16 @@ WHERE a.status='needs_review'
     WHERE c.article_id=a.id AND c.verification_status <> 'verified'
   );
 
+UPDATE editorial_articles
+SET body_text = replace(body_text, 'Cape Town Stays from $35/night', 'Cape Town accommodation'),
+    seo_keywords = ARRAY[
+      'Cape Town accommodation',
+      'Cape Town accommodation booking guide',
+      'Cape Town accommodation South Africa',
+      'how to compare Cape Town accommodation',
+      'Booking.com Cape Town accommodation'
+    ],
+    updated_at=now()
+WHERE slug='cape-town-stays-from-35-night-booking-com-buying-guide';
+
 COMMIT;
