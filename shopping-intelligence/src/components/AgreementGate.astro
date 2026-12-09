@@ -1,0 +1,63 @@
+<div id="agreement-gate" class="agreement-gate" role="dialog" aria-modal="true" aria-labelledby="agreement-title">
+  <section class="agreement-card">
+    <p class="gate-kicker">WELCOME TO THE GOT IT SHOPPING ECOSYSTEM</p>
+    <a class="gate-brand" href="https://gotitsuperstore.co.za/" target="_blank" rel="noopener noreferrer">GOT IT SUPERSTORE<span>SHOPPING INTELLIGENCE</span></a>
+    <h1 id="agreement-title">Research first.<br/><em>Shop with confidence.</em></h1>
+    <p class="gate-intro">Before entering the 50 product research and buying-guide pages, please read the site terms and privacy notice.</p>
+    <div class="gate-company">
+      <strong>Got It Superstore (Pty) Ltd</strong>
+      <span><a href="https://gotitsuperstore.co.za/">gotitsuperstore.co.za</a> · CIPC registration no. <strong>2023/224652/07</strong></span>
+      <span>South Africa · Serving shoppers internationally</span>
+    </div>
+    <p class="gate-privacy">We explain how this publication handles information under South Africa's POPIA and, where applicable, GDPR, UK GDPR, CCPA/CPRA and other privacy laws. We do not use this agreement as consent for marketing or optional tracking.</p>
+    <nav class="gate-links" aria-label="Important information">
+      <a href="/privacy" target="_blank" rel="noopener">Privacy notice</a>
+      <a href="/terms" target="_blank" rel="noopener">Terms of use</a>
+      <a href="/about" target="_blank" rel="noopener">About us</a>
+      <a href="/services" target="_blank" rel="noopener">Services</a>
+      <a href="/contact" target="_blank" rel="noopener">Contact</a>
+    </nav>
+    <form id="agreement-form">
+      <label class="gate-check"><input id="agreement-checkbox" type="checkbox" required/><span>I have read and agree to the <a href="/terms" target="_blank" rel="noopener">Terms of Use</a> and acknowledge the <a href="/privacy" target="_blank" rel="noopener">Privacy Notice</a>.</span></label>
+      <button id="agreement-submit" type="submit" disabled>Read &amp; Agree — Enter the 50 pages <span aria-hidden="true">→</span></button>
+    </form>
+    <p class="gate-footnote">Your acceptance is remembered in this browser tab for this session only. It is not marketing consent and is not used for advertising.</p>
+  </section>
+</div>
+<script>
+  const gate = document.getElementById("agreement-gate");
+  const form = document.getElementById("agreement-form");
+  const checkbox = document.getElementById("agreement-checkbox");
+  const submit = document.getElementById("agreement-submit");
+  const key = "gotit-shopping-intelligence-terms-v1";
+  if (gate && sessionStorage.getItem(key) === "accepted") gate.remove();
+  if (checkbox && submit) checkbox.addEventListener("change", () => { submit.disabled = !checkbox.checked; });
+  if (form && gate) form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    if (!checkbox?.checked) return;
+    sessionStorage.setItem(key, "accepted");
+    gate.remove();
+  });
+</script>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap');
+  .agreement-gate{position:fixed;inset:0;z-index:99999;overflow:auto;display:grid;place-items:center;padding:24px;background:rgba(6,26,46,.94);font-family:Inter,Arial,sans-serif;color:#0E2A47}
+  .agreement-card{width:min(760px,100%);max-height:calc(100vh - 48px);overflow:auto;background:#FFFDF7;border:1px solid #e9e1d3;border-radius:18px;padding:clamp(24px,5vw,48px);box-shadow:0 24px 80px #0005}
+  .gate-kicker{font-size:10px;font-weight:800;letter-spacing:.18em;color:#F26B1A}
+  .gate-brand{display:inline-block;font-family:Poppins,sans-serif;font-weight:800;font-size:19px;letter-spacing:.06em;color:#0E2A47;text-decoration:none}
+  .gate-brand span{display:block;font-family:Inter,sans-serif;font-size:9px;letter-spacing:.22em;color:#60758b}
+  .agreement-card h1{font:800 clamp(38px,7vw,62px)/1.02 Poppins,sans-serif;letter-spacing:-.055em;margin:26px 0 14px}
+  .agreement-card h1 em{font-style:normal;color:#00A86B}
+  .gate-intro{font-size:17px;line-height:1.65;color:#52677b;max-width:620px}
+  .gate-company{display:grid;gap:5px;background:#f1f3ec;border-left:4px solid #F26B1A;padding:16px 18px;margin:22px 0;font-size:13px;color:#42596d}
+  .gate-company strong{color:#0E2A47}.gate-company a{color:#00A86B;font-weight:700}
+  .gate-privacy{font-size:13px;line-height:1.7;color:#53687a}
+  .gate-links{display:flex;gap:10px 18px;flex-wrap:wrap;margin:20px 0}
+  .gate-links a,.gate-check a{color:#007d53;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+  .gate-check{display:flex;align-items:flex-start;gap:11px;padding:16px 0;font-size:13px;line-height:1.6;color:#344b5f}
+  .gate-check input{width:19px;height:19px;flex:0 0 19px;accent-color:#00A86B;margin-top:1px}
+  #agreement-submit{width:100%;border:0;border-radius:9px;padding:16px 18px;background:#0E2A47;color:white;font-weight:800;font-size:14px;cursor:pointer}
+  #agreement-submit:disabled{opacity:.45;cursor:not-allowed}
+  .gate-footnote{font-size:11px;color:#738292;line-height:1.5;margin-bottom:0}
+  @media(max-width:560px){.agreement-gate{padding:12px}.agreement-card{max-height:calc(100vh - 24px);padding:22px;border-radius:13px}}
+</style>
