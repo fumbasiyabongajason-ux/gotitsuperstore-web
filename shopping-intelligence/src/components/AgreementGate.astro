@@ -30,14 +30,23 @@
   const checkbox = document.getElementById("agreement-checkbox");
   const submit = document.getElementById("agreement-submit");
   const key = "gotit-shopping-intelligence-terms-v1";
-  let accepted = false;\n  try { accepted = sessionStorage.getItem(key) === "accepted"; } catch {}\n  if (gate && accepted) gate.remove();
-  if (checkbox && submit) checkbox.addEventListener("change", () => { submit.disabled = !checkbox.checked; });
-  if (form && gate) form.addEventListener("submit", (event) => {
-    event.preventDefault();
-    if (!checkbox?.checked) return;
-    sessionStorage.setItem(key, "accepted");
-    gate.remove();
-  });
+  let accepted = false;
+  try {
+    accepted = sessionStorage.getItem(key) === "accepted";
+  } catch {}
+  if (gate && accepted) gate.remove();
+  if (checkbox && submit) {
+    checkbox.addEventListener("change", () => { submit.disabled = !checkbox.checked; });
+  }
+  if (form && gate) {
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (!checkbox?.checked) return;
+      try { sessionStorage.setItem(key, "accepted"); } catch {}
+      gate.remove();
+      if (window.location.pathname === "/") window.location.assign("/insights");
+    });
+  }
 </script>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap');
