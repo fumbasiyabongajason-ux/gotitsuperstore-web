@@ -112,9 +112,9 @@ const saveEditorialRoute = await read("src/pages/api/worker/save-editorial.ts");
 const editorialWorkerAdapter = await read("worker/src/adapters/editorial.mjs");
 const customDomainGuide = await read("CUSTOM_DOMAIN_SETUP.md");
 const ownerSetup = await read("FINAL_OWNER_SETUP.md");
-if (!homepage.includes("Which store is cheaper?") || !homepage.includes("same product") ||
+if (!homepage.includes("publicly available web sources") || !homepage.includes("current, publicly verifiable price evidence") ||
     !productPage.includes("cheapestOffer.retailer_name")) {
-  failures.push("Public pages must compare the same product and highlight the cheapest current verified retailer.");
+  failures.push("Public pages must foreground source-linked web research and keep exact-product price claims evidence-gated.");
 }
 if (![aboutPage, servicesPage, contactPage, privacyPage, termsPage].every((page) => page.includes("2023/224652/07") && page.includes("Siyabonga Fumba (Pty) Ltd") && page.includes("Got It Superstore, a division of Siyabonga Fumba (Pty) Ltd"))) {
   failures.push("Public company pages must show the registered operator, trading name and verified CIPC registration details.");
@@ -148,10 +148,10 @@ if (!customDomainGuide.includes("intelligence") ||
 
 const migrationDir = new URL("db/migrations/", root);
 const migrationFiles = (await readdir(migrationDir)).filter((name) => /^\d{4}_.+\.sql$/.test(name)).sort();
-const expected = Array.from({ length: 9 }, (_, index) => String(index + 1).padStart(4, "0"));
+const expected = Array.from({ length: 10 }, (_, index) => String(index + 1).padStart(4, "0"));
 const actual = migrationFiles.map((name) => name.slice(0, 4));
 if (JSON.stringify(actual) !== JSON.stringify(expected)) {
-  failures.push(`Expected ordered migrations 0001–0009; found ${migrationFiles.join(", ") || "none"}.`);
+  failures.push(`Expected ordered migrations 0001–0010; found ${migrationFiles.join(", ") || "none"}.`);
 }
 
 if (failures.length) {
