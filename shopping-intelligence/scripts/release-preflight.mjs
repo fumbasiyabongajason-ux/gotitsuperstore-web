@@ -151,7 +151,7 @@ if (!customDomainGuide.includes("intelligence") ||
 
 const migrationDir = new URL("db/migrations/", root);
 const migrationFiles = (await readdir(migrationDir)).filter((name) => /^\d{4}_.+\.sql$/.test(name)).sort();
-const expected = Array.from({ length: 11 }, (_, index) => String(index + 1).padStart(4, "0"));
+const expected = Array.from({ length: 13 }, (_, index) => String(index + 1).padStart(4, "0"));
 const actual = migrationFiles.map((name) => name.slice(0, 4));
 if (JSON.stringify(actual) !== JSON.stringify(expected)) {
   failures.push(`Expected ordered migrations 0001–0013; found ${migrationFiles.join(", ") || "none"}.`);
