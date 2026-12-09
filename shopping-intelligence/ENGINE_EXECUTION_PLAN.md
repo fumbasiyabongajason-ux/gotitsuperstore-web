@@ -18,7 +18,8 @@ The separate comparison capability answers **which store is cheaper for this exa
 7. Optional retailer feeds and ingestion remain separate from the editorial publishing path.
 8. SEO, canonical metadata, Article/Product structured data, evidence-gated sitemap and noindex previews.
 9. Operations dashboard, queue, worker recovery and health checks.
-10. Security, privacy boundaries, CI and production release checks.
+10. 47 additional mall-product buying guides, each with SEO title, description, keyword phrases and source link; AI-assisted content remains in editorial review until approved.
+11. Security, privacy boundaries, CI and production release checks.
 
 ## Public-web research rules
 - Use publicly accessible web pages and primary sources wherever possible; cite/link sources and record access dates.
