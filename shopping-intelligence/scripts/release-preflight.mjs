@@ -116,8 +116,11 @@ if (!homepage.includes("publicly available web sources") || !homepage.includes("
     !productPage.includes("cheapestOffer.retailer_name")) {
   failures.push("Public pages must foreground source-linked web research and keep exact-product price claims evidence-gated.");
 }
-if (![aboutPage, servicesPage, contactPage, privacyPage, termsPage].every((page) => page.includes("2023/224652/07") && page.includes("Siyabonga Fumba (Pty) Ltd") && page.includes("Got It Superstore, a division of Siyabonga Fumba (Pty) Ltd"))) {
-  failures.push("Public company pages must show the registered operator, trading name and verified CIPC registration details.");
+if (![aboutPage, servicesPage, contactPage, privacyPage, termsPage].every((page) => page.includes("2023/224652/07"))) {
+  failures.push("Public company and policy pages must retain the verified CIPC registration number.");
+}
+if (!aboutPage.includes("Got It Superstore, a division of Siyabonga Fumba") || aboutPage.includes("(Pty) Ltd")) {
+  failures.push("The About company-details page must use the requested display name without changing other company details.");
 }
 if (!contactPage.includes("24–48 hours")) failures.push("Contact page must match the existing Got It Superstore response window.");
 if (!editorialMigration.includes("enforce_editorial_publication_evidence") ||
