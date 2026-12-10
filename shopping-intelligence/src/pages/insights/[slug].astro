@@ -1,7 +1,17 @@
 ---
 import { getDatabase } from "../../lib/db";
 import AgreementGate from "../../components/AgreementGate.astro";
-export const prerender = false;
+export const prerender = true;
+
+export async function getStaticPaths() {
+  const sql = getDatabase({});
+  const rows = await sql\x60
+    SELECT slug FROM editorial_articles
+    WHERE status = 'published' AND (expires_at IS NULL OR expires_at > now())
+    ORDER BY published_at DESC
+  \x60;
+  return rows.map((row: { slug: string }) => ({ params: { slug: row.slug } }));
+}
 const slug = (Astro.params.slug ?? "").trim();
 if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) return new Response("Article not found", { status: 404 });
 let article: any = null, sources: any[] = [];
@@ -27,7 +37,7 @@ try {
   `;
 } catch { return new Response("Article is temporarily unavailable", { status: 503 }); }
 if (!article) return new Response("Article not found", { status: 404 });
-const canonical = new URL(`/insights/${slug}`, Astro.url).toString();
+const canonical = new URL(`/insights/${slug}/`, Astro.site ?? Astro.url).toString();
 const title = article.seo_title || article.title;
 const description = article.seo_description || article.summary;
 const paragraphs = String(article.body_text).split(/\n\s*\n/).filter(Boolean);
