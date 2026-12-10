@@ -98,3 +98,11 @@ npm audit --audit-level=high
 
 Production is not ready until migrations 0001–0013 and earlier migrations are applied, hosting secrets are configured, seeded editorial pages render correctly, editorial review/publication and source attribution are tested, CI is green, Pages is deployed and healthy, and the custom-domain DNS/TLS check passes. Retailer feed approval is not a launch blocker for the editorial publication. Exact store-price comparisons remain unavailable until trustworthy current public evidence or a separately authorised feed is available. Keep the consolidated PR in draft until these release gates pass.
 \n\n## Privacy launch gate\nThe public Privacy Notice covers POPIA and international privacy frameworks where applicable. Before production, confirm the Information Officer is registered with the South African Information Regulator, privacy requests reach the designated contact, and the published description matches actual Cloudflare, Neon, GitHub, Google and Formspree retention and transfer settings. Publishing the notice alone does not establish operational compliance.\n
+
+## Production deployment boundaries
+
+- This application is built and deployed from the `shopping-intelligence/` directory only.
+- Cloudflare Pages production uses the `main` branch and the dedicated `gotit-shopping-intelligence` Pages project.
+- Keep Neon connection strings, worker shared secrets, and provider credentials in Cloudflare's server-side environment settings or GitHub Actions secrets; never commit their values.
+- Changes confined to `shopping-intelligence/**` must not trigger the main mall's Netlify deployment.
+- The main mall's root application, checkout, and production database are separate and must not be used by this application.
