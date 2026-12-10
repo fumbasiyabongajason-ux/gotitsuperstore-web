@@ -33,7 +33,7 @@ jobs:
         with:
           node-version: 22
       - name: Install dependencies
-        run: npm ci
+        run: npm install
       - name: Release preflight (isolation, source gates and migrations)
         run: npm run release:preflight
       - name: Dependency audit (high and critical vulnerabilities)
