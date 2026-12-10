@@ -10,7 +10,7 @@ export async function getStaticPaths() {
     WHERE status = 'published' AND (expires_at IS NULL OR expires_at > now())
     ORDER BY published_at DESC
   `;
-  return rows.map((row: { slug: string }) => ({ params: { slug: row.slug } }));
+  return rows.map((row) => ({ params: { slug: String(row.slug) } }));
 }
 const slug = (Astro.params.slug ?? "").trim();
 if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) return new Response("Article not found", { status: 404 });
