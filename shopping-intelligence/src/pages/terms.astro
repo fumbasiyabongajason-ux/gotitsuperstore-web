@@ -1,6 +1,6 @@
 ---
 export const prerender = true;
-const canonical = new URL("/terms", Astro.url).toString();
+const canonical = new URL("/terms", Astro.site ?? Astro.url).toString();
 ---
 <!doctype html>
 <html lang="en">
