@@ -1,6 +1,6 @@
 ---
 export const prerender = true;
-const canonical = new URL("/privacy", Astro.url).toString();
+const canonical = new URL("/privacy", Astro.site ?? Astro.url).toString();
 const contact = "https://gotitsuperstore.co.za/index.html#contact";
 ---
 <!doctype html>
