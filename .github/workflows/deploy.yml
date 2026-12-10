@@ -1,15 +1,33 @@
-name: Deploy to Netlify
+name: Deploy main mall to Netlify
 
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - "shopping-intelligence/**"
+      - ".github/workflows/shopping-intelligence-*.yml"
+      - ".github/workflows/deploy.yml"
+      - ".github/workflows/pages.yml"
   workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: main-mall-netlify
+  cancel-in-progress: true
 
 jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
-      - name: Trigger Netlify build
+      - name: Trigger Netlify build hook
+        env:
+          NETLIFY_BUILD_HOOK: ${{ secrets.NETLIFY_BUILD_HOOK }}
         run: |
-          curl -fsSL -X POST -d '{}' \
-            "https://api.netlify.com/build_hooks/6a04d3bd5c5f279511ad740a"
+          if [ -z "${NETLIFY_BUILD_HOOK:-}" ]; then
+            echo "::notice::NETLIFY_BUILD_HOOK is not configured; skipping the mall deployment safely."
+            exit 0
+          fi
+          curl --fail --silent --show-error --location \
+            --request POST --data '{}' "$NETLIFY_BUILD_HOOK"
