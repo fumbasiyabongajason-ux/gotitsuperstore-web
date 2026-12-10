@@ -27,8 +27,8 @@
 <script>
   const gate = document.getElementById("agreement-gate");
   const form = document.getElementById("agreement-form");
-  const checkbox = document.getElementById("agreement-checkbox");
-  const submit = document.getElementById("agreement-submit");
+  const checkbox = document.getElementById("agreement-checkbox") as HTMLInputElement | null;
+  const submit = document.getElementById("agreement-submit") as HTMLButtonElement | null;
   const key = "gotit-shopping-intelligence-terms-v1";
   let accepted = false;
   try {
