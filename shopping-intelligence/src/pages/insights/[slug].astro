@@ -5,11 +5,11 @@ export const prerender = true;
 
 export async function getStaticPaths() {
   const sql = getDatabase({});
-  const rows = await sql\x60
+  const rows = await sql`
     SELECT slug FROM editorial_articles
     WHERE status = 'published' AND (expires_at IS NULL OR expires_at > now())
     ORDER BY published_at DESC
-  \x60;
+  `;
   return rows.map((row: { slug: string }) => ({ params: { slug: row.slug } }));
 }
 const slug = (Astro.params.slug ?? "").trim();
