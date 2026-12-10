@@ -1,6 +1,6 @@
 ---
 export const prerender = true;
-const canonical = new URL("/services", Astro.url).toString();
+const canonical = new URL("/services", Astro.site ?? Astro.url).toString();
 const services = [
   { title: "Same-product store comparisons", text: "Compare the same model and variant across retailers. We highlight the cheapest current verified product offer and disclose when evidence is incomplete." },
   { title: "Product intelligence", text: "Research specifications, model differences, product launches, features, limitations and product-category developments." },
