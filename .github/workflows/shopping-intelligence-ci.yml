@@ -1,0 +1,39 @@
+name: Shopping Intelligence CI
+on:
+  push:
+    branches: [feat/global-shopping-intelligence]
+    paths: ["shopping-intelligence/**", ".github/workflows/shopping-intelligence-ci.yml", ".github/workflows/shopping-intelligence-worker.yml"]
+  pull_request:
+    paths: ["shopping-intelligence/**", ".github/workflows/shopping-intelligence-ci.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: shopping-intelligence-ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  validate:
+    name: Integrated production-readiness checks
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: shopping-intelligence
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install dependencies
+        run: npm install
+      - name: Release preflight (isolation, source gates and migrations)
+        run: npm run release:preflight
+      - name: Dependency audit (high and critical vulnerabilities)
+        run: npm audit --audit-level=high
+      - name: Astro type check
+        run: npm run check
+      - name: Worker JavaScript syntax check
+        run: find worker/src -type f -name '*.mjs' -print0 | xargs -0 -n1 node --check
+      - name: Worker adapter tests
+        run: npm --prefix worker test
+      - name: Production build
+        run: npm run build

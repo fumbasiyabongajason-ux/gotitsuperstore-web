@@ -1,0 +1,138 @@
+---
+export const prerender = false;
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width" />
+  <meta name="robots" content="noindex,nofollow" />
+  <meta name="description" content="Operational overview for Got It Shopping Intelligence." />
+  <title>Engine Dashboard | Got It Shopping Intelligence</title>
+</head>
+<body>
+  <header><a class="brand" href="/">GOT IT <span>SHOPPING INTELLIGENCE</span></a><nav><a href="/">Back to website</a><button id="refresh" type="button">Refresh status</button></nav></header>
+  <main>
+    <p class="eyebrow">ENGINE CONTROL ROOM · READ-ONLY STATUS</p>
+    <h1>Shopping Intelligence dashboard</h1>
+    <p class="intro">A live operational view of the isolated catalogue, approved sources and background queue. This dashboard shows database facts only; it does not invent product availability or prices.</p>
+    <div id="overall" class="overall" role="status" aria-live="polite">Checking database connection…</div>
+    <section class="metrics" aria-label="Engine metrics">
+      <article><small>Products</small><strong id="products">—</strong><span>Verified catalogue records</span></article>
+      <article><small>Retailer listings</small><strong id="listings">—</strong><span>Tracked offers</span></article>
+      <article><small>Price observations</small><strong id="prices">—</strong><span>Recorded price evidence</span></article>
+      <article><small>Markets</small><strong id="markets">—</strong><span>Configured markets</span></article>
+      <article><small>Approved active sources</small><strong id="sources">—</strong><span id="sources-detail">Awaiting check</span></article>
+      <article><small>Queued / running jobs</small><strong id="queue">—</strong><span id="failed">Failed jobs: —</span></article>
+    </section>
+    <section class="panel editorial-panel">
+      <h2>Editorial publication pipeline</h2>
+      <p class="panel-intro">Product insights, buying guides, retailer research and shopping news move through evidence review before publication. Generated drafts are not published automatically.</p>
+      <div class="growth-metrics">
+        <article><small>Drafts</small><strong id="editorial-drafts">—</strong><span>Research content created</span></article>
+        <article><small>Needs review</small><strong id="editorial-review">—</strong><span>Awaiting human verification</span></article>
+        <article><small>Approved</small><strong id="editorial-approved">—</strong><span>Passed editorial checks</span></article>
+        <article><small>Published</small><strong id="editorial-published">—</strong><span>Public insight articles</span></article>
+      </div>
+      <p class="muted">Only articles with passed fact-check status and attributable, permitted sources can be published.</p>
+      <a href="/insights">View public insights →</a>
+    </section>
+    <section class="panel growth-panel">
+      <h2>Demand-led growth engine</h2>
+      <p class="panel-intro">The website is being built to index high-interest products found in approved retailer feeds—not to wait for every visitor to request a product.</p>
+      <div class="growth-metrics">
+        <article><small>Daily search-impression target</small><strong>1,000+</strong><span>Target only · not guaranteed</span></article>
+        <article><small>Discovery strategy</small><strong>Demand-led</strong><span>Search demand + feed inventory</span></article>
+        <article><small>Publishing rule</small><strong>Evidence-gated</strong><span>No thin or unverified comparisons</span></article>
+      </div>
+      <ul>
+        <li><span>Google Search Console</span><b>Connection required</b></li>
+        <li><span>Demand / keyword signals</span><b>Awaiting data connection</b></li>
+        <li><span>Retailer product feeds</span><b id="feed-state">Checking approved sources</b></li>
+        <li><span>Product identity matching</span><b>GTIN · MPN · brand · model</b></li>
+        <li><span>SEO product pages &amp; XML sitemap</span><b>Implemented · awaiting live verification</b></li>
+        <li><span>Impressions, clicks, CTR &amp; position</span><b>Awaiting Search Console</b></li>
+      </ul>
+    </section>
+    <section class="panel search-console-panel">
+      <h2>Google Search Console</h2>
+      <p class="panel-intro">Connect the final Shopping Intelligence domain to measure real search performance. Credentials stay server-side; this dashboard receives aggregate metrics only.</p>
+      <div id="gsc-status" class="overall">Checking Search Console connection…</div>
+      <div class="growth-metrics">
+        <article><small>Search impressions · 28 days</small><strong id="gsc-impressions">—</strong><span>Google web search visibility</span></article>
+        <article><small>Search clicks · 28 days</small><strong id="gsc-clicks">—</strong><span>Organic clicks from Google</span></article>
+        <article><small>Average CTR / position</small><strong id="gsc-ctr">—</strong><span id="gsc-position">Average position: —</span></article>
+      </div>
+      <p id="gsc-period" class="muted"></p>
+      <button id="gsc-refresh" type="button">Refresh Search Console</button>
+      <p class="muted">Configure the four server-side Search Console variables in Cloudflare Pages. See <a href="/SEARCH_CONSOLE_AND_FEED_SETUP.md">the setup guide</a> for the OAuth steps.</p>
+    </section>
+  </main>
+  <script>
+    const number = (value: unknown) => new Intl.NumberFormat().format(Number(value ?? 0));
+    const setText = (id: string, value: string) => {
+      const element = document.getElementById(id);
+      if (element) element.textContent = value;
+    };
+
+    async function refresh() {
+      const overall = document.getElementById("overall");
+      if (overall) overall.textContent = "Refreshing live engine status…";
+      try {
+        const response = await fetch("/api/dashboard.json", { cache: "no-store" });
+        const payload = await response.json();
+        if (!response.ok) throw new Error(payload.message || "Dashboard unavailable");
+        if (overall) overall.textContent = "Database connected · live status";
+        setText("products", number(payload.catalogue?.products));
+        setText("listings", number(payload.catalogue?.listings));
+        setText("prices", number(payload.catalogue?.price_observations));
+        setText("markets", number(payload.markets));
+        const activeSources = Number(payload.sources?.active ?? 0);
+        setText("sources", number(activeSources));
+        setText("queue", number(Number(payload.queue?.queued ?? 0) + Number(payload.queue?.running ?? 0)));
+        setText("sources-detail", activeSources ? "Permitted and enabled" : "No approved feeds yet");
+        setText("failed", "Failed jobs: " + number(payload.queue?.failed));
+        setText("feed-state", activeSources ? "Approved sources connected" : "Awaiting authorised feeds");
+        setText("editorial-drafts", number(payload.editorial?.drafts));
+        setText("editorial-review", number(payload.editorial?.needs_review));
+        setText("editorial-approved", number(payload.editorial?.approved));
+        setText("editorial-published", number(payload.editorial?.published));
+      } catch (error) {
+        if (overall) overall.textContent = error instanceof Error ? error.message : "Database unavailable";
+      }
+    }
+
+    async function refreshSearchConsole() {
+      const status = document.getElementById("gsc-status");
+      if (!status) return;
+      status.textContent = "Refreshing Search Console…";
+      try {
+        const response = await fetch("/api/search-console.json", { cache: "no-store" });
+        const payload = await response.json();
+        if (!response.ok || payload.status !== "connected") {
+          status.textContent = payload.status === "not_configured"
+            ? "Search Console credentials are not configured yet."
+            : payload.message || "Search Console connection unavailable.";
+          return;
+        }
+        status.textContent = "Search Console connected · aggregate metrics";
+        setText("gsc-impressions", number(payload.metrics.impressions));
+        setText("gsc-clicks", number(payload.metrics.clicks));
+        setText("gsc-ctr", (payload.metrics.ctr * 100).toFixed(2) + "%");
+        setText("gsc-position", "Average position: " + Number(payload.metrics.position).toFixed(1));
+        setText("gsc-period", payload.period.startDate + " to " + payload.period.endDate);
+      } catch {
+        status.textContent = "Search Console connection unavailable.";
+      }
+    }
+
+    document.getElementById("refresh")?.addEventListener("click", refresh);
+    document.getElementById("gsc-refresh")?.addEventListener("click", refreshSearchConsole);
+    refresh();
+    refreshSearchConsole();
+  </script>
+</body>
+</html>
+<style>
+:root{font-family:Inter,ui-sans-serif,system-ui,sans-serif;color:#17221e;background:#f5f7f4}*{box-sizing:border-box}body{margin:0}a{color:#176b45}header{padding:18px clamp(20px,6vw,80px);display:flex;justify-content:space-between;align-items:center;background:#fff;border-bottom:1px solid #e4eae4}.brand{font-weight:900;letter-spacing:.04em}.brand span{display:block;font-size:9px;letter-spacing:.2em;color:#5e776a}nav{display:flex;align-items:center;gap:20px}button{padding:10px 14px;border:0;border-radius:7px;background:#176b45;color:white;font-weight:700;cursor:pointer}main{max-width:1150px;margin:55px auto;padding:0 22px}.eyebrow{font-size:11px;letter-spacing:.16em;color:#397455;font-weight:800}h1{font-size:clamp(36px,5vw,58px);letter-spacing:-.05em;margin:14px 0}.intro,.panel-intro{color:#64746a;line-height:1.6}.overall{padding:15px;background:#e9f1ea;border:1px solid #cbdccc;border-radius:8px;margin:24px 0}.metrics,.growth-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.metrics article,.growth-metrics article{background:white;border:1px solid #e2e9e2;border-radius:9px;padding:18px;display:flex;flex-direction:column;gap:7px}.metrics small,.growth-metrics small{color:#63746a}.metrics strong,.growth-metrics strong{font-size:27px}.metrics span,.growth-metrics span{font-size:12px;color:#718078}.panel{background:#fff;border:1px solid #e2e9e2;border-radius:12px;padding:24px;margin-top:22px}.panel h2{margin-top:0}.panel ul{padding-left:20px;line-height:2}.panel li{display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid #edf0ec;padding:8px 0}.panel li b{font-size:12px;color:#397455;text-align:right}.muted{font-size:12px;color:#718078}.search-console-panel button{margin-top:8px}@media(max-width:700px){header{align-items:flex-start;flex-direction:column;gap:14px}nav{flex-wrap:wrap}.panel li{align-items:flex-start;flex-direction:column}.panel li b{text-align:left}}
+</style>

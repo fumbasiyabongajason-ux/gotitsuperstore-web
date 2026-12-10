@@ -1,0 +1,40 @@
+name: Shopping Intelligence Pages Preview Deploy
+on:
+  workflow_dispatch:
+    inputs:
+      confirm_preview:
+        description: "Type PREVIEW to deploy the isolated Shopping Intelligence branch preview"
+        required: true
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: shopping-intelligence-pages-preview
+  cancel-in-progress: true
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/feat/global-shopping-intelligence' && inputs.confirm_preview == 'PREVIEW'
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: shopping-intelligence
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install dependencies
+        run: npm install
+      - name: Release preflight
+        run: npm run release:preflight
+      - name: Dependency audit
+        run: npm audit --audit-level=high
+      - name: Build preview Pages bundle
+        run: npm run build
+      - name: Deploy isolated Cloudflare Pages preview
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: shopping-intelligence
+          command: pages deploy dist --project-name=gotit-shopping-intelligence --branch=feat/global-shopping-intelligence

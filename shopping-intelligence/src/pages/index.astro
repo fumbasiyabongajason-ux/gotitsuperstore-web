@@ -1,0 +1,98 @@
+---
+import AgreementGate from "../components/AgreementGate.astro";
+const canonical = new URL("/", Astro.url).toString();
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <meta name="description" content="Original shopping research, buying guides and product comparisons built from publicly available web information, with source links and clear evidence standards." />
+  <meta name="robots" content="index,follow" />
+  <link rel="canonical" href={canonical} />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Got It Shopping Intelligence | Research before you buy" />
+  <meta property="og:description" content="Explore product research, practical buying guides, model comparisons and source-linked shopping intelligence." />
+  <title>Got It Shopping Intelligence | Research before you buy.</title>
+</head>
+<body>
+  <AgreementGate />
+  <header>
+    <a href="/" class="brand">GOT IT <span>SHOPPING INTELLIGENCE</span></a>
+    <nav aria-label="Main navigation">
+      <a href="#compare">Compare stores</a><a href="#discover">Product insights</a><a href="#retailer-intelligence">Retailer intelligence</a><a href="/services">Our services</a><a href="/about">About</a><a href="/contact">Contact</a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero">
+      <p class="eyebrow">INDEPENDENT SHOPPING RESEARCH · SOUTH AFRICA AND BEYOND</p>
+      <h1>Understand the product.<br /><span>Shop with better information.</span></h1>
+      <p class="intro">We research products, explain model differences, follow shopping developments and publish practical buying guides using publicly available web sources. When current evidence allows it, we also compare the exact same product across stores.</p>
+      <form id="product-search" class="search">
+        <label for="product-query">Search a product, brand or exact model</label>
+        <input id="product-query" name="q" minlength="2" maxlength="120" placeholder="e.g. Apple iPhone 16 Pro 256GB" required />
+        <label for="product-market">Market</label>
+        <input id="product-market" name="market" value="ZA" pattern="[A-Za-z]{2}" maxlength="2" required />
+        <button type="submit">Find the better store</button>
+        <p id="product-search-status" role="status" aria-live="polite">Price comparisons appear only when current public evidence verifies the exact same model, condition and market. Otherwise, explore the research articles below.</p>
+        <div id="product-results" class="results" aria-live="polite"></div>
+      </form>
+      <div class="trust-row"><span>Exact product matching</span><span>Verified retailer evidence</span><span>Clear comparison methodology</span></div>
+    </section>
+
+    <section id="compare" class="section compare-section">
+      <p class="eyebrow">THE CORE SHOPPING TOOL</p>
+      <h2>When the evidence is there, compare the exact same product across stores.</h2>
+      <p class="section-intro">For example: an iPhone 16 Pro 256GB must be matched against that same storage, model and condition. A store is named as cheaper only when current, publicly verifiable price evidence supports the comparison. Delivery, import costs and other charges remain separate unless reliable evidence supports a complete total.</p>
+      <div class="comparison-steps">
+        <article><b>01</b><h3>Match the exact model</h3><p>Brand, model number, storage, colour, size and product identifiers help prevent unlike-for-like comparisons.</p></article>
+        <article><b>02</b><h3>Check each retailer</h3><p>We use current, publicly verifiable price evidence when available, record its source and check date, and do not claim a live winner when the evidence is missing.</p></article>
+        <article><b>03</b><h3>Identify the cheaper store</h3><p>We rank current verified offers for the same product and explain when a fair comparison cannot yet be made.</p></article>
+      </div>
+    </section>
+
+    <section id="discover" class="section">
+      <p class="eyebrow">SHOPPING INTELLIGENCE PUBLICATION</p>
+      <h2>Know what to buy before you spend</h2>
+      <p class="section-intro">The publication goes beyond price checks. It helps shoppers understand products, models, launches, trends and buying decisions with research that is useful, dated and traceable.</p>
+      <div class="cards">
+        <article><span>PRODUCT INTELLIGENCE</span><h3>Product insights &amp; model comparisons</h3><p>Specifications, model differences, new releases, product strengths and the details that matter before buying.</p></article>
+        <article><span>BUYING GUIDES</span><h3>Best choices by budget and use</h3><p>Practical recommendations, buying mistakes to avoid and clear explanations of value—not unsupported “best” claims.</p></article>
+        <article><span>SHOPPING NEWS</span><h3>Retail and product developments</h3><p>Product launches, shopping news and category trends researched from public sources, rewritten in original language and linked to their publishers.</p></article>
+      </div>
+      <p><a class="insights-link" href="/insights">Browse all product insights, buying guides and shopping news →</a></p>
+    </section>
+
+    <section id="retailer-intelligence" class="section retailer-section">
+      <p class="eyebrow">RETAILER INTELLIGENCE</p>
+      <h2>Compare the stores, not just the products</h2>
+      <div class="cards">
+        <article><h3>Retailer research</h3><p>Understand a store’s product range, delivery coverage, published policies and reputation using traceable information.</p></article>
+        <article><h3>Value and service context</h3><p>Explain published delivery estimates, return terms and warranty information; distinguish retailer statements from independently verified facts.</p></article>
+        <article><h3>Demand-led discovery</h3><p>Research products and retailers shoppers are actively interested in. Public search and trend signals can guide editorial topics, but are never presented as proof of purchases.</p></article>
+      </div>
+    </section>
+
+    <section class="growth">
+      <div><p class="eyebrow">OUR STANDARD</p><h2>Evidence first. Useful answers second. Recommendations last.</h2><p>Prices, stock, delivery and retailer policies can change. We show the source and freshness of important facts, separate unknown costs, and do not invent a cheapest store or a best retailer when the evidence is incomplete.</p></div>
+      <a href="/services">Explore what we do →</a>
+    </section>
+    <section class="mall-link">
+      <div><p class="eyebrow">PART OF THE GOT IT SHOPPING ECOSYSTEM</p><h2>Ready to explore the stores?</h2><p>Visit Got It Superstore to browse its curated retailer mall. Shopping Intelligence researches and compares; retailers remain responsible for their own products, payments, fulfilment and customer service.</p></div>
+      <a href="https://gotitsuperstore.co.za/" target="_blank" rel="noopener noreferrer">Visit Got It Superstore ↗</a>
+    </section>
+  </main>
+  <footer>
+    <div class="footer-links"><a href="/about">About</a><a href="/services">Services</a><a href="/contact">Contact</a><a href="/affiliate-disclosure">Affiliate disclosure</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/dashboard">Operations</a></div>
+    <p><strong>Got It Shopping Intelligence</strong> is operated by <strong>Got It Superstore</strong> · <a href="https://gotitsuperstore.co.za/">gotitsuperstore.co.za</a> · CIPC registration no. 2023/224652/07.</p>
+    <p>Independent product and retailer research. Retailers remain responsible for sales, payment, delivery, returns and warranties. © 2026 Got It Superstore. Contact: <a href="https://gotitsuperstore.co.za/index.html#contact">existing contact form</a> · Response time 24–48 hours, Monday–Friday.</p>
+  </footer>
+  <script>import "../scripts/search.ts";</script>
+</body>
+</html>
+<style>
+:root{font-family:Inter,ui-sans-serif,system-ui,sans-serif;color:#0E2A47;background:#FAF7EF;font-synthesis:none}h1,h2,h3,.brand{font-family:Poppins,Inter,sans-serif}*{box-sizing:border-box}body{margin:0}a{color:inherit;text-decoration:none}header{min-height:76px;padding:17px clamp(20px,5vw,76px);display:flex;align-items:center;justify-content:space-between;gap:22px;background:#fff;border-bottom:1px solid #e7e9e5}.brand{font-weight:900;letter-spacing:.05em;white-space:nowrap}.brand span{display:block;font-size:9px;letter-spacing:.2em;color:#60758b}nav{display:flex;gap:20px;flex-wrap:wrap;font-size:12px;color:#52677b}.hero{padding:78px clamp(22px,9vw,130px);background:linear-gradient(125deg,#edf4f8,#fffaf1 66%,#e8f4ed)}.eyebrow{font-size:10px;font-weight:800;letter-spacing:.17em;color:#F26B1A}h1{font-size:clamp(43px,7vw,78px);line-height:1.01;letter-spacing:-.06em;margin:22px 0;max-width:900px}h1 span{color:#00A86B}.intro{font-size:18px;line-height:1.7;max-width:760px;color:#52677b}.search{display:grid;grid-template-columns:minmax(0,1fr) 100px auto;gap:10px;max-width:960px;margin-top:30px}.search label:first-child{grid-column:1/-1}.search input{padding:15px;border:1px solid #cbd5df;border-radius:8px;min-width:0;background:white}.search button{border:0;border-radius:8px;padding:14px 20px;background:#0E2A47;color:white;font-weight:800;cursor:pointer}.search p{grid-column:1/-1;color:#657789;font-size:12px}.results{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}.results article{padding:18px;background:white;border:1px solid #dfe7e8;border-radius:9px}.results a{color:#087d59;font-weight:700}.trust-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}.trust-row span{font-size:11px;padding:7px 11px;border:1px solid #cbd8d1;border-radius:99px;color:#496458;background:#ffffff90}.section{padding:68px clamp(22px,8vw,116px)}.section-intro{max-width:850px;color:#5b6e7d;line-height:1.75}.compare-section{background:#fff}.comparison-steps,.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin-top:28px}.comparison-steps article,.cards article{background:#f7f8f5;border:1px solid #e4e9e4;border-radius:12px;padding:23px}.comparison-steps b,.cards span{font-size:11px;color:#d66a25;font-weight:900;letter-spacing:.12em}.comparison-steps h3,.cards h3{font-size:19px;margin:13px 0}.comparison-steps p,.cards p{color:#5b6e7d;line-height:1.7;font-size:14px}.insights-link{display:inline-block;margin-top:20px;color:#087d59;font-weight:800}.retailer-section{background:#f0f4f1}.growth{padding:52px clamp(22px,8vw,116px);background:#102e47;color:white}.growth h2{max-width:850px}.growth p:not(.eyebrow){max-width:850px;line-height:1.75;color:#d0dce5}.growth .eyebrow{color:#ffad72}.growth>a,.mall-link>a{display:inline-block;margin-top:15px;padding:13px 17px;border:1px solid #a9c3b7;border-radius:8px;font-weight:800}.mall-link{padding:52px clamp(22px,8vw,116px);display:flex;align-items:center;justify-content:space-between;gap:30px}.mall-link p:not(.eyebrow){max-width:760px;color:#5b6e7d;line-height:1.7}.mall-link>a{background:#0b7655;color:white;border-color:#0b7655;white-space:nowrap}h2{font-size:clamp(29px,4vw,43px);letter-spacing:-.045em;margin:12px 0 18px}footer{background:#fff;border-top:1px solid #e4e9e4;padding:28px clamp(22px,8vw,116px);font-size:12px;color:#637486;line-height:1.8}.footer-links{display:flex;gap:20px;flex-wrap:wrap;margin-bottom:15px}.footer-links a{color:#087d59;font-weight:700}footer p{margin:7px 0}@media(max-width:760px){header{align-items:flex-start;flex-direction:column}nav{gap:12px}.hero{padding-top:55px}.search{grid-template-columns:1fr}.search label:first-child,.search p,.results{grid-column:1}.comparison-steps,.cards{grid-template-columns:1fr}.mall-link{align-items:flex-start;flex-direction:column}}
+</style>
