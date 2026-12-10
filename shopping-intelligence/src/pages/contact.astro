@@ -1,6 +1,6 @@
 ---
 export const prerender = true;
-const canonical = new URL("/contact", Astro.url).toString();
+const canonical = new URL("/contact", Astro.site ?? Astro.url).toString();
 const mallContact = "https://gotitsuperstore.co.za/index.html#contact";
 ---
 <!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width"/><title>Contact | Got It Shopping Intelligence</title><meta name="description" content="Contact Got It Superstore about product research, retailer comparisons, partnerships and privacy requests."/><link rel="canonical" href={canonical}/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet"/></head>
