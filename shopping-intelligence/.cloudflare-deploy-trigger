@@ -1,1 +1,1 @@
-One-time production deployment trigger for the isolated Got It Shopping Intelligence Cloudflare Worker. This file is not consumed by the site build. It does not affect the main Got It Superstore Netlify deployment.
+Production deployment trigger: rerun isolated Got It Shopping Intelligence Cloudflare Workers deployment after aligning the release preflight. Main mall and Netlify deployment are excluded.
