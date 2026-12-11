@@ -1,4 +1,4 @@
-name: Shopping Intelligence Pages Production Deploy
+name: Shopping Intelligence Workers Production Deploy
 on:
   workflow_dispatch:
     inputs:
@@ -14,7 +14,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: shopping-intelligence-pages-production
+  group: shopping-intelligence-workers-production
   cancel-in-progress: false
 jobs:
   deploy:
@@ -34,12 +34,12 @@ jobs:
         run: npm run release:preflight
       - name: Dependency audit
         run: npm audit --audit-level=high
-      - name: Build production Pages bundle
+      - name: Build production Worker bundle
         run: npm run build
-      - name: Deploy isolated Cloudflare Pages production site
+      - name: Deploy isolated Cloudflare Worker production site
         uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
           workingDirectory: shopping-intelligence
-          command: pages deploy dist --project-name=gotit-shopping-intelligence --branch=main
+          command: deploy
