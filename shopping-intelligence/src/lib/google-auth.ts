@@ -17,7 +17,7 @@ function environment(locals: unknown): GoogleAuthEnvironment {
 
 export function getGoogleAuthEnvironment(locals: unknown) {
   const env = environment(locals);
-  if (!env.GOOGLE_CLIENT_ID || !env.GOOGLE_CLIENT_SECRET || !env.AUTH_SESSION_SECRET) return null;
+  if (!env.GOOGLE_CLIENT_ID || !env.GOOGLE_CLIENT_SECRET || !env.AUTH_SESSION_SECRET || env.AUTH_SESSION_SECRET.length < 32) return null;
   return {
     clientId: env.GOOGLE_CLIENT_ID,
     clientSecret: env.GOOGLE_CLIENT_SECRET,
