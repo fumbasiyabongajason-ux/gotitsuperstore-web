@@ -1,4 +1,4 @@
-<div id="agreement-gate" class="agreement-gate" role="dialog" aria-modal="true" aria-labelledby="agreement-title">
+<div id="agreement-gate" data-google-client-id={googleClientId} class="agreement-gate" role="dialog" aria-modal="true" aria-labelledby="agreement-title">
   <section class="agreement-card">
     <p class="gate-kicker">WELCOME TO THE GOT IT SHOPPING ECOSYSTEM</p>
     <a class="gate-brand" href="https://gotitsuperstore.co.za/" target="_blank" rel="noopener noreferrer">GOT IT SUPERSTORE<span>SHOPPING INTELLIGENCE</span></a>
@@ -17,7 +17,12 @@
       <a href="/services" target="_blank" rel="noopener">Services</a>
       <a href="/contact" target="_blank" rel="noopener">Contact</a>
     </nav>
-    <form id="agreement-form">
+    <div id="google-signin-section" class="google-signin-section">
+      <p class="google-signin-label">Sign in securely with Google to continue.</p>
+      <div id="google-signin-host" aria-label="Continue with Google"></div>
+      <p id="google-signin-status" class="google-signin-status" role="status" aria-live="polite">Your Google profile details are not displayed on this site.</p>
+    </div>
+    <form id="agreement-form" hidden>
       <label class="gate-check"><input id="agreement-checkbox" type="checkbox" required/><span>I have read and agree to the <a href="/terms" target="_blank" rel="noopener">Terms of Use</a> and acknowledge the <a href="/privacy" target="_blank" rel="noopener">Privacy Notice</a>.</span></label>
       <button id="agreement-submit" type="submit" disabled>Read &amp; Agree — Enter the 50 pages <span aria-hidden="true">→</span></button>
     </form>
@@ -25,28 +30,92 @@
   </section>
 </div>
 <script>
+  declare global { interface Window { google?: any } }
   const gate = document.getElementById("agreement-gate");
-  const form = document.getElementById("agreement-form");
+  const form = document.getElementById("agreement-form") as HTMLFormElement | null;
   const checkbox = document.getElementById("agreement-checkbox") as HTMLInputElement | null;
   const submit = document.getElementById("agreement-submit") as HTMLButtonElement | null;
+  const signInSection = document.getElementById("google-signin-section");
+  const signInHost = document.getElementById("google-signin-host");
+  const signInStatus = document.getElementById("google-signin-status");
+  const clientId = gate?.getAttribute("data-google-client-id") ?? "";
   const key = "gotit-shopping-intelligence-terms-v1";
-  let accepted = false;
-  try {
-    accepted = sessionStorage.getItem(key) === "accepted";
-  } catch {}
-  if (gate && accepted) gate.remove();
-  if (checkbox && submit) {
-    checkbox.addEventListener("change", () => { submit.disabled = !checkbox.checked; });
+  const showAgreement = () => { if (form) form.hidden = false; if (signInSection) signInSection.hidden = true; };
+  const setStatus = (message: string) => { if (signInStatus) signInStatus.textContent = message; };
+
+  async function checkSession() {
+    try {
+      const response = await fetch("/api/auth/session", { credentials: "same-origin", cache: "no-store" });
+      const state = await response.json() as { authenticated?: boolean };
+      if (state.authenticated) showAgreement();
+    } catch {}
   }
-  if (form && gate) {
-    form.addEventListener("submit", (event) => {
-      event.preventDefault();
-      if (!checkbox?.checked) return;
-      try { sessionStorage.setItem(key, "accepted"); } catch {}
-      gate.remove();
-      if (window.location.pathname === "/") window.location.assign("/insights");
+
+  async function acceptGoogleCredential(response: { credential?: string }) {
+    if (!response.credential) { setStatus("Google sign-in could not be completed. Please try again."); return; }
+    setStatus("Verifying your Google sign-in securely…");
+    try {
+      const result = await fetch("/api/auth/google", {
+        method: "POST",
+        credentials: "same-origin",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ credential: response.credential })
+      });
+      const data = await result.json() as { error?: string };
+      if (!result.ok) throw new Error(data.error || "Google sign-in is not ready.");
+      await checkSession();
+      if (form && !form.hidden) setStatus("Signed in. Your identity is not shown to the site operator.");
+      else setStatus("Sign-in was verified, but the session could not be confirmed. Please retry.");
+    } catch (error) {
+      setStatus(error instanceof Error ? error.message : "Google sign-in failed. Please try again.");
+    }
+  }
+
+  function initialiseGoogle() {
+    if (!clientId || !window.google?.accounts?.id || !signInHost) return;
+    window.google.accounts.id.initialize({
+      client_id: clientId,
+      callback: acceptGoogleCredential,
+      auto_select: false,
+      cancel_on_tap_outside: true
+    });
+    window.google.accounts.id.renderButton(signInHost, {
+      type: "standard", theme: "outline", size: "large",
+      text: "continue_with", shape: "rectangular", logo_alignment: "left", width: 320
     });
   }
+
+  if (gate) {
+    void checkSession();
+    if (!clientId) setStatus("Google sign-in is awaiting the site's Google OAuth client ID configuration.");
+    else {
+      const gis = document.createElement("script");
+      gis.src = "https://accounts.google.com/gsi/client";
+      gis.async = true;
+      gis.defer = true;
+      gis.onload = initialiseGoogle;
+      gis.onerror = () => setStatus("Google sign-in could not load. Please try again later.");
+      document.head.append(gis);
+    }
+  }
+
+  try {
+    if (sessionStorage.getItem(key) === "accepted") gate?.remove();
+  } catch {}
+  checkbox?.addEventListener("change", () => { if (submit) submit.disabled = !checkbox.checked; });
+  form?.addEventListener("submit", (event) => {
+    event.preventDefault();
+    if (!checkbox?.checked) return;
+    void fetch("/api/auth/session", { credentials: "same-origin", cache: "no-store" })
+      .then((response) => response.json())
+      .then((state: { authenticated?: boolean }) => {
+        if (!state.authenticated) { if (form) form.hidden = true; if (signInSection) signInSection.hidden = false; setStatus("Please sign in with Google again to continue."); return; }
+        try { sessionStorage.setItem(key, "accepted"); } catch {}
+        gate?.remove();
+        if (window.location.pathname === "/") window.location.assign("/insights");
+      })
+      .catch(() => setStatus("We could not verify your session. Please try again."));
+  });
 </script>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap');
@@ -63,6 +132,7 @@
   .gate-privacy{font-size:13px;line-height:1.7;color:#53687a}
   .gate-links{display:flex;gap:10px 18px;flex-wrap:wrap;margin:20px 0}
   .gate-links a,.gate-check a{color:#007d53;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+  .google-signin-section{margin:20px 0;padding:16px;background:#f1f3ec;border-radius:10px}.google-signin-label{margin:0 0 12px;font-size:14px;font-weight:700;color:#0E2A47}.google-signin-status{font-size:11px;line-height:1.5;color:#60758b;margin:10px 0 0}.google-signin-section[hidden],#agreement-form[hidden]{display:none}
   .gate-check{display:flex;align-items:flex-start;gap:11px;padding:16px 0;font-size:13px;line-height:1.6;color:#344b5f}
   .gate-check input{width:19px;height:19px;flex:0 0 19px;accent-color:#00A86B;margin-top:1px}
   #agreement-submit{width:100%;border:0;border-radius:9px;padding:16px 18px;background:#0E2A47;color:white;font-weight:800;font-size:14px;cursor:pointer}
