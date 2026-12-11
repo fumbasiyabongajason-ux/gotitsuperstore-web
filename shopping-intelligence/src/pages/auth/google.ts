@@ -8,7 +8,7 @@ const sha256 = async (value: string) => new Uint8Array(await crypto.subtle.diges
 const base64Url = (bytes: Uint8Array) => {
   let binary = "";
   for (const byte of bytes) binary += String.fromCharCode(byte);
-  return btoa(binary).replace(/=/g, "").replace(/\\+/g, "-").replace(/\\//g, "_");
+  return btoa(binary).replaceAll("=", "").replaceAll("+", "-").replaceAll("/", "_");
 };
 
 export const GET: APIRoute = async ({ request, locals }) => {
