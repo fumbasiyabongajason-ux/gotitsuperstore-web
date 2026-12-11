@@ -1,8 +1,8 @@
 import type { APIRoute } from "astro";
 import {
-  clearCookieHeader, cookieHeader, createSessionCookie, decodeTransaction, getCookie,
+  clearCookieHeader, createSessionCookie, decodeTransaction, getCookie,
   getGoogleAuthEnvironment, OAUTH_TRANSACTION_COOKIE_NAME, verifiedCookiePayload,
-  verifyGoogleIdToken, AUTH_COOKIE_NAME
+  verifyGoogleIdToken
 } from "../../lib/google-auth";
 
 const redirect = (url: URL, sessionCookie?: string) => {
