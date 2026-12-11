@@ -1,7 +1,7 @@
 ---
 import publishedArticles from "../../data/published-articles.json";
 import AgreementGate from "../../components/AgreementGate.astro";
-const isAuthenticated = Astro.locals.isAuthenticated === true;
+const isAuthenticated = (Astro.locals as typeof Astro.locals & { isAuthenticated?: boolean }).isAuthenticated === true;
 const articles = publishedArticles;
 const canonical = new URL("/insights/", Astro.site ?? Astro.url).toString();
 ---
