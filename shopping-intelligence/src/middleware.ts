@@ -1,9 +1,11 @@
 import { defineMiddleware } from "astro:middleware";
-import { isAuthenticated } from "./lib/google-auth";
+import { hasAcceptedTerms, isAuthenticated } from "./lib/google-auth";
 
 export const onRequest = defineMiddleware(async (context, next) => {
   const authenticated = await isAuthenticated(context.request, context.locals);
-  (context.locals as typeof context.locals & { isAuthenticated?: boolean }).isAuthenticated = authenticated;
+  const termsAccepted = await hasAcceptedTerms(context.request, context.locals);
+  (context.locals as typeof context.locals & { isAuthenticated?: boolean; termsAccepted?: boolean }).isAuthenticated = authenticated;
+  (context.locals as typeof context.locals & { isAuthenticated?: boolean; termsAccepted?: boolean }).termsAccepted = termsAccepted;
   const pathname = new URL(context.request.url).pathname;
   const segments = pathname.split("/");
   const marketProductPath = segments.length >= 4 && /^[a-z]{2}$/i.test(segments[1]) && segments[2] === "products";
@@ -13,6 +15,8 @@ export const onRequest = defineMiddleware(async (context, next) => {
   let response: Response;
   if (protectedPath && !authenticated) {
     response = Response.redirect(new URL("/?login=required", context.request.url), 302);
+  } else if (protectedPath && !termsAccepted) {
+    response = Response.redirect(new URL("/?terms=required", context.request.url), 302);
   } else {
     response = await next();
   }
