@@ -82,7 +82,8 @@ const googleClientId = (Astro.locals as unknown as { runtime?: { env?: { GOOGLE_
   }
 
   function initialiseGoogle() {
-    const googleApi = (window as unknown as { google?: any }).google;\n    if (!clientId || !googleApi?.accounts?.id || !signInHost) return;
+    const googleApi = (window as unknown as { google?: any }).google;
+    if (!clientId || !googleApi?.accounts?.id || !signInHost) return;
     googleApi.accounts.id.initialize({
       client_id: clientId,
       callback: acceptGoogleCredential,
