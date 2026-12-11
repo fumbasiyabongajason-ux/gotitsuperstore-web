@@ -1,23 +1,18 @@
 import type { APIRoute } from "astro";
 
-export const prerender = true;
+type PagesLocals = { runtime?: { env?: { CF_PAGES_BRANCH?: string } } };
+export const prerender = false;
 
 const SITE_URL = "https://gotit-shopping-intelligence.pages.dev";
 
-export const GET: APIRoute = async () => {
+export const GET: APIRoute = async ({ locals }) => {
+  const branch = (locals as PagesLocals).runtime?.env?.CF_PAGES_BRANCH;
+  const isPreview = Boolean(branch && branch !== "main");
   const body = [
     "User-agent: *",
-    "Allow: /",
-    "Disallow: /dashboard",
-    "Disallow: /api/",
-    "Disallow: /search",
-    `Sitemap: ${SITE_URL}/sitemap.xml`,
+    isPreview ? "Disallow: /" : "Allow: /",
+    ...(isPreview ? [] : ["Disallow: /dashboard", "Disallow: /api/", "Disallow: /search", `Sitemap: ${SITE_URL}/sitemap.xml`]),
     ""
   ].join("\n");
-  return new Response(body, {
-    headers: {
-      "Content-Type": "text/plain; charset=utf-8",
-      "Cache-Control": "public, max-age=3600, s-maxage=3600"
-    }
-  });
+  return new Response(body, { headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "public, max-age=300, s-maxage=300" } });
 };
