@@ -5,9 +5,10 @@ export const onRequest = defineMiddleware(async (context, next) => {
   const authenticated = await isAuthenticated(context.request, context.locals);
   (context.locals as typeof context.locals & { isAuthenticated?: boolean }).isAuthenticated = authenticated;
   const pathname = new URL(context.request.url).pathname;
-  const protectedPath = /^\\/insights(?:\\/|$)/.test(pathname)
-    || /^\\/search\\/?$/.test(pathname)
-    || /^\\/[a-z]{2}\\/products(?:\\/|$)/i.test(pathname);
+  const segments = pathname.split("/");
+  const marketProductPath = segments.length >= 4 && /^[a-z]{2}$/i.test(segments[1]) && segments[2] === "products";
+  const protectedPath = pathname === "/insights" || pathname.startsWith("/insights/")
+    || pathname === "/search" || marketProductPath;
 
   let response: Response;
   if (protectedPath && !authenticated) {
