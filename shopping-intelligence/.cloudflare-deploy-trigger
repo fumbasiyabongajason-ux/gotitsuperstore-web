@@ -1,1 +1,1 @@
-Production deployment trigger: rerun isolated Got It Shopping Intelligence Cloudflare Workers deployment after aligning the release preflight. Main mall and Netlify deployment are excluded.
+Retry isolated Shopping Intelligence Cloudflare Workers production deployment after correcting the preflight assertion. No main mall or DNS changes.
