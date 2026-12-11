@@ -2,8 +2,8 @@ import type { APIRoute } from "astro";
 
 type RuntimeEnv = { AUTH_SESSION_SECRET?: string };
 
-function envOf(locals: App.Locals): RuntimeEnv {
-  return ((locals as unknown as { runtime?: { env?: RuntimeEnv } }).runtime?.env ?? {});
+function envOf(locals: unknown): RuntimeEnv {
+  return ((locals as { runtime?: { env?: RuntimeEnv } }).runtime?.env ?? {});
 }
 
 function decodeBase64url(value: string): Uint8Array {
