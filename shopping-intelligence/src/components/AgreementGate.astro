@@ -1,3 +1,6 @@
+---
+const googleClientId = (Astro.locals as unknown as { runtime?: { env?: { GOOGLE_CLIENT_ID?: string } } }).runtime?.env?.GOOGLE_CLIENT_ID ?? import.meta.env.PUBLIC_GOOGLE_CLIENT_ID ?? "";
+---
 <div id="agreement-gate" data-google-client-id={googleClientId} class="agreement-gate" role="dialog" aria-modal="true" aria-labelledby="agreement-title">
   <section class="agreement-card">
     <p class="gate-kicker">WELCOME TO THE GOT IT SHOPPING ECOSYSTEM</p>
