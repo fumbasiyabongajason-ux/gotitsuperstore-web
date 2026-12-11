@@ -1,1 +1,1 @@
-Retry isolated Shopping Intelligence Cloudflare Workers production deployment after correcting the preflight assertion. No main mall or DNS changes.
+Refresh Worker deployment after switching canonical, robots and sitemap URLs to the active Cloudflare Workers hostname. No DNS or main mall changes.
