@@ -14,7 +14,7 @@ function decodeBase64url(value: string): Uint8Array {
 
 async function verify(payload: string, signature: string, secret: string): Promise<boolean> {
   const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["verify"]);
-  return crypto.subtle.verify("HMAC", key, decodeBase64url(signature), new TextEncoder().encode(payload));
+  return crypto.subtle.verify("HMAC", key, decodeBase64url(signature) as BufferSource, new TextEncoder().encode(payload) as BufferSource);
 }
 
 export const GET: APIRoute = async ({ request, locals }) => {
