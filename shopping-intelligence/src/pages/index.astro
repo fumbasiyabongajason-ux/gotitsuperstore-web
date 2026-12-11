@@ -1,5 +1,6 @@
 ---
 const isAuthenticated = (Astro.locals as typeof Astro.locals & { isAuthenticated?: boolean }).isAuthenticated === true;
+const termsAccepted = (Astro.locals as typeof Astro.locals & { termsAccepted?: boolean }).termsAccepted === true;
 import AgreementGate from "../components/AgreementGate.astro";
 const canonical = new URL("/", Astro.site ?? Astro.url).toString();
 ---
@@ -20,7 +21,7 @@ const canonical = new URL("/", Astro.site ?? Astro.url).toString();
   <title>Got It Shopping Intelligence | Research before you buy.</title>
 </head>
 <body>
-  <AgreementGate authenticated={isAuthenticated} />
+  <AgreementGate authenticated={isAuthenticated} termsAccepted={termsAccepted} />
   <header>
     <a href="/" class="brand">GOT IT <span>SHOPPING INTELLIGENCE</span></a>
     <nav aria-label="Main navigation">
