@@ -1,7 +1,7 @@
 ---
 const { authenticated = false } = Astro.props;
 ---
-<div id="agreement-gate" class="agreement-gate" role="dialog" aria-modal="true" aria-labelledby="agreement-title">
+<div id="agreement-gate" class="agreement-gate" data-authenticated={authenticated ? "true" : "false"} role="dialog" aria-modal="true" aria-labelledby="agreement-title">
   <section class="agreement-card">
     <p class="gate-kicker">WELCOME TO THE GOT IT SHOPPING ECOSYSTEM</p>
     <a class="gate-brand" href="https://gotitsuperstore.co.za/" target="_blank" rel="noopener noreferrer">GOT IT SUPERSTORE<span>SHOPPING INTELLIGENCE</span></a>
@@ -44,7 +44,7 @@ const { authenticated = false } = Astro.props;
   const checkbox = document.getElementById("agreement-checkbox") as HTMLInputElement | null;
   const submit = document.getElementById("agreement-submit") as HTMLButtonElement | null;
   const key = "gotit-shopping-intelligence-terms-v2";
-  const authenticated = ${authenticated ? "true" : "false"};
+  const authenticated = gate?.getAttribute("data-authenticated") === "true";
   let accepted = false;
   try { accepted = sessionStorage.getItem(key) === "accepted"; } catch {}
   if (gate && authenticated && accepted) gate.remove();
