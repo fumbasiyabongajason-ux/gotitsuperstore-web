@@ -3,7 +3,7 @@ import type { APIRoute } from "astro";
 type PagesLocals = { runtime?: { env?: { CF_PAGES_BRANCH?: string } } };
 export const prerender = false;
 
-const SITE_URL = "https://gotit-shopping-intelligence.pages.dev";
+const SITE_URL = "https://gotit-shopping-intelligence.fumbasiyabongajason.workers.dev";
 
 export const GET: APIRoute = async ({ locals }) => {
   const branch = (locals as PagesLocals).runtime?.env?.CF_PAGES_BRANCH;
