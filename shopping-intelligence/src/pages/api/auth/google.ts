@@ -73,7 +73,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
   let signatureValid = false;
   try {
     const publicKey = await crypto.subtle.importKey("jwk", jwk, { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, false, ["verify"]);
-    signatureValid = await crypto.subtle.verify("RSASSA-PKCS1-v1_5", publicKey, decodeBase64url(parts[2]), new TextEncoder().encode(parts[0] + "." + parts[1]));
+    signatureValid = await crypto.subtle.verify("RSASSA-PKCS1-v1_5", publicKey, decodeBase64url(parts[2]) as BufferSource, new TextEncoder().encode(parts[0] + "." + parts[1]) as BufferSource);
   } catch {}
   const audienceMatches = claims.aud === env.GOOGLE_CLIENT_ID || (Array.isArray(claims.aud) && claims.aud.includes(env.GOOGLE_CLIENT_ID));
   const issuerMatches = claims.iss === "accounts.google.com" || claims.iss === "https://accounts.google.com";
