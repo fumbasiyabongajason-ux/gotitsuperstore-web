@@ -108,7 +108,7 @@ export async function hasAcceptedTerms(request: Request, locals: unknown) {
   const payload = await verifiedCookiePayload(getCookie(request, TERMS_COOKIE), env.AUTH_SESSION_SECRET);
   if (!payload) return false;
   const parts = payload.split(".");
-  if (parts.length !== 4 || parts[0] !== "v1" || parts[1] !== "1" || !/^\\d+$/.test(parts[2])) return false;
+  if (parts.length !== 4 || parts[0] !== "v1" || parts[1] !== "1" || !Number.isFinite(Number(parts[2]))) return false;
   const acceptedAt = Number(parts[2]);
   const now = Math.floor(Date.now() / 1000);
   return acceptedAt <= now + 60 && now - acceptedAt <= SESSION_MAX_AGE_SECONDS;
