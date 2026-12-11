@@ -2,11 +2,14 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "gotit-shopping-intelligence",
   "main": "@astrojs/cloudflare/entrypoints/server",
-  "compatibility_date": "2026-12-05",
+  "compatibility_date": "2026-12-11",
   "compatibility_flags": ["nodejs_compat"],
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS"
+  },
+  "vars": {
+    "GOOGLE_CLIENT_ID": "64661569437-93d90ckji0lrj8g32tamvpj3ebv1aktj.apps.googleusercontent.com"
   },
   "observability": {
     "enabled": true
