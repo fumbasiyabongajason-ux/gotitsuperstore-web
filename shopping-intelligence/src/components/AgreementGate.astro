@@ -33,7 +33,6 @@ const googleClientId = (Astro.locals as unknown as { runtime?: { env?: { GOOGLE_
   </section>
 </div>
 <script>
-  declare global { interface Window { google?: any } }
   const gate = document.getElementById("agreement-gate");
   const form = document.getElementById("agreement-form") as HTMLFormElement | null;
   const checkbox = document.getElementById("agreement-checkbox") as HTMLInputElement | null;
@@ -75,14 +74,14 @@ const googleClientId = (Astro.locals as unknown as { runtime?: { env?: { GOOGLE_
   }
 
   function initialiseGoogle() {
-    if (!clientId || !window.google?.accounts?.id || !signInHost) return;
-    window.google.accounts.id.initialize({
+    const googleApi = (window as unknown as { google?: any }).google;\n    if (!clientId || !googleApi?.accounts?.id || !signInHost) return;
+    googleApi.accounts.id.initialize({
       client_id: clientId,
       callback: acceptGoogleCredential,
       auto_select: false,
       cancel_on_tap_outside: true
     });
-    window.google.accounts.id.renderButton(signInHost, {
+    googleApi.accounts.id.renderButton(signInHost, {
       type: "standard", theme: "outline", size: "large",
       text: "continue_with", shape: "rectangular", logo_alignment: "left", width: 320
     });
