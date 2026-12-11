@@ -1,6 +1,7 @@
 const encoder = new TextEncoder();
 const SESSION_COOKIE = "gsi_auth";
 const TRANSACTION_COOKIE = "gsi_oauth_tx";
+const TERMS_COOKIE = "gsi_terms";
 export const SESSION_MAX_AGE_SECONDS = 8 * 60 * 60;
 
 export type GoogleAuthEnvironment = {
@@ -96,6 +97,23 @@ export async function createSessionCookie(secret: string) {
   return cookieHeader(SESSION_COOKIE, await signedCookieValue(payload, secret), SESSION_MAX_AGE_SECONDS);
 }
 
+export async function createTermsCookie(secret: string) {
+  const payload = "v1.1." + String(Math.floor(Date.now() / 1000)) + "." + randomToken(16);
+  return cookieHeader(TERMS_COOKIE, await signedCookieValue(payload, secret), SESSION_MAX_AGE_SECONDS);
+}
+
+export async function hasAcceptedTerms(request: Request, locals: unknown) {
+  const env = environment(locals);
+  if (!env.AUTH_SESSION_SECRET) return false;
+  const payload = await verifiedCookiePayload(getCookie(request, TERMS_COOKIE), env.AUTH_SESSION_SECRET);
+  if (!payload) return false;
+  const parts = payload.split(".");
+  if (parts.length !== 4 || parts[0] !== "v1" || parts[1] !== "1" || !/^\\d+$/.test(parts[2])) return false;
+  const acceptedAt = Number(parts[2]);
+  const now = Math.floor(Date.now() / 1000);
+  return acceptedAt <= now + 60 && now - acceptedAt <= SESSION_MAX_AGE_SECONDS;
+}
+
 export async function isAuthenticated(request: Request, locals: unknown) {
   const env = environment(locals);
   if (!env.AUTH_SESSION_SECRET) return false;
@@ -145,3 +163,4 @@ export async function verifyGoogleIdToken(idToken: string, clientId: string, exp
 
 export const AUTH_COOKIE_NAME = SESSION_COOKIE;
 export const OAUTH_TRANSACTION_COOKIE_NAME = TRANSACTION_COOKIE;
+export const TERMS_COOKIE_NAME = TERMS_COOKIE;
