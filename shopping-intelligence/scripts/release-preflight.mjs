@@ -58,9 +58,9 @@ if (!workerWorkflow.includes("schedule:") || !workerWorkflow.includes("MAX_JOBS_
   failures.push("GitHub Actions worker must run scheduled bounded batches with secret-based auth.");
 }
 if (!deployWorkflow.includes("workflow_dispatch:") || !deployWorkflow.includes("github.ref == 'refs/heads/main'") ||
-    !deployWorkflow.includes("confirm_production == 'DEPLOY'") || !deployWorkflow.includes("--branch=main") ||
+    !deployWorkflow.includes("confirm_production == 'DEPLOY'") || !deployWorkflow.includes("command: deploy") ||
     !deployWorkflow.includes("gotit-shopping-intelligence")) {
-  failures.push("Pages production deploy must be restricted to main, explicitly confirmed and target the isolated project.");
+  failures.push("Workers production deploy must be restricted to main, explicitly confirmed and target the isolated Worker.");
 }
 if (!previewWorkflow.includes("workflow_dispatch:") ||
     !previewWorkflow.includes("github.ref == 'refs/heads/feat/global-shopping-intelligence'") ||
@@ -169,5 +169,5 @@ if (failures.length) {
   for (const failure of failures) console.error(`- ${failure}`);
   process.exitCode = 1;
 } else {
-  console.log("Shopping Intelligence release preflight passed: isolated Cloudflare Pages and GitHub Actions worker, secret placeholders, source gates, registered jobs and ordered migrations verified.");
+  console.log("Shopping Intelligence release preflight passed: isolated Cloudflare Workers and GitHub Actions worker, secret placeholders, source gates, registered jobs and ordered migrations verified.");
 }
