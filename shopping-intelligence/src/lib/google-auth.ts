@@ -11,7 +11,7 @@ export type GoogleAuthEnvironment = {
 };
 
 function environment(locals: unknown): GoogleAuthEnvironment {
-  return ((locals as { runtime?: { env?: GoogleAuthEnvironment } }).runtime?.env ?? {});
+  return (locals as { runtime?: { env?: GoogleAuthEnvironment } }).runtime?.env ?? {};
 }
 
 export function getGoogleAuthEnvironment(locals: unknown) {
@@ -28,7 +28,7 @@ export function getGoogleAuthEnvironment(locals: unknown) {
 function base64Url(bytes: Uint8Array) {
   let binary = "";
   for (const byte of bytes) binary += String.fromCharCode(byte);
-  return btoa(binary).replace(/=/g, "").replace(/\\+/g, "-").replace(/\\//g, "_");
+  return btoa(binary).replace(/=/g, "").replace(/\+/g, "-").replace(/\//g, "_");
 }
 
 function fromBase64Url(value: string) {
@@ -60,7 +60,7 @@ async function verifySignature(value: string, supplied: string, secret: string) 
 }
 
 export async function signedCookieValue(payload: string, secret: string) {
-  return `${payload}.${await signature(payload, secret)}`;
+  return payload + "." + await signature(payload, secret);
 }
 
 export async function verifiedCookiePayload(value: string | null, secret: string) {
@@ -83,24 +83,27 @@ export function getCookie(request: Request, name: string) {
 }
 
 export function cookieHeader(name: string, value: string, maxAge: number) {
-  return `${name}=${value}; Path=/; Max-Age=${maxAge}; HttpOnly; Secure; SameSite=Lax`;
+  return name + "=" + value + "; Path=/; Max-Age=" + maxAge + "; HttpOnly; Secure; SameSite=Lax";
 }
 
 export function clearCookieHeader(name: string) {
-  return `${name}=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Lax`;
+  return name + "=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Lax";
 }
 
 export async function createSessionCookie(secret: string) {
   const issuedAt = String(Math.floor(Date.now() / 1000));
-  return cookieHeader(SESSION_COOKIE, await signedCookieValue(issuedAt, secret), SESSION_MAX_AGE_SECONDS);
+  const payload = issuedAt + "." + randomToken(24);
+  return cookieHeader(SESSION_COOKIE, await signedCookieValue(payload, secret), SESSION_MAX_AGE_SECONDS);
 }
 
 export async function isAuthenticated(request: Request, locals: unknown) {
   const env = environment(locals);
   if (!env.AUTH_SESSION_SECRET) return false;
   const payload = await verifiedCookiePayload(getCookie(request, SESSION_COOKIE), env.AUTH_SESSION_SECRET);
-  if (!payload || !/^\\d+$/.test(payload)) return false;
-  const issuedAt = Number(payload);
+  if (!payload) return false;
+  const issuedAtPart = payload.split(".", 1)[0];
+  if (!/^\d+$/.test(issuedAtPart)) return false;
+  const issuedAt = Number(issuedAtPart);
   const now = Math.floor(Date.now() / 1000);
   return issuedAt <= now + 60 && now - issuedAt <= SESSION_MAX_AGE_SECONDS;
 }
@@ -135,7 +138,7 @@ export async function verifyGoogleIdToken(idToken: string, clientId: string, exp
   const jwk = jwks.keys?.find((key) => (key as JsonWebKey & { kid?: string }).kid === header.kid);
   if (!jwk) throw new Error("Google signing key was not recognised.");
   const key = await crypto.subtle.importKey("jwk", jwk, { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, false, ["verify"]);
-  const valid = await crypto.subtle.verify("RSASSA-PKCS1-v1_5", key, fromBase64Url(parts[2]), encoder.encode(`${parts[0]}.${parts[1]}`));
+  const valid = await crypto.subtle.verify("RSASSA-PKCS1-v1_5", key, fromBase64Url(parts[2]), encoder.encode(parts[0] + "." + parts[1]));
   if (!valid) throw new Error("Google identity token signature is invalid.");
   return true;
 }
