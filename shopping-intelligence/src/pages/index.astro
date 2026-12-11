@@ -1,5 +1,5 @@
 ---
-export const prerender = true;
+const isAuthenticated = Astro.locals.isAuthenticated === true;
 import AgreementGate from "../components/AgreementGate.astro";
 const canonical = new URL("/", Astro.site ?? Astro.url).toString();
 ---
@@ -20,7 +20,7 @@ const canonical = new URL("/", Astro.site ?? Astro.url).toString();
   <title>Got It Shopping Intelligence | Research before you buy.</title>
 </head>
 <body>
-  <AgreementGate />
+  <AgreementGate authenticated={isAuthenticated} />
   <header>
     <a href="/" class="brand">GOT IT <span>SHOPPING INTELLIGENCE</span></a>
     <nav aria-label="Main navigation">
