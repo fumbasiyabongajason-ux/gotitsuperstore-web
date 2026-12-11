@@ -1,15 +1,39 @@
 ---
 import { getDatabase } from "../../lib/db";
 export const prerender = false;
+
+// Market identity is stable configuration. Keep a local fallback so a stale
+// Worker DATABASE_URL cannot turn a valid country route into a false 404.
+const supportedMarkets: Record<string, { country_code: string; country_name: string; locale: string; currency_code: string }> = {
+  AE: { country_code: "AE", country_name: "United Arab Emirates", locale: "en-AE", currency_code: "AED" },
+  AU: { country_code: "AU", country_name: "Australia", locale: "en-AU", currency_code: "AUD" },
+  BR: { country_code: "BR", country_name: "Brazil", locale: "pt-BR", currency_code: "BRL" },
+  CA: { country_code: "CA", country_name: "Canada", locale: "en-CA", currency_code: "CAD" },
+  DE: { country_code: "DE", country_name: "Germany", locale: "de-DE", currency_code: "EUR" },
+  FR: { country_code: "FR", country_name: "France", locale: "fr-FR", currency_code: "EUR" },
+  GB: { country_code: "GB", country_name: "United Kingdom", locale: "en-GB", currency_code: "GBP" },
+  IN: { country_code: "IN", country_name: "India", locale: "en-IN", currency_code: "INR" },
+  JP: { country_code: "JP", country_name: "Japan", locale: "ja-JP", currency_code: "JPY" },
+  NZ: { country_code: "NZ", country_name: "New Zealand", locale: "en-NZ", currency_code: "NZD" },
+  SG: { country_code: "SG", country_name: "Singapore", locale: "en-SG", currency_code: "SGD" },
+  US: { country_code: "US", country_name: "United States", locale: "en-US", currency_code: "USD" },
+  ZA: { country_code: "ZA", country_name: "South Africa", locale: "en-ZA", currency_code: "ZAR" }
+};
 const marketCode = (Astro.params.market ?? "").toUpperCase();
-if (!/^[A-Z]{2}$/.test(marketCode)) return new Response("Market not found", { status: 404 });
-let market: any = null;
+if (!/^[A-Z]{2}$/.test(marketCode) || !supportedMarkets[marketCode]) {
+  return new Response("Market not found", { status: 404 });
+}
+
+let market = supportedMarkets[marketCode];
 try {
   const sql = getDatabase(Astro.locals);
   const rows = await sql`SELECT country_code, country_name, locale, currency_code FROM markets WHERE country_code = ${marketCode} AND is_active = true LIMIT 1`;
-  market = rows[0] ?? null;
-} catch { return new Response("Shopping market is temporarily unavailable", { status: 503 }); }
-if (!market) return new Response("Market not found", { status: 404 });
+  // Prefer the live market record, but keep known supported markets available
+  // if the Worker is temporarily pointed at an incomplete database branch.
+  if (rows[0]) market = rows[0] as typeof market;
+} catch {
+  // Market routing remains available during database configuration incidents.
+}
 const canonical = new URL(`/${marketCode.toLowerCase()}/`, Astro.site ?? Astro.url).toString();
 ---
 <!doctype html>
@@ -43,5 +67,5 @@ const canonical = new URL(`/${marketCode.toLowerCase()}/`, Astro.site ?? Astro.u
 </body>
 </html>
 <style>
-  body{margin:0;background:#FAF7EF;color:#0E2A47;font:16px Inter,Arial,sans-serif}header{display:flex;justify-content:space-between;padding:24px 6vw;background:#0E2A47;color:white}header a{color:white}a{color:inherit;text-decoration:none;font-weight:800}h1{font-family:Poppins,Inter,sans-serif}footer{padding:24px 6vw;background:#061a2e;color:#d9e2ea;font-size:12px}footer a{color:#ffab72}main{max-width:850px;margin:10vh auto;padding:24px}h1{font-size:clamp(38px,7vw,68px);line-height:1.05}main p{line-height:1.7;color:#53645a}form{display:flex;gap:10px;flex-wrap:wrap;margin:32px 0}label{width:100%;font-weight:700}input{padding:14px;border:1px solid #ccd6cf;border-radius:8px;flex:1;min-width:220px}button{padding:14px 22px;border:0;border-radius:8px;background:#F26B1A;color:white;font-weight:700}
+  body{margin:0;background:#FAF7EF;color:#0E2A47;font:16px Inter,Arial,sans-serif}header{display:flex;justify-content:space-between;padding:24px 6vw;background:#0E2A47;color:white}header a{color:white}a{color:inherit;text-decoration:none;font-weight:800}h1{font-family:Poppins,Inter,sans-serif}main{max-width:850px;margin:10vh auto;padding:24px}h1{font-size:clamp(38px,7vw,68px);line-height:1.05}main p{line-height:1.7;color:#53645a}form{display:flex;gap:10px;flex-wrap:wrap;margin:32px 0}label{width:100%;font-weight:700}input{padding:14px;border:1px solid #ccd6cf;border-radius:8px;flex:1;min-width:220px}button{padding:14px 22px;border:0;border-radius:8px;background:#F26B1A;color:white;font-weight:700}
 </style>
