@@ -1,15 +1,18 @@
+---
+const { authenticated = false } = Astro.props;
+---
 <div id="agreement-gate" class="agreement-gate" role="dialog" aria-modal="true" aria-labelledby="agreement-title">
   <section class="agreement-card">
     <p class="gate-kicker">WELCOME TO THE GOT IT SHOPPING ECOSYSTEM</p>
     <a class="gate-brand" href="https://gotitsuperstore.co.za/" target="_blank" rel="noopener noreferrer">GOT IT SUPERSTORE<span>SHOPPING INTELLIGENCE</span></a>
     <h1 id="agreement-title">Research first.<br/><em>Shop with confidence.</em></h1>
-    <p class="gate-intro">Before entering the 50 product research and buying-guide pages, please read the site terms and privacy notice.</p>
+    <p class="gate-intro">Before entering the product research and buying guides, please sign in with Google, then read the site terms and privacy notice.</p>
     <div class="gate-company">
       <strong>Got It Superstore</strong>
       <span><a href="https://gotitsuperstore.co.za/">gotitsuperstore.co.za</a> · CIPC registration no. <strong>2023/224652/07</strong></span>
       <span>South Africa · Serving shoppers internationally</span>
     </div>
-    <p class="gate-privacy">We explain how this publication handles information under South Africa's POPIA and, where applicable, GDPR, UK GDPR, CCPA/CPRA, LGPD, PIPEDA, PDPA, Australia’s Privacy Act and Japan’s APPI. We do not use this agreement as consent for marketing or optional tracking.</p>
+    <p class="gate-privacy">Google sign-in is used only to confirm a successful sign-in. We request the basic OpenID sign-in scope, do not request your email or profile, and do not create a customer profile or store Google account details in our database. A short-lived secure session cookie keeps you signed in. Google and our hosting provider may process technical information as explained in the Privacy Notice.</p>
     <nav class="gate-links" aria-label="Important information">
       <a href="/privacy" target="_blank" rel="noopener">Privacy notice</a>
       <a href="/terms" target="_blank" rel="noopener">Terms of use</a>
@@ -17,11 +20,22 @@
       <a href="/services" target="_blank" rel="noopener">Services</a>
       <a href="/contact" target="_blank" rel="noopener">Contact</a>
     </nav>
-    <form id="agreement-form">
-      <label class="gate-check"><input id="agreement-checkbox" type="checkbox" required/><span>I have read and agree to the <a href="/terms" target="_blank" rel="noopener">Terms of Use</a> and acknowledge the <a href="/privacy" target="_blank" rel="noopener">Privacy Notice</a>.</span></label>
-      <button id="agreement-submit" type="submit" disabled>Read &amp; Agree — Enter the 50 pages <span aria-hidden="true">→</span></button>
-    </form>
-    <p class="gate-footnote">Your acceptance is remembered in this browser tab for this session only. It is not marketing consent and is not used for advertising.</p>
+    {authenticated ? (
+      <>
+        <p class="signed-in" role="status">Google sign-in successful. No Google profile details are displayed on this site.</p>
+        <form id="agreement-form">
+          <label class="gate-check"><input id="agreement-checkbox" type="checkbox" required/><span>I have read and agree to the <a href="/terms" target="_blank" rel="noopener">Terms of Use</a> and acknowledge the <a href="/privacy" target="_blank" rel="noopener">Privacy Notice</a>.</span></label>
+          <button id="agreement-submit" type="submit" disabled>Read &amp; Agree — Enter the research pages <span aria-hidden="true">→</span></button>
+        </form>
+        <a class="sign-out" href="/auth/logout">Sign out</a>
+      </>
+    ) : (
+      <div class="sign-in-panel">
+        <a class="google-sign-in" href="/auth/google"><span class="google-mark" aria-hidden="true">G</span> Continue with Google</a>
+        <p class="sign-in-note">You will return here after Google confirms sign-in. No account profile is created on this publication.</p>
+      </div>
+    )}
+    <p class="gate-footnote">Your terms acknowledgement is remembered in this browser tab for this session only. It is not marketing consent and is not used for advertising.</p>
   </section>
 </div>
 <script>
@@ -29,36 +43,31 @@
   const form = document.getElementById("agreement-form");
   const checkbox = document.getElementById("agreement-checkbox") as HTMLInputElement | null;
   const submit = document.getElementById("agreement-submit") as HTMLButtonElement | null;
-  const key = "gotit-shopping-intelligence-terms-v1";
+  const key = "gotit-shopping-intelligence-terms-v2";
+  const authenticated = ${authenticated ? "true" : "false"};
   let accepted = false;
-  try {
-    accepted = sessionStorage.getItem(key) === "accepted";
-  } catch {}
-  if (gate && accepted) gate.remove();
-  if (checkbox && submit) {
-    checkbox.addEventListener("change", () => { submit.disabled = !checkbox.checked; });
-  }
-  if (form && gate) {
-    form.addEventListener("submit", (event) => {
-      event.preventDefault();
-      if (!checkbox?.checked) return;
-      try { sessionStorage.setItem(key, "accepted"); } catch {}
-      gate.remove();
-      if (window.location.pathname === "/") window.location.assign("/insights");
-    });
-  }
+  try { accepted = sessionStorage.getItem(key) === "accepted"; } catch {}
+  if (gate && authenticated && accepted) gate.remove();
+  if (checkbox && submit) checkbox.addEventListener("change", () => { submit.disabled = !checkbox.checked; });
+  if (form && gate) form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    if (!authenticated || !checkbox?.checked) return;
+    try { sessionStorage.setItem(key, "accepted"); } catch {}
+    gate.remove();
+    if (window.location.pathname === "/") window.location.assign("/insights");
+  });
 </script>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap');
-  .agreement-gate{position:fixed;inset:0;z-index:99999;overflow:auto;display:grid;place-items:center;padding:24px;background:rgba(6,26,46,.94);font-family:Inter,Arial,sans-serif;color:#0E2A47}
-  .agreement-card{width:min(760px,100%);max-height:calc(100vh - 48px);overflow:auto;background:#FFFDF7;border:1px solid #e9e1d3;border-radius:18px;padding:clamp(24px,5vw,48px);box-shadow:0 24px 80px #0005}
-  .gate-kicker{font-size:10px;font-weight:800;letter-spacing:.18em;color:#F26B1A}
+  .agreement-gate{position:fixed;inset:0;z-index:99999;overflow-y:auto;display:flex;justify-content:center;align-items:flex-start;padding:clamp(12px,3vh,24px);background:rgba(6,26,46,.94);font-family:Inter,Arial,sans-serif;color:#0E2A47}
+  .agreement-card{width:min(760px,100%);margin:auto 0;background:#FFFDF7;border:1px solid #e9e1d3;border-radius:18px;padding:clamp(24px,5vw,48px);box-shadow:0 24px 80px #0005}
+  .gate-kicker{font-size:10px;font-weight:800;letter-spacing:.18em;color:#F26B1A;line-height:1.5;margin-top:0}
   .gate-brand{display:inline-block;font-family:Poppins,sans-serif;font-weight:800;font-size:19px;letter-spacing:.06em;color:#0E2A47;text-decoration:none}
   .gate-brand span{display:block;font-family:Inter,sans-serif;font-size:9px;letter-spacing:.22em;color:#60758b}
-  .agreement-card h1{font:800 clamp(38px,7vw,62px)/1.02 Poppins,sans-serif;letter-spacing:-.055em;margin:26px 0 14px}
+  .agreement-card h1{font:800 clamp(38px,7vw,62px)/1.08 Poppins,sans-serif;letter-spacing:-.055em;margin:26px 0 14px}
   .agreement-card h1 em{font-style:normal;color:#00A86B}
   .gate-intro{font-size:17px;line-height:1.65;color:#52677b;max-width:620px}
-  .gate-company{display:grid;gap:5px;background:#f1f3ec;border-left:4px solid #F26B1A;padding:16px 18px;margin:22px 0;font-size:13px;color:#42596d}
+  .gate-company{display:grid;gap:5px;background:#f1f3ec;border-left:4px solid #F26B1A;padding:16px 18px;margin:22px 0;font-size:13px;color:#42596d;overflow-wrap:anywhere}
   .gate-company strong{color:#0E2A47}.gate-company a{color:#00A86B;font-weight:700}
   .gate-privacy{font-size:13px;line-height:1.7;color:#53687a}
   .gate-links{display:flex;gap:10px 18px;flex-wrap:wrap;margin:20px 0}
@@ -67,6 +76,11 @@
   .gate-check input{width:19px;height:19px;flex:0 0 19px;accent-color:#00A86B;margin-top:1px}
   #agreement-submit{width:100%;border:0;border-radius:9px;padding:16px 18px;background:#0E2A47;color:white;font-weight:800;font-size:14px;cursor:pointer}
   #agreement-submit:disabled{opacity:.45;cursor:not-allowed}
-  .gate-footnote{font-size:11px;color:#738292;line-height:1.5;margin-bottom:0}
-  @media(max-width:560px){.agreement-gate{padding:12px}.agreement-card{max-height:calc(100vh - 24px);padding:22px;border-radius:13px}}
+  .signed-in{padding:12px 14px;background:#e9f5ed;border-radius:8px;color:#17633e;font-size:13px;line-height:1.5}
+  .google-sign-in{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;padding:15px 18px;border:1px solid #cbd5df;border-radius:9px;background:#fff;color:#24384b;text-decoration:none;font-weight:800}
+  .google-mark{font:800 21px Arial,sans-serif;color:#4285f4}
+  .sign-in-note,.gate-footnote{font-size:11px;color:#738292;line-height:1.55}
+  .sign-out{display:inline-block;margin-top:12px;color:#007d53;font-size:12px;font-weight:700}
+  .gate-footnote{margin-bottom:0}
+  @media(max-width:560px){.agreement-gate{padding:max(12px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom))}.agreement-card{padding:22px;border-radius:13px}.agreement-card h1{margin-top:20px}}
 </style>
