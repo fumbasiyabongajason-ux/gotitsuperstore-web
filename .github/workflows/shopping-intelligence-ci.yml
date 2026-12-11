@@ -3,14 +3,9 @@ name: Shopping Intelligence CI
 on:
   push:
     branches: [main, feat/global-shopping-intelligence]
-    paths:
-      - "shopping-intelligence/**"
-      - ".github/workflows/shopping-intelligence-ci.yml"
-      - ".github/workflows/shopping-intelligence-worker.yml"
+    paths: ["shopping-intelligence/**", ".github/workflows/shopping-intelligence-ci.yml"]
   pull_request:
-    paths:
-      - "shopping-intelligence/**"
-      - ".github/workflows/shopping-intelligence-ci.yml"
+    paths: ["shopping-intelligence/**", ".github/workflows/shopping-intelligence-ci.yml"]
   workflow_dispatch:
 
 permissions:
