@@ -6,6 +6,11 @@ on:
         description: "Type DEPLOY to deploy the isolated Shopping Intelligence app from main"
         required: true
         type: string
+  push:
+    branches:
+      - main
+    paths:
+      - "shopping-intelligence/.cloudflare-deploy-trigger"
 permissions:
   contents: read
 concurrency:
@@ -13,7 +18,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   deploy:
-    if: github.ref == 'refs/heads/main' && inputs.confirm_production == 'DEPLOY'
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || inputs.confirm_production == 'DEPLOY')
     runs-on: ubuntu-latest
     defaults:
       run:
