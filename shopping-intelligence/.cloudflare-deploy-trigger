@@ -1,1 +1,1 @@
-One-time trigger for the isolated Cloudflare Pages production deployment. Safe to leave in the source tree; not consumed by the application build.
+One-time production deployment trigger for the isolated Got It Shopping Intelligence Cloudflare Worker. This file is not consumed by the site build. It does not affect the main Got It Superstore Netlify deployment.
