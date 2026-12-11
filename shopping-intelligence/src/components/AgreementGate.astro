@@ -127,8 +127,8 @@ const googleClientId = (Astro.locals as unknown as { runtime?: { env?: { GOOGLE_
 </script>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap');
-  .agreement-gate{position:fixed;inset:0;z-index:99999;overflow-y:auto;overflow-x:hidden;display:grid;place-items:start center;align-content:start;padding:24px;background:rgba(6,26,46,.94);font-family:Inter,Arial,sans-serif;color:#0E2A47}
-  .agreement-card{width:min(760px,100%);max-height:calc(100dvh - 48px);overflow:auto;margin:auto 0;background:#FFFDF7;border:1px solid #e9e1d3;border-radius:18px;padding:clamp(24px,5vw,48px);box-shadow:0 24px 80px #0005}
+  .agreement-gate{position:fixed;inset:0;z-index:99999;overflow-y:auto;overflow-x:hidden;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:24px;box-sizing:border-box;background:rgba(6,26,46,.94);font-family:Inter,Arial,sans-serif;color:#0E2A47}
+  .agreement-card{box-sizing:border-box;width:min(760px,100%);max-height:none;overflow:visible;flex:0 0 auto;margin:0 auto;background:#FFFDF7;border:1px solid #e9e1d3;border-radius:18px;padding:clamp(24px,5vw,48px);box-shadow:0 24px 80px #0005}
   .gate-kicker{font-size:10px;font-weight:800;letter-spacing:.18em;color:#F26B1A}
   .gate-brand{display:inline-block;font-family:Poppins,sans-serif;font-weight:800;font-size:19px;letter-spacing:.06em;color:#0E2A47;text-decoration:none}
   .gate-brand span{display:block;font-family:Inter,sans-serif;font-size:9px;letter-spacing:.22em;color:#60758b}
@@ -146,5 +146,5 @@ const googleClientId = (Astro.locals as unknown as { runtime?: { env?: { GOOGLE_
   #agreement-submit{width:100%;border:0;border-radius:9px;padding:16px 18px;background:#0E2A47;color:white;font-weight:800;font-size:14px;cursor:pointer}
   #agreement-submit:disabled{opacity:.45;cursor:not-allowed}
   .gate-footnote{font-size:11px;color:#738292;line-height:1.5;margin-bottom:0}
-  @media(max-width:560px){.agreement-gate{padding:12px}.agreement-card{max-height:calc(100dvh - 24px);padding:22px;border-radius:13px}.agreement-card h1{font-size:clamp(34px,9vw,48px);line-height:1.14}}
+  @media(max-width:560px){.agreement-gate{padding:12px}.agreement-card{max-height:none;padding:22px;border-radius:13px}.agreement-card h1{font-size:clamp(34px,9vw,48px);line-height:1.14}}
 </style>
