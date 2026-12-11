@@ -1,62 +1,45 @@
 ---
-const { authenticated = false } = Astro.props;
+const { authenticated = false, termsAccepted = false } = Astro.props;
 ---
-<div id="agreement-gate" class="agreement-gate" data-authenticated={authenticated ? "true" : "false"} role="dialog" aria-modal="true" aria-labelledby="agreement-title">
-  <section class="agreement-card">
-    <p class="gate-kicker">WELCOME TO THE GOT IT SHOPPING ECOSYSTEM</p>
-    <a class="gate-brand" href="https://gotitsuperstore.co.za/" target="_blank" rel="noopener noreferrer">GOT IT SUPERSTORE<span>SHOPPING INTELLIGENCE</span></a>
-    <h1 id="agreement-title">Research first.<br/><em>Shop with confidence.</em></h1>
-    <p class="gate-intro">Before entering the product research and buying guides, please sign in with Google, then read the site terms and privacy notice.</p>
-    <div class="gate-company">
-      <strong>Got It Superstore</strong>
-      <span><a href="https://gotitsuperstore.co.za/">gotitsuperstore.co.za</a> · CIPC registration no. <strong>2023/224652/07</strong></span>
-      <span>South Africa · Serving shoppers internationally</span>
-    </div>
-    <p class="gate-privacy">Google sign-in is used only to confirm a successful sign-in. We request the basic OpenID sign-in scope, do not request your email or profile, and do not create a customer profile or store Google account details in our database. A short-lived secure session cookie keeps you signed in. Google and our hosting provider may process technical information as explained in the Privacy Notice.</p>
-    <nav class="gate-links" aria-label="Important information">
-      <a href="/privacy" target="_blank" rel="noopener">Privacy notice</a>
-      <a href="/terms" target="_blank" rel="noopener">Terms of use</a>
-      <a href="/about" target="_blank" rel="noopener">About us</a>
-      <a href="/services" target="_blank" rel="noopener">Services</a>
-      <a href="/contact" target="_blank" rel="noopener">Contact</a>
-    </nav>
-    {authenticated ? (
-      <>
-        <p class="signed-in" role="status">Google sign-in successful. No Google profile details are displayed on this site.</p>
-        <form id="agreement-form">
-          <label class="gate-check"><input id="agreement-checkbox" type="checkbox" required/><span>I have read and agree to the <a href="/terms" target="_blank" rel="noopener">Terms of Use</a> and acknowledge the <a href="/privacy" target="_blank" rel="noopener">Privacy Notice</a>.</span></label>
-          <button id="agreement-submit" type="submit" disabled>Read &amp; Agree — Enter the research pages <span aria-hidden="true">→</span></button>
-        </form>
-        <a class="sign-out" href="/auth/logout">Sign out</a>
-      </>
-    ) : (
-      <div class="sign-in-panel">
-        <a class="google-sign-in" href="/auth/google"><span class="google-mark" aria-hidden="true">G</span> Continue with Google</a>
-        <p class="sign-in-note">You will return here after Google confirms sign-in. No account profile is created on this publication.</p>
+{!termsAccepted && (
+  <div id="agreement-gate" class="agreement-gate" role="dialog" aria-modal="true" aria-labelledby="agreement-title">
+    <section class="agreement-card">
+      <p class="gate-kicker">WELCOME TO THE GOT IT SHOPPING ECOSYSTEM</p>
+      <a class="gate-brand" href="https://gotitsuperstore.co.za/" target="_blank" rel="noopener noreferrer">GOT IT SUPERSTORE<span>SHOPPING INTELLIGENCE</span></a>
+      <h1 id="agreement-title">Research first.<br/><em>Shop with confidence.</em></h1>
+      <p class="gate-intro">Before entering the product research and buying guides, please sign in with Google, then read the site terms and privacy notice.</p>
+      <div class="gate-company">
+        <strong>Got It Superstore</strong>
+        <span><a href="https://gotitsuperstore.co.za/">gotitsuperstore.co.za</a> · CIPC registration no. <strong>2023/224652/07</strong></span>
+        <span>South Africa · Serving shoppers internationally</span>
       </div>
-    )}
-    <p class="gate-footnote">Your terms acknowledgement is remembered in this browser tab for this session only. It is not marketing consent and is not used for advertising.</p>
-  </section>
-</div>
-<script>
-  const gate = document.getElementById("agreement-gate");
-  const form = document.getElementById("agreement-form");
-  const checkbox = document.getElementById("agreement-checkbox") as HTMLInputElement | null;
-  const submit = document.getElementById("agreement-submit") as HTMLButtonElement | null;
-  const key = "gotit-shopping-intelligence-terms-v2";
-  const authenticated = gate?.getAttribute("data-authenticated") === "true";
-  let accepted = false;
-  try { accepted = sessionStorage.getItem(key) === "accepted"; } catch {}
-  if (gate && authenticated && accepted) gate.remove();
-  if (checkbox && submit) checkbox.addEventListener("change", () => { submit.disabled = !checkbox.checked; });
-  if (form && gate) form.addEventListener("submit", (event) => {
-    event.preventDefault();
-    if (!authenticated || !checkbox?.checked) return;
-    try { sessionStorage.setItem(key, "accepted"); } catch {}
-    gate.remove();
-    if (window.location.pathname === "/") window.location.assign("/insights");
-  });
-</script>
+      <p class="gate-privacy">Google sign-in is used only to confirm a successful sign-in. We request the basic OpenID sign-in scope, do not request your email or profile, and do not create a customer profile or store Google account details in our database. A short-lived secure session cookie keeps you signed in. Google and our hosting provider may process technical information as explained in the Privacy Notice.</p>
+      <nav class="gate-links" aria-label="Important information">
+        <a href="/privacy" target="_blank" rel="noopener">Privacy notice</a>
+        <a href="/terms" target="_blank" rel="noopener">Terms of use</a>
+        <a href="/about" target="_blank" rel="noopener">About us</a>
+        <a href="/services" target="_blank" rel="noopener">Services</a>
+        <a href="/contact" target="_blank" rel="noopener">Contact</a>
+      </nav>
+      {authenticated ? (
+        <>
+          <p class="signed-in" role="status">Google sign-in successful. No Google profile details are displayed on this site.</p>
+          <form id="agreement-form" action="/auth/accept" method="POST">
+            <label class="gate-check"><input name="agree" value="yes" type="checkbox" required/><span>I have read and agree to the <a href="/terms" target="_blank" rel="noopener">Terms of Use</a> and acknowledge the <a href="/privacy" target="_blank" rel="noopener">Privacy Notice</a>.</span></label>
+            <button id="agreement-submit" type="submit">Read &amp; Agree — Enter the research pages <span aria-hidden="true">→</span></button>
+          </form>
+          <a class="sign-out" href="/auth/logout">Sign out</a>
+        </>
+      ) : (
+        <div class="sign-in-panel">
+          <a class="google-sign-in" href="/auth/google"><span class="google-mark" aria-hidden="true">G</span> Continue with Google</a>
+          <p class="sign-in-note">You will return here after Google confirms sign-in. No account profile is created on this publication.</p>
+        </div>
+      )}
+      <p class="gate-footnote">Your terms acknowledgement is kept in a secure browser session for up to eight hours. It is not marketing consent and is not used for advertising.</p>
+    </section>
+  </div>
+)}
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap');
   .agreement-gate{position:fixed;inset:0;z-index:99999;overflow-y:auto;display:flex;justify-content:center;align-items:flex-start;padding:clamp(12px,3vh,24px);background:rgba(6,26,46,.94);font-family:Inter,Arial,sans-serif;color:#0E2A47}
@@ -75,7 +58,6 @@ const { authenticated = false } = Astro.props;
   .gate-check{display:flex;align-items:flex-start;gap:11px;padding:16px 0;font-size:13px;line-height:1.6;color:#344b5f}
   .gate-check input{width:19px;height:19px;flex:0 0 19px;accent-color:#00A86B;margin-top:1px}
   #agreement-submit{width:100%;border:0;border-radius:9px;padding:16px 18px;background:#0E2A47;color:white;font-weight:800;font-size:14px;cursor:pointer}
-  #agreement-submit:disabled{opacity:.45;cursor:not-allowed}
   .signed-in{padding:12px 14px;background:#e9f5ed;border-radius:8px;color:#17633e;font-size:13px;line-height:1.5}
   .google-sign-in{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;padding:15px 18px;border:1px solid #cbd5df;border-radius:9px;background:#fff;color:#24384b;text-decoration:none;font-weight:800}
   .google-mark{font:800 21px Arial,sans-serif;color:#4285f4}
