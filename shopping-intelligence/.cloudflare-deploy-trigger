@@ -1,2 +1,2 @@
-Refresh Worker deployment after switching canonical, robots and sitemap URLs to the active Cloudflare Workers hostname. No DNS or main mall changes.
-market-route-fallback=2026-12-11T21:00:00Z
+Restore the full Shopping Intelligence homepage experience on localized market routes. No DNS, secrets, Netlify, or main mall changes.
+localized-homepage-restoration=2026-12-11T21:12:00Z
