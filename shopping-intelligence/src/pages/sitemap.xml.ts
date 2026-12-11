@@ -3,7 +3,7 @@ import { getDatabase } from "../lib/db";
 
 export const prerender = false;
 
-const SITE_URL = "https://gotit-shopping-intelligence.pages.dev";
+const SITE_URL = "https://gotit-shopping-intelligence.fumbasiyabongajason.workers.dev";
 const xml = (value: string) => value.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&apos;");
 
 export const GET: APIRoute = async ({ locals }) => {
