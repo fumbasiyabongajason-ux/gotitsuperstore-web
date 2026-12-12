@@ -1,6 +1,24 @@
 [build]
   publish = "."
 
+[[redirects]]
+  from = "/intelligence"
+  to = "/intelligence/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/intelligence/"
+  to = "https://gotit-shopping-intelligence.fumbasiyabongajason.workers.dev/intelligence/"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/intelligence/*"
+  to = "https://gotit-shopping-intelligence.fumbasiyabongajason.workers.dev/intelligence/:splat"
+  status = 200
+  force = true
+
 [[headers]]
   for = "/*.html"
   [headers.values]
