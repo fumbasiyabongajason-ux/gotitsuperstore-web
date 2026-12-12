@@ -1,13 +1,5 @@
 import { defineMiddleware } from "astro:middleware";
 
-type PagesRuntimeLocals = {
-  runtime?: {
-    env?: {
-      CF_PAGES_BRANCH?: string;
-    };
-  };
-};
-
 const BASE_PATH = "/intelligence";
 
 export const onRequest = defineMiddleware(async (context, next) => {
@@ -20,8 +12,9 @@ export const onRequest = defineMiddleware(async (context, next) => {
   }
 
   const response = await next();
-  const branch = (context.locals as PagesRuntimeLocals).runtime?.env?.CF_PAGES_BRANCH;
-  if (branch && branch !== "main") {
+  const requestHost = new URL(context.request.url).hostname;
+  const isPreview = requestHost !== "gotit-shopping-intelligence.fumbasiyabongajason.workers.dev";
+  if (isPreview) {
     response.headers.set("X-Robots-Tag", "noindex, nofollow");
   }
   response.headers.set("X-Content-Type-Options", "nosniff");
