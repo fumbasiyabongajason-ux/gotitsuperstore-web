@@ -1,7 +1,4 @@
----
-const googleClientId = (Astro.locals as unknown as { runtime?: { env?: { GOOGLE_CLIENT_ID?: string } } }).runtime?.env?.GOOGLE_CLIENT_ID ?? import.meta.env.PUBLIC_GOOGLE_CLIENT_ID ?? "64661569437-93d90ckji0lrj8g32tamvpj3ebv1aktj.apps.googleusercontent.com";
----
-<div id="agreement-gate" data-google-client-id={googleClientId} class="agreement-gate" role="dialog" aria-modal="true" aria-labelledby="agreement-title">
+<div id="agreement-gate" class="agreement-gate" role="dialog" aria-modal="true" aria-labelledby="agreement-title">
   <section class="agreement-card">
     <p class="gate-kicker">WELCOME TO THE GOT IT SHOPPING ECOSYSTEM</p>
     <a class="gate-brand" href="https://gotitsuperstore.co.za/" target="_blank" rel="noopener noreferrer">GOT IT SUPERSTORE<span>SHOPPING INTELLIGENCE</span></a>
@@ -20,12 +17,7 @@ const googleClientId = (Astro.locals as unknown as { runtime?: { env?: { GOOGLE_
       <a href="/services" target="_blank" rel="noopener">Services</a>
       <a href="/contact" target="_blank" rel="noopener">Contact</a>
     </nav>
-    <div id="google-signin-section" class="google-signin-section">
-      <p class="google-signin-label">Sign in securely with Google to continue.</p>
-      <div id="google-signin-host" aria-label="Continue with Google"></div>
-      <p id="google-signin-status" class="google-signin-status" role="status" aria-live="polite">Your Google profile details are not displayed on this site.</p>
-    </div>
-    <form id="agreement-form" hidden>
+    <form id="agreement-form">
       <label class="gate-check"><input id="agreement-checkbox" type="checkbox" required/><span>I have read and agree to the <a href="/terms" target="_blank" rel="noopener">Terms of Use</a> and acknowledge the <a href="/privacy" target="_blank" rel="noopener">Privacy Notice</a>.</span></label>
       <button id="agreement-submit" type="submit" disabled>Read &amp; Agree — Enter the 50 pages <span aria-hidden="true">→</span></button>
     </form>
@@ -34,101 +26,32 @@ const googleClientId = (Astro.locals as unknown as { runtime?: { env?: { GOOGLE_
 </div>
 <script>
   const gate = document.getElementById("agreement-gate");
-  const form = document.getElementById("agreement-form") as HTMLFormElement | null;
+  const form = document.getElementById("agreement-form");
   const checkbox = document.getElementById("agreement-checkbox") as HTMLInputElement | null;
   const submit = document.getElementById("agreement-submit") as HTMLButtonElement | null;
-  const signInSection = document.getElementById("google-signin-section");
-  const signInHost = document.getElementById("google-signin-host");
-  const signInStatus = document.getElementById("google-signin-status");
-  const clientId = gate?.getAttribute("data-google-client-id") ?? "";
   const key = "gotit-shopping-intelligence-terms-v1";
-  const showAgreement = () => { if (form) form.hidden = false; if (signInSection) signInSection.hidden = true; };
-  const setStatus = (message: string) => { if (signInStatus) signInStatus.textContent = message; };
-
-  async function checkSession() {
-    try {
-      const response = await fetch("/api/auth/session", { credentials: "same-origin", cache: "no-store" });
-      const state = await response.json() as { authenticated?: boolean };
-      if (state.authenticated) {
-        let accepted = false;
-        try { accepted = sessionStorage.getItem(key) === "accepted"; } catch {}
-        if (accepted) gate?.remove();
-        else showAgreement();
-      } else {
-        if (form) form.hidden = true;
-        if (signInSection) signInSection.hidden = false;
-      }
-    } catch {}
+  let accepted = false;
+  try {
+    accepted = sessionStorage.getItem(key) === "accepted";
+  } catch {}
+  if (gate && accepted) gate.remove();
+  if (checkbox && submit) {
+    checkbox.addEventListener("change", () => { submit.disabled = !checkbox.checked; });
   }
-
-  async function acceptGoogleCredential(response: { credential?: string }) {
-    if (!response.credential) { setStatus("Google sign-in could not be completed. Please try again."); return; }
-    setStatus("Verifying your Google sign-in securely…");
-    try {
-      const result = await fetch("/api/auth/google", {
-        method: "POST",
-        credentials: "same-origin",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ credential: response.credential })
-      });
-      const data = await result.json() as { error?: string };
-      if (!result.ok) throw new Error(data.error || "Google sign-in is not ready.");
-      await checkSession();
-      if (form && !form.hidden) setStatus("Signed in. Your identity is not shown to the site operator.");
-      else setStatus("Sign-in was verified, but the session could not be confirmed. Please retry.");
-    } catch (error) {
-      setStatus(error instanceof Error ? error.message : "Google sign-in failed. Please try again.");
-    }
-  }
-
-  function initialiseGoogle() {
-    const googleApi = (window as unknown as { google?: any }).google;
-    if (!clientId || !googleApi?.accounts?.id || !signInHost) return;
-    googleApi.accounts.id.initialize({
-      client_id: clientId,
-      callback: acceptGoogleCredential,
-      auto_select: false,
-      cancel_on_tap_outside: true
-    });
-    googleApi.accounts.id.renderButton(signInHost, {
-      type: "standard", theme: "outline", size: "large",
-      text: "continue_with", shape: "rectangular", logo_alignment: "left", width: 320
+  if (form && gate) {
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (!checkbox?.checked) return;
+      try { sessionStorage.setItem(key, "accepted"); } catch {}
+      gate.remove();
+      if (window.location.pathname === "/") window.location.assign("/insights");
     });
   }
-
-  if (gate) {
-    void checkSession();
-    if (!clientId) setStatus("Google sign-in is awaiting the site's Google OAuth client ID configuration.");
-    else {
-      const gis = document.createElement("script");
-      gis.src = "https://accounts.google.com/gsi/client";
-      gis.async = true;
-      gis.defer = true;
-      gis.onload = initialiseGoogle;
-      gis.onerror = () => setStatus("Google sign-in could not load. Please try again later.");
-      document.head.append(gis);
-    }
-  }
-
-  checkbox?.addEventListener("change", () => { if (submit) submit.disabled = !checkbox.checked; });
-  form?.addEventListener("submit", (event) => {
-    event.preventDefault();
-    if (!checkbox?.checked) return;
-    void fetch("/api/auth/session", { credentials: "same-origin", cache: "no-store" })
-      .then((response) => response.json())
-      .then((state: { authenticated?: boolean }) => {
-        if (!state.authenticated) { if (form) form.hidden = true; if (signInSection) signInSection.hidden = false; setStatus("Please sign in with Google again to continue."); return; }
-        try { sessionStorage.setItem(key, "accepted"); } catch {}
-        gate?.remove();
-        if (window.location.pathname === "/") window.location.assign("/insights");
-      })
-      .catch(() => setStatus("We could not verify your session. Please try again."));
-  });
 </script>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap');
-  .agreement-gate{position:fixed;inset:0;z-index:99999;overflow-y:auto;overflow-x:hidden;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:24px;box-sizing:border-box;background:rgba(6,26,46,.94);font-family:Inter,Arial,sans-serif;color:#0E2A47}
-  .agreement-card{box-sizing:border-box;width:min(760px,100%);max-height:none;overflow:visible;flex:0 0 auto;margin:0 auto;background:#FFFDF7;border:1px solid #e9e1d3;border-radius:18px;padding:clamp(24px,5vw,48px);box-shadow:0 24px 80px #0005}
+  .agreement-gate{position:fixed;inset:0;z-index:99999;overflow-y:auto;overflow-x:hidden;display:grid;place-items:start center;align-content:start;padding:24px;background:rgba(6,26,46,.94);font-family:Inter,Arial,sans-serif;color:#0E2A47}
+  .agreement-card{width:min(760px,100%);max-height:calc(100dvh - 48px);overflow:auto;margin:auto 0;background:#FFFDF7;border:1px solid #e9e1d3;border-radius:18px;padding:clamp(24px,5vw,48px);box-shadow:0 24px 80px #0005}
   .gate-kicker{font-size:10px;font-weight:800;letter-spacing:.18em;color:#F26B1A}
   .gate-brand{display:inline-block;font-family:Poppins,sans-serif;font-weight:800;font-size:19px;letter-spacing:.06em;color:#0E2A47;text-decoration:none}
   .gate-brand span{display:block;font-family:Inter,sans-serif;font-size:9px;letter-spacing:.22em;color:#60758b}
@@ -140,11 +63,10 @@ const googleClientId = (Astro.locals as unknown as { runtime?: { env?: { GOOGLE_
   .gate-privacy{font-size:13px;line-height:1.7;color:#53687a}
   .gate-links{display:flex;gap:10px 18px;flex-wrap:wrap;margin:20px 0}
   .gate-links a,.gate-check a{color:#007d53;font-weight:700;text-decoration:underline;text-underline-offset:3px}
-  .google-signin-section{margin:20px 0;padding:16px;background:#f1f3ec;border-radius:10px}.google-signin-label{margin:0 0 12px;font-size:14px;font-weight:700;color:#0E2A47}.google-signin-status{font-size:11px;line-height:1.5;color:#60758b;margin:10px 0 0}.google-signin-section[hidden],#agreement-form[hidden]{display:none}
   .gate-check{display:flex;align-items:flex-start;gap:11px;padding:16px 0;font-size:13px;line-height:1.6;color:#344b5f}
   .gate-check input{width:19px;height:19px;flex:0 0 19px;accent-color:#00A86B;margin-top:1px}
   #agreement-submit{width:100%;border:0;border-radius:9px;padding:16px 18px;background:#0E2A47;color:white;font-weight:800;font-size:14px;cursor:pointer}
   #agreement-submit:disabled{opacity:.45;cursor:not-allowed}
   .gate-footnote{font-size:11px;color:#738292;line-height:1.5;margin-bottom:0}
-  @media(max-width:560px){.agreement-gate{padding:12px}.agreement-card{max-height:none;padding:22px;border-radius:13px}.agreement-card h1{font-size:clamp(34px,9vw,48px);line-height:1.14}}
+  @media(max-width:560px){.agreement-gate{padding:12px}.agreement-card{max-height:calc(100dvh - 24px);padding:22px;border-radius:13px}.agreement-card h1{font-size:clamp(34px,9vw,48px);line-height:1.14}}
 </style>

@@ -48,29 +48,41 @@ jobs:
         run: |
           set -u
           base="https://gotit-shopping-intelligence.fumbasiyabongajason.workers.dev"
-          echo "=== ROOT RESPONSE (no redirect following) ==="
+          echo "=== WORKER ROOT REDIRECT ==="
           root_status=$(curl -sS --max-time 30 -D /tmp/root-headers -o /tmp/root-body -w '%{http_code}' "$base/" || true)
           echo "HTTP status: ${root_status:-curl-failed}"
-          echo "--- response headers ---"
-          sed -n '1,25p' /tmp/root-headers 2>/dev/null || true
-          echo "--- response body preview ---"
-          head -c 700 /tmp/root-body 2>/dev/null || true
-          echo
-          echo "--- expected homepage title check ---"
-          if grep -Fq "Got It Shopping Intelligence | Research before you buy." /tmp/root-body 2>/dev/null; then
-            echo "EXPECTED_TITLE=present"
-          else
-            echo "EXPECTED_TITLE=missing"
+          grep -i '^location:' /tmp/root-headers || true
+          echo "=== MALL-PATH HOMEPAGE ==="
+          app_status=$(curl -sS --max-time 30 -D /tmp/app-headers -o /tmp/app-body -w '%{http_code}' "$base/intelligence/" || true)
+          echo "HTTP status: ${app_status:-curl-failed}"
+          if [ "$app_status" != "200" ] || ! grep -Fq "Got It Shopping Intelligence | Research before you buy." /tmp/app-body; then
+            echo "::error::Intelligence homepage failed at /intelligence/ or expected title is missing."
+            head -c 700 /tmp/app-body || true
+            exit 1
           fi
-          echo "=== ROOT REDIRECT CHAIN ==="
-          curl -sS -L --max-redirs 10 --max-time 45 -D /tmp/root-chain-headers -o /tmp/root-chain-body -w 'final_status=%{http_code} final_url=%{url_effective} redirects=%{num_redirects}\n' "$base/" || true
-          echo "=== ZA RESPONSE (no redirect following) ==="
-          za_status=$(curl -sS --max-time 30 -D /tmp/za-headers -o /tmp/za-body -w '%{http_code}' "$base/za/" || true)
+          echo "EXPECTED_TITLE=present"
+          echo "=== INSIGHTS PAGE ==="
+          insights_status=$(curl -sS --max-time 30 -o /tmp/insights-body -w '%{http_code}' "$base/intelligence/insights/" || true)
+          echo "HTTP status: ${insights_status:-curl-failed}"
+          if [ "$insights_status" != "200" ]; then
+            echo "::error::Insights page failed."
+            head -c 500 /tmp/insights-body || true
+            exit 1
+          fi
+          echo "=== SITEMAP ==="
+          sitemap_status=$(curl -sS --max-time 30 -o /tmp/sitemap-body -w '%{http_code}' "$base/intelligence/sitemap.xml" || true)
+          echo "HTTP status: ${sitemap_status:-curl-failed}"
+          if [ "$sitemap_status" != "200" ] || ! grep -Fq "https://gotitsuperstore.co.za/intelligence/" /tmp/sitemap-body; then
+            echo "::error::Mall-path sitemap failed or canonical host is wrong."
+            head -c 500 /tmp/sitemap-body || true
+            exit 1
+          fi
+          echo "=== SOUTH AFRICA FALLBACK ==="
+          za_status=$(curl -sS --max-time 30 -D /tmp/za-headers -o /tmp/za-body -w '%{http_code}' "$base/intelligence/za/" || true)
           echo "HTTP status: ${za_status:-curl-failed}"
-          sed -n '1,20p' /tmp/za-headers 2>/dev/null || true
-          echo "--- body preview ---"
-          head -c 350 /tmp/za-body 2>/dev/null || true
-          echo
-          echo "=== ZA REDIRECT CHAIN ==="
-          curl -sS -L --max-redirs 10 --max-time 45 -D /tmp/za-chain-headers -o /tmp/za-chain-body -w 'final_status=%{http_code} final_url=%{url_effective} redirects=%{num_redirects}\n' "$base/za/" || true
-          echo "Diagnostic capture complete; inspect status, Location headers, and response previews above."
+          grep -i '^location:' /tmp/za-headers || true
+          if [ "$za_status" != "302" ]; then
+            echo "::error::South Africa fallback did not return the expected redirect."
+            exit 1
+          fi
+          echo "Production Worker path checks complete."

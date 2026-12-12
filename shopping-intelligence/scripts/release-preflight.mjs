@@ -77,7 +77,7 @@ if (!searchConsoleRoute.includes("webmasters.readonly") && !searchConsoleRoute.i
 if (!sitemapRoute.includes("verification_status = 'verified'") || !sitemapRoute.includes("interval '7 days'")) {
   failures.push("XML sitemap must include only products with recent verified price evidence.");
 }
-if (!robotsRoute.includes("Sitemap:") || !robotsRoute.includes("Disallow: /dashboard") ||
+if (!robotsRoute.includes("Sitemap:") || !robotsRoute.includes("Disallow: /intelligence/dashboard") ||
     !robotsRoute.includes("CF_PAGES_BRANCH") || !robotsRoute.includes("Disallow: /")) {
   failures.push("Crawler directives must publish the production sitemap, block private routes and disallow preview indexing.");
 }
@@ -146,11 +146,11 @@ if (!saveEditorialRoute.includes("INSERT INTO editorial_articles") ||
     !editorialWorkerAdapter.includes("saved.article?.id")) {
   failures.push("Editorial worker must save drafts and source evidence into the public editorial pipeline.");
 }
-if (!ownerSetup.includes("DATABASE_URL") || !ownerSetup.includes("WORKER_SHARED_SECRET") || !ownerSetup.includes("intelligence.gotitsuperstore.co.za")) {
+if (!ownerSetup.includes("DATABASE_URL") || !ownerSetup.includes("WORKER_SHARED_SECRET") || !ownerSetup.includes("gotitsuperstore.co.za/intelligence/")) {
   failures.push("Final owner setup checklist must cover credentials and the selected subdomain.");
 }
-if (!customDomainGuide.includes("intelligence") ||
-    !customDomainGuide.includes("gotit-shopping-intelligence.pages.dev") ||
+if (!customDomainGuide.includes("gotitsuperstore.co.za/intelligence/") ||
+    !customDomainGuide.includes("gotit-shopping-intelligence.fumbasiyabongajason.workers.dev") ||
     !customDomainGuide.includes("Do not change or delete the root")) {
   failures.push("Custom domain handoff must preserve the existing mall DNS and document the exact Pages CNAME.");
 }
