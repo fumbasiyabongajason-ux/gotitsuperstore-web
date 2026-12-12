@@ -1,2 +1,2 @@
-Deploy the isolated Shopping Intelligence app from main, including the South Africa market-not-found fallback. Keep the original homepage and Google sign-in fix intact. No DNS, secrets, Netlify, or main mall changes.
-south-africa-market-fallback-deploy=2026-12-12T20:20:00+02:00
+Deploy Shopping Intelligence with all market-specific landing pages disabled; every market URL returns visitors to the full original homepage. Preserve Google sign-in and all other routes. No DNS, secrets, Netlify, or main mall changes.
+market-pages-disabled-deploy=2026-12-12T20:35:00+02:00
