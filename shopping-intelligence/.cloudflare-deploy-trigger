@@ -1,2 +1,2 @@
-Deploy full Shopping Intelligence homepage with all market URLs redirected to /. Astro redirect syntax corrected and build verification required. Preserve homepage and Google sign-in. No DNS, secrets, Netlify, or main mall changes.
-market-redirect-build-fix=2026-12-12T20:45:00+02:00
+Deploy Shopping Intelligence and run live production smoke tests for homepage HTTP 200 plus /za/ HTTP 302 to /. Preserve homepage and Google sign-in. No DNS, secrets, Netlify, or main mall changes.
+live-homepage-market-redirect-smoke-test=2026-12-12T21:00:00+02:00
