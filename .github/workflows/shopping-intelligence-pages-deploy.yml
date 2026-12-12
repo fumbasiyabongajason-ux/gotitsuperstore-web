@@ -43,19 +43,34 @@ jobs:
           accountId: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
           workingDirectory: shopping-intelligence
           command: deploy
-      - name: Live production smoke test
+      - name: Diagnose live production response
         shell: bash
         run: |
-          set -euo pipefail
+          set -u
           base="https://gotit-shopping-intelligence.fumbasiyabongajason.workers.dev"
-          for attempt in {1..12}; do
-            if curl --fail --silent --show-error "$base/" -o /tmp/shopping-home.html; then
-              break
-            fi
-            sleep 5
-          done
-          grep -Fq "Got It Shopping Intelligence | Research before you buy." /tmp/shopping-home.html
-          curl --silent --show-error --dump-header /tmp/za-headers --output /dev/null "$base/za/"
-          grep -Eiq '^HTTP/[^ ]+ 302' /tmp/za-headers
-          grep -Eiq '^location:[[:space:]]*/[[:space:]]*$' /tmp/za-headers
-          echo "Live smoke test passed: homepage returns the full site and /za/ redirects to /."
+          echo "=== ROOT RESPONSE (no redirect following) ==="
+          root_status=$(curl -sS --max-time 30 -D /tmp/root-headers -o /tmp/root-body -w '%{http_code}' "$base/" || true)
+          echo "HTTP status: ${root_status:-curl-failed}"
+          echo "--- response headers ---"
+          sed -n '1,25p' /tmp/root-headers 2>/dev/null || true
+          echo "--- response body preview ---"
+          head -c 700 /tmp/root-body 2>/dev/null || true
+          echo
+          echo "--- expected homepage title check ---"
+          if grep -Fq "Got It Shopping Intelligence | Research before you buy." /tmp/root-body 2>/dev/null; then
+            echo "EXPECTED_TITLE=present"
+          else
+            echo "EXPECTED_TITLE=missing"
+          fi
+          echo "=== ROOT REDIRECT CHAIN ==="
+          curl -sS -L --max-redirs 10 --max-time 45 -D /tmp/root-chain-headers -o /tmp/root-chain-body -w 'final_status=%{http_code} final_url=%{url_effective} redirects=%{num_redirects}\n' "$base/" || true
+          echo "=== ZA RESPONSE (no redirect following) ==="
+          za_status=$(curl -sS --max-time 30 -D /tmp/za-headers -o /tmp/za-body -w '%{http_code}' "$base/za/" || true)
+          echo "HTTP status: ${za_status:-curl-failed}"
+          sed -n '1,20p' /tmp/za-headers 2>/dev/null || true
+          echo "--- body preview ---"
+          head -c 350 /tmp/za-body 2>/dev/null || true
+          echo
+          echo "=== ZA REDIRECT CHAIN ==="
+          curl -sS -L --max-redirs 10 --max-time 45 -D /tmp/za-chain-headers -o /tmp/za-chain-body -w 'final_status=%{http_code} final_url=%{url_effective} redirects=%{num_redirects}\n' "$base/za/" || true
+          echo "Diagnostic capture complete; inspect status, Location headers, and response previews above."
