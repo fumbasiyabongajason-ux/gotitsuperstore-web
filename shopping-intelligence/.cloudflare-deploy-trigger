@@ -1,2 +1,2 @@
-Deploy the repository's restored original Shopping Intelligence homepage from main, including the Google sign-in client ID fallback fix. Keep the localized market route unchanged. No DNS, secrets, Netlify, or main mall changes.
-original-homepage-and-google-fix-deploy=2026-12-12T20:06:00+02:00
+Deploy the isolated Shopping Intelligence app from main, including the South Africa market-not-found fallback. Keep the original homepage and Google sign-in fix intact. No DNS, secrets, Netlify, or main mall changes.
+south-africa-market-fallback-deploy=2026-12-12T20:20:00+02:00
