@@ -1,15 +1,10 @@
 import { neon } from "@neondatabase/serverless";
+import { env as cloudflareEnv } from "cloudflare:workers";
 
-type CloudflareLocals = {
-  runtime?: {
-    env?: {
-      DATABASE_URL?: string;
-    };
-  };
-};
+type RuntimeEnv = { DATABASE_URL?: string };
 
-export function getDatabase(locals: unknown) {
-  const runtimeConnection = (locals as CloudflareLocals).runtime?.env?.DATABASE_URL;
+export function getDatabase(_locals?: unknown) {
+  const runtimeConnection = (cloudflareEnv as unknown as RuntimeEnv).DATABASE_URL;
   const buildConnection = (globalThis as typeof globalThis & { process?: { env?: Record<string, string | undefined> } }).process?.env?.DATABASE_URL;
   const connectionString = runtimeConnection ?? buildConnection;
   if (!connectionString) {
