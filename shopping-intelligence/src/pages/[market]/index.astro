@@ -1,10 +1,4 @@
-// Market-specific landing pages are intentionally disabled.
-// Keep the full Shopping Intelligence homepage as the single entry point.
+---
 export const prerender = false;
-return new Response(null, {
-  status: 302,
-  headers: {
-    Location: "/",
-    "Cache-Control": "no-store"
-  }
-});
+return Astro.redirect("/", 302);
+---
