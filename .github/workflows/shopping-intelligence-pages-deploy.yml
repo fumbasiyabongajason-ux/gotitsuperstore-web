@@ -57,5 +57,5 @@ jobs:
           grep -Fq "Got It Shopping Intelligence | Research before you buy." /tmp/shopping-home.html
           curl --silent --show-error --dump-header /tmp/za-headers --output /dev/null "$base/za/"
           grep -Eiq '^HTTP/[^ ]+ 302' /tmp/za-headers
-          grep -Eiq '^location: /\r? /tmp/za-headers
+          grep -Eiq '^location:[[:space:]]*/[[:space:]]*$' /tmp/za-headers
           echo "Live smoke test passed: homepage returns the full site and /za/ redirects to /."
