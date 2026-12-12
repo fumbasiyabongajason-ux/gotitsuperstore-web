@@ -9,6 +9,11 @@ try {
   const rows = await sql`SELECT country_code, country_name, locale, currency_code FROM markets WHERE country_code = ${marketCode} AND is_active = true LIMIT 1`;
   market = rows[0] ?? null;
 } catch { return new Response("Shopping market is temporarily unavailable", { status: 503 }); }
+// Keep the South African storefront reachable if the production database's market
+// directory is temporarily out of sync with the canonical market seed.
+if (!market && marketCode === "ZA") {
+  market = { country_code: "ZA", country_name: "South Africa", locale: "en-ZA", currency_code: "ZAR" };
+}
 if (!market) return new Response("Market not found", { status: 404 });
 const canonical = new URL(`/${marketCode.toLowerCase()}/`, Astro.site ?? Astro.url).toString();
 ---
