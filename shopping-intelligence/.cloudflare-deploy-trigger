@@ -2,3 +2,5 @@ Deploy Shopping Intelligence and capture root and /za/ HTTP status, redirect cha
 market-route-isolated=2026-12-12T21:45:00+02:00
 
 Mount the public app under /intelligence/ and verify its mall-domain path after deploy.
+
+Redeploy after Astro Cloudflare runtime compatibility fix.
