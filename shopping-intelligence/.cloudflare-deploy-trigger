@@ -1,2 +1,2 @@
-Deploy the repository's restored original Shopping Intelligence homepage from main. Keep the localized market route unchanged. No DNS, secrets, Netlify, or main mall changes.
-original-homepage-deploy=2026-12-11T23:09:00+02:00
+Deploy the repository's restored original Shopping Intelligence homepage from main, including the Google sign-in client ID fallback fix. Keep the localized market route unchanged. No DNS, secrets, Netlify, or main mall changes.
+original-homepage-and-google-fix-deploy=2026-12-12T20:06:00+02:00
