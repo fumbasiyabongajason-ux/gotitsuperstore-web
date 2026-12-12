@@ -43,3 +43,19 @@ jobs:
           accountId: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
           workingDirectory: shopping-intelligence
           command: deploy
+      - name: Live production smoke test
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="https://gotit-shopping-intelligence.fumbasiyabongajason.workers.dev"
+          for attempt in {1..12}; do
+            if curl --fail --silent --show-error "$base/" -o /tmp/shopping-home.html; then
+              break
+            fi
+            sleep 5
+          done
+          grep -Fq "Got It Shopping Intelligence | Research before you buy." /tmp/shopping-home.html
+          curl --silent --show-error --dump-header /tmp/za-headers --output /dev/null "$base/za/"
+          grep -Eiq '^HTTP/[^ ]+ 302' /tmp/za-headers
+          grep -Eiq '^location: /\r? /tmp/za-headers
+          echo "Live smoke test passed: homepage returns the full site and /za/ redirects to /."
