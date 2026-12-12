@@ -78,10 +78,10 @@ if (!sitemapRoute.includes("verification_status = 'verified'") || !sitemapRoute.
   failures.push("XML sitemap must include only products with recent verified price evidence.");
 }
 if (!robotsRoute.includes("Sitemap:") || !robotsRoute.includes("Disallow: /intelligence/dashboard") ||
-    !robotsRoute.includes("CF_PAGES_BRANCH") || !robotsRoute.includes("Disallow: /")) {
+    !robotsRoute.includes("gotit-shopping-intelligence.fumbasiyabongajason.workers.dev") || !robotsRoute.includes("Disallow: /")) {
   failures.push("Crawler directives must publish the production sitemap, block private routes and disallow preview indexing.");
 }
-if (!middleware.includes("CF_PAGES_BRANCH") || !middleware.includes('response.headers.set("X-Robots-Tag", "noindex, nofollow")')) {
+if (!middleware.includes("gotit-shopping-intelligence.fumbasiyabongajason.workers.dev") || !middleware.includes('response.headers.set("X-Robots-Tag", "noindex, nofollow")')) {
   failures.push("Preview deployments must receive a noindex response header.");
 }
 if (!homepage.includes('<link rel="canonical" href={canonical} />')) {

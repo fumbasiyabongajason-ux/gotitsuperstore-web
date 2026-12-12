@@ -1,9 +1,10 @@
 import type { APIRoute } from "astro";
+import { env as cloudflareEnv } from "cloudflare:workers";
 
 type RuntimeEnv = { AUTH_SESSION_SECRET?: string };
 
-function envOf(locals: unknown): RuntimeEnv {
-  return ((locals as { runtime?: { env?: RuntimeEnv } }).runtime?.env ?? {});
+function envOf(_locals: unknown): RuntimeEnv {
+  return cloudflareEnv as unknown as RuntimeEnv;
 }
 
 function decodeBase64url(value: string): Uint8Array {

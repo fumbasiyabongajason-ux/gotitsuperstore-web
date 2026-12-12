@@ -1,13 +1,11 @@
 import type { APIRoute } from "astro";
 
-type PagesLocals = { runtime?: { env?: { CF_PAGES_BRANCH?: string } } };
 export const prerender = false;
 
 const SITE_URL = "https://gotitsuperstore.co.za/intelligence";
 
-export const GET: APIRoute = async ({ locals }) => {
-  const branch = (locals as PagesLocals).runtime?.env?.CF_PAGES_BRANCH;
-  const isPreview = Boolean(branch && branch !== "main");
+export const GET: APIRoute = async ({ url }) => {
+  const isPreview = url.hostname !== "gotit-shopping-intelligence.fumbasiyabongajason.workers.dev";
   const body = [
     "User-agent: *",
     isPreview ? "Disallow: /" : "Allow: /intelligence/",
