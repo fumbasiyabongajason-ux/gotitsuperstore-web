@@ -208,6 +208,8 @@ a { color: var(--navy); text-decoration: none; }
 .nav-links { display: flex; gap: 24px; font-size: 14px; font-weight: 600; }
 .nav-links a { color: var(--ink-soft); transition: color 0.2s; }
 .nav-links a:hover { color: var(--orange); }
+.intelligence-office-btn { white-space: nowrap; font-size: 13px; padding: 10px 17px; }
+.intelligence-office-btn[hidden] { display: none !important; }
 
 /* ============== BUTTONS ============== */
 .btn {
@@ -1750,6 +1752,7 @@ html, body {
       <a href="index.html#about">About</a>
       <a href="index.html#contact">Contact</a>
     </div>
+    <a id="intelligence-office-link" class="btn btn-primary intelligence-office-btn" href="/intelligence/" hidden>Intelligence Office</a>
   </div>
 </nav>
 
@@ -2612,6 +2615,22 @@ html, body {
       return orig.apply(this, arguments);
     };
   }
+})();
+</script>
+
+<script>
+/* Show the Intelligence Office shortcut only after the existing mall login.
+   This is navigation visibility only; the Intelligence server enforces its own
+   protected operations independently. */
+(function () {
+  var link = document.getElementById('intelligence-office-link');
+  if (!link) return;
+  try {
+    var session = JSON.parse(localStorage.getItem('gotit_session') || 'null');
+    if (session && typeof session.email === 'string' && session.email.trim()) {
+      link.hidden = false;
+    }
+  } catch (e) {}
 })();
 </script>
 
