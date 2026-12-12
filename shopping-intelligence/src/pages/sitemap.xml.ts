@@ -3,12 +3,13 @@ import { getDatabase } from "../lib/db";
 
 export const prerender = false;
 
-const SITE_URL = "https://gotit-shopping-intelligence.fumbasiyabongajason.workers.dev";
+const SITE_URL = "https://gotitsuperstore.co.za";
+const BASE_PATH = "/intelligence";
 const xml = (value: string) => value.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&apos;");
 
 export const GET: APIRoute = async ({ locals }) => {
   const fixedPaths = ["/", "/about/", "/services/", "/contact/", "/insights/", "/affiliate-disclosure/", "/privacy/", "/terms/"];
-  const entries = fixedPaths.map((path) => `<url><loc>${xml(new URL(path, SITE_URL).toString())}</loc></url>`);
+  const entries = fixedPaths.map((path) => `<url><loc>${xml(new URL(`${BASE_PATH}${path}`, SITE_URL).toString())}</loc></url>`);
   try {
     const sql = getDatabase(locals);
     const products = await sql`
@@ -21,7 +22,7 @@ export const GET: APIRoute = async ({ locals }) => {
         AND po.observed_at >= now() - interval '7 days'
     `;
     for (const product of products) {
-      const loc = new URL(`/${String(product.country_code).toLowerCase()}/products/${product.id}`, SITE_URL).toString();
+      const loc = new URL(`${BASE_PATH}/${String(product.country_code).toLowerCase()}/products/${product.id}/`, SITE_URL).toString();
       entries.push(`<url><loc>${xml(loc)}</loc></url>`);
     }
     const articles = await sql`
@@ -43,7 +44,7 @@ export const GET: APIRoute = async ({ locals }) => {
       ORDER BY a.published_at DESC
     `;
     for (const article of articles) {
-      const loc = new URL(`/insights/${article.slug}/`, SITE_URL).toString();
+      const loc = new URL(`${BASE_PATH}/insights/${article.slug}/`, SITE_URL).toString();
       const lastmod = article.updated_at ? new Date(article.updated_at).toISOString() : null;
       entries.push(`<url><loc>${xml(loc)}</loc>${lastmod ? `<lastmod>${lastmod}</lastmod>` : ""}</url>`);
     }
