@@ -10,3 +10,6 @@ release=2026-12-12T21:52:00Z
 
 Redeploy verified terms gate fix: reveal Read & Agree only after checkbox; remove 50-pages wording.
 release=2026-12-13T05:24:00Z
+
+Redeploy verified checkbox-driven Read & Continue gate and matching release preflight.
+release=2026-12-13T08:20:00+02:00
