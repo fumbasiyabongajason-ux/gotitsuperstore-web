@@ -108,6 +108,7 @@ const contactPage = await read("src/pages/contact.astro");
 const privacyPage = await read("src/pages/privacy.astro");
 const termsPage = await read("src/pages/terms.astro");
 const agreementGate = await read("src/components/AgreementGate.astro");
+const agreementScript = await read("src/scripts/agreement-gate.ts");
 const saveEditorialRoute = await read("src/pages/api/worker/save-editorial.ts");
 const editorialWorkerAdapter = await read("worker/src/adapters/editorial.mjs");
 const customDomainGuide = await read("CUSTOM_DOMAIN_SETUP.md");
@@ -122,7 +123,7 @@ if (![aboutPage, servicesPage, contactPage, privacyPage, termsPage].every((page)
 if (!aboutPage.includes("Got It Superstore") || !aboutPage.includes("gotitsuperstore.co.za") || !aboutPage.includes("2023/224652/07") || aboutPage.includes("Siyabonga Fumba")) {
   failures.push("The About company-details page must retain Got It Superstore, its website and CIPC registration number without the personal name.");
 }
-if (!homepage.includes("<AgreementGate />") || !insightsIndex.includes("<AgreementGate />") || !insightsArticle.includes("<AgreementGate />") || !agreementGate.includes(">Continue <span") || !agreementGate.includes("sessionStorage")) {
+if (!homepage.includes("<AgreementGate />") || !insightsIndex.includes("<AgreementGate />") || !insightsArticle.includes("<AgreementGate />") || !agreementGate.includes(">Continue <span") || !agreementGate.includes('import "../scripts/agreement-gate.ts"') || !agreementScript.includes("sessionStorage")) {
   failures.push("The welcome and all 50 research article routes must use the session-based terms acknowledgement gate.");
 }
 if (!privacyPage.includes("POPIA") || !privacyPage.includes("GDPR") || !privacyPage.includes("CCPA/CPRA") || !privacyPage.includes("Information Officer")) {
