@@ -24,10 +24,11 @@
     <p class="gate-footnote">Your acceptance is remembered in this browser tab for this session only. It is not marketing consent and is not used for advertising.</p>
   </section>
 </div>
-<script>
+<script is:inline>
+  (() => {
   const gate = document.getElementById("agreement-gate");
   const form = document.getElementById("agreement-form");
-  const checkbox = document.getElementById("agreement-checkbox") as HTMLInputElement | null;
+  const checkbox = document.getElementById("agreement-checkbox");
   const key = "gotit-shopping-intelligence-terms-v1";
   let accepted = false;
   try {
@@ -43,6 +44,7 @@
       window.location.assign("/intelligence/insights/");
     });
   }
+  })();
 </script>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap');
