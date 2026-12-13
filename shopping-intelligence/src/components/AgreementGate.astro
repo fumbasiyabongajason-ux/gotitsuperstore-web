@@ -17,7 +17,7 @@
       <a href="/services" target="_blank" rel="noopener">Services</a>
       <a href="/contact" target="_blank" rel="noopener">Contact</a>
     </nav>
-    <form id="agreement-form">
+    <form id="agreement-form" action="/intelligence/insights/?agreement=accepted" method="get">
       <label class="gate-check"><input id="agreement-checkbox" type="checkbox" required/><span>I have read and agree to the <a href="/terms" target="_blank" rel="noopener">Terms of Use</a> and acknowledge the <a href="/privacy" target="_blank" rel="noopener">Privacy Notice</a>.</span></label>
       <button id="agreement-submit" type="submit">Continue <span aria-hidden="true">→</span></button>
     </form>
@@ -31,8 +31,14 @@
   const checkbox = document.getElementById("agreement-checkbox");
   const key = "gotit-shopping-intelligence-terms-v1";
   let accepted = false;
+  const params = new URLSearchParams(window.location.search);
+  if (params.get("agreement") === "accepted") {
+    try { sessionStorage.setItem(key, "accepted"); } catch {}
+    accepted = true;
+    window.history.replaceState(null, "", window.location.pathname);
+  }
   try {
-    accepted = sessionStorage.getItem(key) === "accepted";
+    accepted = accepted || sessionStorage.getItem(key) === "accepted";
   } catch {}
   if (gate && accepted) gate.remove();
   if (form && gate) {
@@ -41,7 +47,7 @@
       if (!checkbox?.checked) return;
       try { sessionStorage.setItem(key, "accepted"); } catch {}
       gate.remove();
-      window.location.assign("/intelligence/insights/");
+      window.location.assign("/intelligence/insights/?agreement=accepted");
     });
   }
   })();
