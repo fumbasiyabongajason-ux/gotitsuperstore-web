@@ -15,3 +15,5 @@ Redeploy verified checkbox-driven Read & Continue gate and matching release pref
 release=2026-12-13T08:20:00+02:00
 Redeploy Continue button fix: remove disabled state; CSS reveals active Continue only after checkbox.
 release=2026-12-13T13:30:00+02:00
+
+Agreement gate route and welcome-panel correction: 03270bc6faed0a4be4e8e7fa48a628a943356fa4
