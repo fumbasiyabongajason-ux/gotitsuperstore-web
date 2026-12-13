@@ -39,3 +39,7 @@ release=2026-12-13T19:55:00Z
 
 Fix agreement POST runtime 500: direct Set-Cookie session header and explicit 303 response.
 release=2026-12-13T22:40:00+02:00
+
+
+Release preflight updated for direct session-cookie response.
+release=2026-12-13T22:45:00+02:00
