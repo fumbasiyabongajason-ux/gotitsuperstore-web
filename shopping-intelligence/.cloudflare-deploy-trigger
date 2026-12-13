@@ -22,3 +22,6 @@ Redeploy agreement gate inline submit-handler fix: 3c8b24e1616a6c0e73276aed021ec
 
 Redeploy agreement gate with native form fallback to insights route and session acceptance handoff.
 release=2026-12-13T20:55:00+02:00
+
+Redeploy agreement gate hidden acceptance marker for native GET form fallback.
+release=2026-12-13T21:00:00+02:00
