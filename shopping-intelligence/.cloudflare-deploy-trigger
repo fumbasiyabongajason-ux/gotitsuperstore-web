@@ -7,3 +7,6 @@ Redeploy after Astro Cloudflare runtime compatibility fix.
 
 Deploy verified build with public terms-only gate and production crawler directives.
 release=2026-12-12T21:52:00Z
+
+Redeploy verified terms gate fix: reveal Read & Agree only after checkbox; remove 50-pages wording.
+release=2026-12-13T05:24:00Z
