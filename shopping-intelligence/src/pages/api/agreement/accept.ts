@@ -2,25 +2,28 @@ import type { APIRoute } from "astro";
 
 export const prerender = false;
 
-export const POST: APIRoute = async ({ request, cookies, url }) => {
-  let form: FormData;
+export const POST: APIRoute = async ({ request, url }) => {
   try {
-    form = await request.formData();
+    const form = await request.formData();
+    if (form.get("accepted") !== "yes") {
+      return new Response("Please confirm the terms and privacy notice before continuing.", {
+        status: 400,
+        headers: { "Cache-Control": "no-store" }
+      });
+    }
+
+    // Set the browser-session cookie directly on the redirect response. This avoids
+    // adapter-specific cookie serialization and keeps consent scoped to this session.
+    const headers = new Headers({
+      "Location": "/intelligence/insights/",
+      "Cache-Control": "no-store",
+      "Set-Cookie": "gotit_shopping_agreement=accepted; Path=/intelligence; HttpOnly; Secure; SameSite=Lax"
+    });
+    return new Response(null, { status: 303, headers });
   } catch {
-    return new Response("A valid agreement form is required.", { status: 400 });
+    return new Response("Agreement submission could not be processed. Please try again.", {
+      status: 400,
+      headers: { "Cache-Control": "no-store" }
+    });
   }
-
-  if (form.get("accepted") !== "yes") {
-    return new Response("Please confirm the terms and privacy notice before continuing.", { status: 400 });
-  }
-
-  // No expires or maxAge: this is a browser-session cookie, not persistent consent.
-  cookies.set("gotit_shopping_agreement", "accepted", {
-    httpOnly: true,
-    secure: url.protocol === "https:",
-    sameSite: "lax",
-    path: "/intelligence"
-  });
-
-  return Response.redirect(new URL("/intelligence/insights/", url), 303);
 };
