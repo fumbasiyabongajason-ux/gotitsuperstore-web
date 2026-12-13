@@ -28,3 +28,6 @@ release=2026-12-13T21:00:00+02:00
 
 Fix agreement gate CSP conflict by loading its handler as a same-origin bundled script (inline scripts are blocked by middleware CSP).
 release=2026-12-13T21:15:00+02:00
+
+Update release preflight to assert the external CSP-compatible agreement handler is present.
+release=2026-12-13T21:20:00+02:00
