@@ -25,3 +25,6 @@ release=2026-12-13T20:55:00+02:00
 
 Redeploy agreement gate hidden acceptance marker for native GET form fallback.
 release=2026-12-13T21:00:00+02:00
+
+Fix agreement gate CSP conflict by loading its handler as a same-origin bundled script (inline scripts are blocked by middleware CSP).
+release=2026-12-13T21:15:00+02:00
