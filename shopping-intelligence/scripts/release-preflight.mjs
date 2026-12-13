@@ -122,7 +122,7 @@ if (![aboutPage, servicesPage, contactPage, privacyPage, termsPage].every((page)
 if (!aboutPage.includes("Got It Superstore") || !aboutPage.includes("gotitsuperstore.co.za") || !aboutPage.includes("2023/224652/07") || aboutPage.includes("Siyabonga Fumba")) {
   failures.push("The About company-details page must retain Got It Superstore, its website and CIPC registration number without the personal name.");
 }
-if (!homepage.includes("<AgreementGate />") || !insightsIndex.includes("<AgreementGate />") || !insightsArticle.includes("<AgreementGate />") || !agreementGate.includes("Read &amp; Agree") || !agreementGate.includes("sessionStorage")) {
+if (!homepage.includes("<AgreementGate />") || !insightsIndex.includes("<AgreementGate />") || !insightsArticle.includes("<AgreementGate />") || !agreementGate.includes("Read &amp; Continue") || !agreementGate.includes("sessionStorage")) {
   failures.push("The welcome and all 50 research article routes must use the session-based terms acknowledgement gate.");
 }
 if (!privacyPage.includes("POPIA") || !privacyPage.includes("GDPR") || !privacyPage.includes("CCPA/CPRA") || !privacyPage.includes("Information Officer")) {
