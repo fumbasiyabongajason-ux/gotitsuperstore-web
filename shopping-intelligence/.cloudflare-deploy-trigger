@@ -35,3 +35,7 @@ release=2026-12-13T21:20:00+02:00
 
 Deploy server-side agreement acceptance: POST checkbox validation, HttpOnly session cookie, and server-rendered gate checks on homepage, Insights index, and articles.
 release=2026-12-13T19:55:00Z
+
+
+Fix agreement POST runtime 500: direct Set-Cookie session header and explicit 303 response.
+release=2026-12-13T22:40:00+02:00
