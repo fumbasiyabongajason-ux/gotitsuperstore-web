@@ -69,3 +69,6 @@ release=2026-12-19T15:20:00+02:00
 
 Release preflight aligned: privacy gate restored, receptionist remains removed.
 release=2026-12-19T15:35:00+02:00
+
+Redeploy restored privacy gate after correcting duplicate dynamic-route prerender declarations.
+release=2026-12-19T15:45:00+02:00
