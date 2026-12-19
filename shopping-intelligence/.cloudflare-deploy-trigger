@@ -63,3 +63,6 @@ release=2026-12-19T14:10:00+02:00
 
 Restore Intelligence homepage without receptionist or receptionist privacy/terms gate. Remove receptionist API/client and gate component/acceptance endpoint; keep public Privacy and Terms pages available. Do not touch Got It Superstore main mall.
 release=2026-12-19T15:00:00+02:00
+
+Restore the server-side privacy acknowledgement gate only. Receptionist remains removed. Gate applies to homepage and Insights; checkbox required, POST validation, HttpOnly session cookie. No main mall changes.
+release=2026-12-19T15:20:00+02:00
