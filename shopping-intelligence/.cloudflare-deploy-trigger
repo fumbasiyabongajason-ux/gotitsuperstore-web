@@ -52,3 +52,6 @@ release=2026-12-19T12:00:00+02:00
 
 Redeploy merged PR #8: bundle receptionist TypeScript client handler through Astro; no other application files changed.
 release=2026-12-19T12:00:00+02:00
+
+Redeploy exact current homepage bundle with Got It Receptionist restored; remove Research navigation link only. Preserve gate, Insights layout, side-line fix, all other app files, and main mall.
+release=2026-12-19T13:55:00+02:00
