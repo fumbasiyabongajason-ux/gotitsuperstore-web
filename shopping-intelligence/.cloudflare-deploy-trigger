@@ -49,3 +49,6 @@ release=2026-12-19T12:48:00+02:00
 
 Redeploy narrowly scoped receptionist script-loading and versioned privacy-agreement gate fix; preserve existing Insights overflow correction and all main mall files.
 release=2026-12-19T12:00:00+02:00
+
+Redeploy merged PR #8: bundle receptionist TypeScript client handler through Astro; no other application files changed.
+release=2026-12-19T12:00:00+02:00
