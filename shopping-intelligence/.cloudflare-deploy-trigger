@@ -55,3 +55,7 @@ release=2026-12-19T12:00:00+02:00
 
 Redeploy exact current homepage bundle with Got It Receptionist restored; remove Research navigation link only. Preserve gate, Insights layout, side-line fix, all other app files, and main mall.
 release=2026-12-19T13:55:00+02:00
+
+
+Redeploy focused receptionist module-loading correction. Preserve the existing server-side HttpOnly privacy agreement gate, all Insights styling and all main mall files.
+release=2026-12-19T14:10:00+02:00
