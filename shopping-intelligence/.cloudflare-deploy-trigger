@@ -74,3 +74,5 @@ Redeploy restored privacy gate after correcting duplicate dynamic-route prerende
 release=2026-12-19T15:45:00+02:00
 
 privacy-gate-cookie-v3-2026-12-19T12:56:00Z
+
+privacy-gate-cookie-v4-force-fresh-session-2026-12-19T15:48:00+02:00
