@@ -17,7 +17,7 @@ export const POST: APIRoute = async ({ request, url }) => {
     const headers = new Headers({
       "Location": "/intelligence/insights/",
       "Cache-Control": "no-store",
-      "Set-Cookie": "gotit_shopping_agreement_v3=accepted; Path=/intelligence; HttpOnly; Secure; SameSite=Lax"
+      "Set-Cookie": "gotit_shopping_agreement_v4=accepted; Path=/intelligence; HttpOnly; Secure; SameSite=Lax"
     });
     return new Response(null, { status: 303, headers });
   } catch {
