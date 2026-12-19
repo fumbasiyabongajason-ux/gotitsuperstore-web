@@ -1,7 +1,5 @@
 ---
-import AgreementGate from "../components/AgreementGate.astro";
 export const prerender = false;
-const showAgreementGate = Astro.cookies.get("gotit_shopping_agreement_v2")?.value !== "accepted";
 const canonical = new URL("/", Astro.site ?? Astro.url).toString();
 ---
 <!doctype html>
@@ -21,7 +19,6 @@ const canonical = new URL("/", Astro.site ?? Astro.url).toString();
   <title>Got It Shopping Intelligence | Research before you buy.</title>
 </head>
 <body>
-  {showAgreementGate && <AgreementGate />}
   <header>
     <a href="/" class="brand">GOT IT <span>SHOPPING INTELLIGENCE</span></a>
     <nav aria-label="Main navigation">
@@ -33,26 +30,6 @@ const canonical = new URL("/", Astro.site ?? Astro.url).toString();
       <p class="eyebrow">INDEPENDENT SHOPPING RESEARCH · SOUTH AFRICA AND BEYOND</p>
       <h1>Understand the product.<br /><span>Shop with better information.</span></h1>
       <p class="intro">We research products, explain model differences, follow shopping developments and publish practical buying guides using publicly available web sources. When current evidence allows it, we also compare the exact same product across stores.</p>
-      <section class="receptionist" aria-labelledby="receptionist-title">
-        <div class="receptionist-heading">
-          <span class="receptionist-mark" aria-hidden="true">GI</span>
-          <div><p class="receptionist-kicker">GOT IT RECEPTION DESK</p><h2 id="receptionist-title">How can I help you shop smarter?</h2><p>Ask about the 50 Got It Superstore retailers, products, store locations, delivery policies or evidence-based comparisons.</p></div>
-        </div>
-        <div id="receptionist-messages" class="receptionist-messages" role="log" aria-live="polite" aria-relevant="additions">
-          <article class="receptionist-message assistant"><strong>Got It Receptionist</strong><p>Welcome! I can help you understand the stores in the Got It Superstore mall, research products, and compare like-for-like offers when reliable current evidence is available. I’ll stay focused on Got It Superstore and Shopping Intelligence.</p></article>
-        </div>
-        <div class="receptionist-prompts" aria-label="Example questions">
-          <button type="button" data-prompt="Where is Etsy based, and what does it sell?">Where is Etsy based?</button>
-          <button type="button" data-prompt="Compare the same iPhone model on Amazon and Takealot in South Africa. What evidence is available?">Compare Amazon and Takealot</button>
-          <button type="button" data-prompt="What is Booking.com, and is it an operating online travel platform?">About Booking.com</button>
-        </div>
-        <form id="receptionist-form" class="receptionist-form">
-          <label class="sr-only" for="receptionist-question">Ask the Got It Receptionist</label>
-          <textarea id="receptionist-question" name="question" rows="2" maxlength="2000" placeholder="Ask about a Got It store, product or comparison…" required></textarea>
-          <button id="receptionist-send" type="submit">Ask receptionist <span aria-hidden="true">→</span></button>
-        </form>
-        <p id="receptionist-status" class="receptionist-status" role="status" aria-live="polite">Focused exclusively on Got It Shopping Intelligence and the 50 stores in Got It Superstore. Current price checks require verifiable retailer evidence.</p>
-      </section>
       <div class="trust-row"><span>Exact product matching</span><span>Verified retailer evidence</span><span>Clear comparison methodology</span></div>
     </section>
 
@@ -103,7 +80,6 @@ const canonical = new URL("/", Astro.site ?? Astro.url).toString();
     <p><strong>Got It Shopping Intelligence</strong> is operated by <strong>Got It Superstore</strong> · <a href="https://gotitsuperstore.co.za/">gotitsuperstore.co.za</a> · CIPC registration no. 2023/224652/07.</p>
     <p>Independent product and retailer research. Retailers remain responsible for sales, payment, delivery, returns and warranties. © 2026 Got It Superstore. Contact: <a href="https://gotitsuperstore.co.za/index.html#contact">existing contact form</a> · Response time 24–48 hours, Monday–Friday.</p>
   </footer>
-  <script src="../scripts/receptionist.ts"></script>
 </body>
 </html>
 <style>
