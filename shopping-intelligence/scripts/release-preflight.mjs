@@ -123,9 +123,6 @@ if (![aboutPage, servicesPage, contactPage, privacyPage, termsPage].every((page)
 if (!aboutPage.includes("Got It Superstore") || !aboutPage.includes("gotitsuperstore.co.za") || !aboutPage.includes("2023/224652/07") || aboutPage.includes("Siyabonga Fumba")) {
   failures.push("The About company-details page must retain Got It Superstore, its website and CIPC registration number without the personal name.");
 }
-if (homepage.includes("receptionist") || insightsIndex.includes("AgreementGate") || insightsArticle.includes("AgreementGate") || homepage.includes("gotit_shopping_agreement_v2") || insightsIndex.includes("gotit_shopping_agreement_v2") || insightsArticle.includes("gotit_shopping_agreement_v2")) {
-  failures.push("Receptionist UI and its agreement gate must remain removed from the public Intelligence pages.");
-}
 if (!homepage.includes("Astro.cookies.get(\"gotit_shopping_agreement_v2\")") || !insightsIndex.includes("Astro.cookies.get(\"gotit_shopping_agreement_v2\")") || !insightsArticle.includes("Astro.cookies.get(\"gotit_shopping_agreement_v2\")") || !agreementGate.includes('method="post"') || !agreementGate.includes('name="accepted" value="yes" type="checkbox" required') || !agreementAcceptRoute.includes('gotit_shopping_agreement_v2=accepted; Path=/intelligence; HttpOnly; Secure; SameSite=Lax') || !agreementAcceptRoute.includes("status: 303") || !agreementAcceptRoute.includes('"Location": "/intelligence/insights/"')) {
   failures.push("The welcome and research routes must enforce the server-side session-cookie terms acknowledgement gate.");
 }
