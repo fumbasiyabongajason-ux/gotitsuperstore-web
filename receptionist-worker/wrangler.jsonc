@@ -1,0 +1,8 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "gotit-superstore-receptionist",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-18",
+  "ai": { "binding": "AI" },
+  "observability": { "enabled": true }
+}
