@@ -1,6 +1,5 @@
 ---
 import AgreementGate from "../components/AgreementGate.astro";
-export const prerender = false;
 const showAgreementGate = Astro.cookies.get("gotit_shopping_agreement_v2")?.value !== "accepted";
 export const prerender = false;
 const canonical = new URL("/", Astro.site ?? Astro.url).toString();
