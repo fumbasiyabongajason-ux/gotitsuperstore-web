@@ -43,3 +43,6 @@ release=2026-12-13T22:40:00+02:00
 
 Release preflight updated for direct session-cookie response.
 release=2026-12-13T22:45:00+02:00
+
+Deploy scoped Got It Reception Desk UI and API endpoint, replace homepage article search, and apply mobile horizontal-overflow fixes on Intelligence Insights and Terms. Keep Got It Superstore mall untouched. OPENAI_API_KEY will be configured separately as a Worker Secret after owner setup.
+release=2026-12-19T12:48:00+02:00
