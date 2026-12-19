@@ -66,3 +66,6 @@ release=2026-12-19T15:00:00+02:00
 
 Restore the server-side privacy acknowledgement gate only. Receptionist remains removed. Gate applies to homepage and Insights; checkbox required, POST validation, HttpOnly session cookie. No main mall changes.
 release=2026-12-19T15:20:00+02:00
+
+Release preflight aligned: privacy gate restored, receptionist remains removed.
+release=2026-12-19T15:35:00+02:00
