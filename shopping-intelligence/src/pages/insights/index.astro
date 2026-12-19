@@ -2,7 +2,7 @@
 import { getDatabase } from "../../lib/db";
 import AgreementGate from "../../components/AgreementGate.astro";
 export const prerender = false;
-const showAgreementGate = Astro.cookies.get("gotit_shopping_agreement")?.value !== "accepted";
+const showAgreementGate = Astro.cookies.get("gotit_shopping_agreement_v2")?.value !== "accepted";
 let articles: any[] = [];
 try {
   const sql = getDatabase(Astro.locals);
