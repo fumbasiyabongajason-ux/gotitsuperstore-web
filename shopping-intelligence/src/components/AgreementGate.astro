@@ -17,7 +17,7 @@
       <a href="/services" target="_blank" rel="noopener">Services</a>
       <a href="/contact" target="_blank" rel="noopener">Contact</a>
     </nav>
-    <form id="agreement-form" action="/intelligence/api/agreement/accept/" method="post">
+    <form id="agreement-form">
       <label class="gate-check"><input id="agreement-checkbox" name="accepted" value="yes" type="checkbox" required/><span>I have read and agree to the <a href="/terms" target="_blank" rel="noopener">Terms of Use</a> and acknowledge the <a href="/privacy" target="_blank" rel="noopener">Privacy Notice</a>.</span></label>
       <button id="agreement-submit" type="submit">Continue <span aria-hidden="true">→</span></button>
     </form>
@@ -45,3 +45,6 @@
   .gate-footnote{font-size:11px;color:#738292;line-height:1.5;margin-bottom:0}
   @media(max-width:560px){.agreement-gate{padding:12px}.agreement-card{max-height:none;overflow:visible;padding:22px;border-radius:13px}.agreement-card h1{font-size:clamp(34px,9vw,48px);line-height:1.14}}
 </style>
+<script>
+  import "../scripts/agreement-gate.ts";
+</script>
