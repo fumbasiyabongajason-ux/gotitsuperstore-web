@@ -59,3 +59,7 @@ release=2026-12-19T13:55:00+02:00
 
 Redeploy focused receptionist module-loading correction. Preserve the existing server-side HttpOnly privacy agreement gate, all Insights styling and all main mall files.
 release=2026-12-19T14:10:00+02:00
+
+
+Restore Intelligence homepage without receptionist or receptionist privacy/terms gate. Remove receptionist API/client and gate component/acceptance endpoint; keep public Privacy and Terms pages available. Do not touch Got It Superstore main mall.
+release=2026-12-19T15:00:00+02:00
