@@ -2,7 +2,7 @@
 import { getDatabase } from "../../lib/db";
 import AgreementGate from "../../components/AgreementGate.astro";
 export const prerender = false;
-const showAgreementGate = Astro.cookies.get("gotit_shopping_agreement")?.value !== "accepted";
+const showAgreementGate = Astro.cookies.get("gotit_shopping_agreement_v2")?.value !== "accepted";
 const slug = String(Astro.params.slug ?? "");
 if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) return new Response("Not found", { status: 404 });
 let article: any = null;
