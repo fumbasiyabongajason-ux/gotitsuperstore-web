@@ -1,4 +1,7 @@
 ---
+import AgreementGate from "../components/AgreementGate.astro";
+export const prerender = false;
+const showAgreementGate = Astro.cookies.get("gotit_shopping_agreement_v2")?.value !== "accepted";
 export const prerender = false;
 const canonical = new URL("/", Astro.site ?? Astro.url).toString();
 ---
@@ -19,6 +22,7 @@ const canonical = new URL("/", Astro.site ?? Astro.url).toString();
   <title>Got It Shopping Intelligence | Research before you buy.</title>
 </head>
 <body>
+  {showAgreementGate && <AgreementGate />}
   <header>
     <a href="/" class="brand">GOT IT <span>SHOPPING INTELLIGENCE</span></a>
     <nav aria-label="Main navigation">
