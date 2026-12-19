@@ -49,7 +49,7 @@ export const POST: APIRoute = async ({ request }) => {
   try {
     upstream = await fetch("https://api.openai.com/v1/responses", {
       method:"POST", headers:{"Authorization":`Bearer ${env.OPENAI_API_KEY}`,"Content-Type":"application/json"},
-      body:JSON.stringify({model:env.OPENAI_MODEL||"gpt-6-luna",instructions:INSTRUCTIONS,input:messages.map((message)=>({role:message.role,content:message.content})),tools:[{type:"web_search",search_context_size:"medium"}],max_output_tokens:1400,store:false})
+      body:JSON.stringify({model:env.OPENAI_MODEL||"gpt-6-luna",instructions:INSTRUCTIONS,input:messages.map((message)=>({role:message.role,content:message.content})),tools:[{type:"web_search",search_context_size:"medium"}],max_tool_calls:3,max_output_tokens:1400,store:false})
     });
   } catch { return json({error:"The receptionist could not reach its research service. Please try again shortly."},502); }
   if (!upstream.ok) return json({error:upstream.status===429?"The receptionist is busy right now. Please wait a moment and try again.":"The receptionist research service returned an error. Please try again later."},upstream.status===429?429:502);
