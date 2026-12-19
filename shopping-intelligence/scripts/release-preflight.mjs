@@ -107,6 +107,8 @@ const servicesPage = await read("src/pages/services.astro");
 const contactPage = await read("src/pages/contact.astro");
 const privacyPage = await read("src/pages/privacy.astro");
 const termsPage = await read("src/pages/terms.astro");
+const agreementGate = await read("src/components/AgreementGate.astro");
+const agreementAcceptRoute = await read("src/pages/api/agreement/accept.ts");
 const saveEditorialRoute = await read("src/pages/api/worker/save-editorial.ts");
 const editorialWorkerAdapter = await read("worker/src/adapters/editorial.mjs");
 const customDomainGuide = await read("CUSTOM_DOMAIN_SETUP.md");
@@ -123,6 +125,9 @@ if (!aboutPage.includes("Got It Superstore") || !aboutPage.includes("gotitsupers
 }
 if (homepage.includes("receptionist") || insightsIndex.includes("AgreementGate") || insightsArticle.includes("AgreementGate") || homepage.includes("gotit_shopping_agreement_v2") || insightsIndex.includes("gotit_shopping_agreement_v2") || insightsArticle.includes("gotit_shopping_agreement_v2")) {
   failures.push("Receptionist UI and its agreement gate must remain removed from the public Intelligence pages.");
+}
+if (!homepage.includes("Astro.cookies.get(\"gotit_shopping_agreement_v2\")") || !insightsIndex.includes("Astro.cookies.get(\"gotit_shopping_agreement_v2\")") || !insightsArticle.includes("Astro.cookies.get(\"gotit_shopping_agreement_v2\")") || !agreementGate.includes('method="post"') || !agreementGate.includes('name="accepted" value="yes" type="checkbox" required') || !agreementAcceptRoute.includes('gotit_shopping_agreement_v2=accepted; Path=/intelligence; HttpOnly; Secure; SameSite=Lax') || !agreementAcceptRoute.includes("status: 303") || !agreementAcceptRoute.includes('"Location": "/intelligence/insights/"')) {
+  failures.push("The welcome and research routes must enforce the server-side session-cookie terms acknowledgement gate.");
 }
 if (!privacyPage.includes("POPIA") || !privacyPage.includes("GDPR") || !privacyPage.includes("CCPA/CPRA") || !privacyPage.includes("Information Officer")) {
   failures.push("The privacy notice must cover POPIA and applicable international privacy rights and contact route.");
